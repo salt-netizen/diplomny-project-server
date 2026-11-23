@@ -1,26 +1,30 @@
-# diplomny-project
+# diplomny-project-server
 
-Серверна частина (REST API) проєкту "клон Booking.com".
+Серверна частина проєкту "клон Booking.com": REST API.
 
 ## Технології
 - ASP.NET Core Web API (C#)
-- JSON, контролери
-- (база даних, коли визначитесь)
+- Контролери, формат обміну даними: JSON
 
 ## Вимоги
-- .NET SDK (вкажіть версію)
-- Visual Studio 2022 або VS Code
+- .NET SDK (`dotnet --version` - 10.0.302)
+- Visual Studio або VS Code
 
 ## Запуск
 1. Клонувати репозиторій
-2. Створити `appsettings.Development.json` за зразком
+2. Скопіювати `appsettings.Example.json` у `appsettings.Development.json` і вписати свої значення (паролі в репозиторій не кладемо)
 3. Виконати `dotnet run`
-4. Swagger: https://localhost:ПОРТ/swagger
+4. Перевірка роботи: https://localhost:5221/api/health
 
 ## Структура
-- Controllers — контролери API
-- Models — моделі даних
-- Services — бізнес-логіка
+- `Controllers` — контролери API
+- `Models` — моделі даних
+- `DTOs` — моделі запитів і відповідей
+- `Services` — бізнес-логіка
+
+## Зв'язок із клієнтом
+Цей API використовує клієнтська частина: https://github.com/salt-netizen/diplomny-project-client
+CORS дозволений для http://localhost:5173.
 
 ## Команда
 - Мамай Надія — backend
