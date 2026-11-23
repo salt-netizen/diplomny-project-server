@@ -5,17 +5,16 @@
 ## Технології
 - ASP.NET Core Web API (C#)
 - JSON, контролери
-- (база даних, коли визначитесь)
 
 ## Вимоги
-- .NET SDK (вкажіть версію)
-- Visual Studio 2022 або VS Code
+- .NET SDK 
+- Visual Studio або VS Code
 
 ## Запуск
 1. Клонувати репозиторій
 2. Створити `appsettings.Development.json` за зразком
 3. Виконати `dotnet run`
-4. Swagger: https://localhost:ПОРТ/swagger
+4. Swagger: https://localhost:5221/swagger
 
 ## Структура
 - Controllers — контролери API
