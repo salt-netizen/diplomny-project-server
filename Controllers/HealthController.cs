@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace DiplomnyProject.Server.Controllers;
@@ -7,5 +8,8 @@ namespace DiplomnyProject.Server.Controllers;
 public class HealthController : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get() => Ok(new { status = "ok" });
+    public IActionResult Get()
+    {
+        return Ok(new { status = "ok" });
+    }
 }

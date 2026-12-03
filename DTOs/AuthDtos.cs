@@ -1,0 +1,53 @@
+﻿
+using System.ComponentModel.DataAnnotations;
+
+namespace DiplomnyProject.Server.DTOs;
+
+public class RegisterRequest
+{
+    [Required, EmailAddress, MaxLength(256)]
+    public string Email { get; set; } = string.Empty;
+
+    [Required, MinLength(8), MaxLength(100)]
+    public string Password { get; set; } = string.Empty;
+
+    [Required, MaxLength(100)]
+    public string FirstName { get; set; } = string.Empty;
+
+    [Required, MaxLength(100)]
+    public string LastName { get; set; } = string.Empty;
+
+    [MaxLength(30)]
+    public string? Phone { get; set; }
+}
+
+public class LoginRequest
+{
+    [Required, EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
+    public string Password { get; set; } = string.Empty;
+}
+
+public class UserInfo
+{
+    public int Id { get; set; }
+
+    public string Email { get; set; } = string.Empty;
+
+    public string FirstName { get; set; } = string.Empty;
+
+    public string LastName { get; set; } = string.Empty;
+
+    public string Role { get; set; } = string.Empty;
+
+    public string? AvatarUrl { get; set; }
+}
+
+public class AuthResponse
+{
+    public string Token { get; set; } = string.Empty;
+
+    public UserInfo User { get; set; } = new();
+}
