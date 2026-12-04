@@ -1,4 +1,3 @@
-﻿
 namespace DiplomnyProject.Server.Models;
 
 public class User
@@ -20,6 +19,11 @@ public class User
     public bool IsBlocked { get; set; } = false;
 
     public string? AvatarUrl { get; set; }
+
+
+    public bool IsDeleted { get; set; } = false;
+
+    public DateTime? DeletedAt { get; set; }
 }
 
 public enum UserRole
