@@ -16,8 +16,13 @@ builder.Services
     .AddControllers()
     .AddJsonOptions(options =>
     {
+        // Підтримка Enum у вигляді рядків
         options.JsonSerializerOptions.Converters.Add(
             new JsonStringEnumConverter());
+
+        // Запобігання циклічним посиланням між моделями
+        options.JsonSerializerOptions.ReferenceHandler =
+            ReferenceHandler.IgnoreCycles;
     });
 
 var connectionString =
