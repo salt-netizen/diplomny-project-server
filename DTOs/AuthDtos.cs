@@ -23,7 +23,7 @@ public class RegisterRequest
 
 public class LoginRequest
 {
-    [Required, EmailAddress]
+    [Required, EmailAddress, MaxLength(256)]
     public string Email { get; set; } = string.Empty;
 
     [Required]
@@ -43,6 +43,8 @@ public class UserInfo
     public string Role { get; set; } = string.Empty;
 
     public string? AvatarUrl { get; set; }
+
+    public bool IsEmailVerified { get; set; }
 }
 
 public class AuthResponse
@@ -68,4 +70,10 @@ public class ResetPasswordRequest
 
     [Required, MinLength(8), MaxLength(100)]
     public string NewPassword { get; set; } = string.Empty;
+}
+
+public class ResendVerificationRequest
+{
+    [Required, EmailAddress, MaxLength(256)]
+    public string Email { get; set; } = string.Empty;
 }

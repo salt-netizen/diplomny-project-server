@@ -1,3 +1,4 @@
+
 namespace DiplomnyProject.Server.Models;
 
 public class User
@@ -20,10 +21,11 @@ public class User
 
     public string? AvatarUrl { get; set; }
 
-
     public bool IsDeleted { get; set; } = false;
 
     public DateTime? DeletedAt { get; set; }
+
+    public bool IsEmailVerified { get; set; } = false;
 }
 
 public enum UserRole

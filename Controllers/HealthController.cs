@@ -1,15 +1,23 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DiplomnyProject.Server.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/health")]
 public class HealthController : ControllerBase
 {
     [HttpGet]
+    [AllowAnonymous]
     public IActionResult Get()
     {
-        return Ok(new { status = "ok" });
+        return Ok(new
+        {
+            status = "ok",
+            application = "Merydian",
+            message = "API is running.",
+            timestamp = DateTime.UtcNow
+        });
     }
 }

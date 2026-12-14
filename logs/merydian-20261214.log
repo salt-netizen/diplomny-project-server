@@ -1,0 +1,173 @@
+2026-12-14 20:30:14.355 [INF] Merydian API starting
+2026-12-14 20:30:14.602 [INF] Now listening on: http://localhost:5221
+2026-12-14 20:30:14.606 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-14 20:30:14.606 [INF] Hosting environment: Development
+2026-12-14 20:30:14.607 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-14 20:31:18.853 [WRN] Failed to determine the https port for redirect.
+2026-12-14 20:31:20.883 [INF] Executed DbCommand (73ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:31:21.358 [INF] HTTP POST /api/auth/login responded 200 in 2505.8029 ms
+2026-12-14 20:31:46.425 [ERR] HTTP GET /api/admin/logs responded 500 in 70.9299 ms
+2026-12-14 20:32:30.511 [INF] Application is shutting down...
+2026-12-14 20:32:45.808 [INF] Merydian API starting
+2026-12-14 20:32:45.946 [INF] Now listening on: http://localhost:5221
+2026-12-14 20:32:45.950 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-14 20:32:45.950 [INF] Hosting environment: Development
+2026-12-14 20:32:45.950 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-14 20:33:27.925 [WRN] Failed to determine the https port for redirect.
+2026-12-14 20:33:29.752 [INF] Executed DbCommand (44ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:33:30.155 [INF] HTTP POST /api/auth/login responded 200 in 2231.6469 ms
+2026-12-14 20:33:50.368 [INF] HTTP GET /api/admin/logs responded 200 in 93.2884 ms
+2026-12-14 20:36:58.047 [INF] Executed DbCommand (16ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Email] = @email) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-14 20:36:58.331 [INF] Executed DbCommand (27ms) [Parameters=[@p0='?' (Size = 500), @p1='?' (DbType = DateTime2), @p2='?' (Size = 256), @p3='?' (Size = 100), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (Size = 100), @p8='?' (Size = 4000), @p9='?' (Size = 30), @p10='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Users] ([AvatarUrl], [DeletedAt], [Email], [FirstName], [IsBlocked], [IsDeleted], [IsEmailVerified], [LastName], [PasswordHash], [Phone], [Role])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
+2026-12-14 20:36:58.383 [INF] Executed DbCommand (11ms) [Parameters=[@user_Email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT [v].[Id], [v].[Attempts], [v].[CodeHash], [v].[Contact], [v].[CreatedAt], [v].[ExpiresAt], [v].[Purpose], [v].[UsedAt]
+FROM [VerificationCodes] AS [v]
+WHERE [v].[Contact] = @user_Email AND [v].[Purpose] = 0 AND [v].[UsedAt] IS NULL
+2026-12-14 20:36:58.414 [INF] Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (Size = 4000), @p2='?' (Size = 256), @p3='?' (DbType = DateTime2), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [VerificationCodes] ([Attempts], [CodeHash], [Contact], [CreatedAt], [ExpiresAt], [Purpose], [UsedAt])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6);
+2026-12-14 20:37:11.939 [INF] HTTP POST /api/auth/register responded 202 in 14017.4582 ms
+2026-12-14 20:39:52.813 [INF] Executed DbCommand (1ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:39:52.955 [INF] HTTP POST /api/auth/login responded 200 in 165.6328 ms
+2026-12-14 20:41:22.904 [INF] HTTP GET /api/notifications/1 responded 401 in 42.5107 ms
+2026-12-14 20:41:35.237 [INF] Executed DbCommand (3ms) [Parameters=[@request_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Id] = @request_UserId AND [u].[IsDeleted] = CAST(0 AS bit)) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-14 20:41:35.266 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Boolean), @p2='?' (Size = 4000), @p3='?' (Size = 500), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Notifications] ([CreatedAt], [IsRead], [Link], [Text], [Type], [UserId])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-12-14 20:41:35.288 [INF] HTTP POST /api/notifications responded 201 in 82.7398 ms
+2026-12-14 20:41:44.545 [INF] HTTP GET /api/notifications/2 responded 401 in 1.1101 ms
+2026-12-14 20:42:17.263 [INF] HTTP GET /api/notifications responded 401 in 6.7192 ms
+2026-12-14 20:44:03.921 [INF] Application is shutting down...
+2026-12-14 20:45:30.812 [INF] Merydian API starting
+2026-12-14 20:45:30.964 [INF] Now listening on: http://localhost:5221
+2026-12-14 20:45:30.968 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-14 20:45:30.968 [INF] Hosting environment: Development
+2026-12-14 20:45:30.968 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-14 20:45:45.252 [WRN] Failed to determine the https port for redirect.
+2026-12-14 20:45:46.965 [INF] Executed DbCommand (35ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:45:47.382 [INF] HTTP POST /api/auth/login responded 200 in 2143.0271 ms
+2026-12-14 20:46:15.779 [INF] Executed DbCommand (14ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:46:15.909 [INF] HTTP POST /api/auth/login responded 200 in 205.7814 ms
+2026-12-14 20:47:11.440 [INF] Executed DbCommand (1ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:47:11.571 [INF] HTTP POST /api/auth/login responded 200 in 156.4094 ms
+2026-12-14 20:47:40.499 [INF] Executed DbCommand (27ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?' (DbType = DateTime2), @p2='?' (Size = 200), @p3='?' (DbType = Int32), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32), @p6='?' (DbType = Int32), @p7='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Complaints] ([AuthorId], [CreatedAt], [Reason], [ReviewedById], [Status], [TargetId], [TargetType], [Text])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2026-12-14 20:47:40.547 [INF] HTTP POST /api/complaints responded 201 in 322.3241 ms
+2026-12-14 20:47:53.326 [INF] Executed DbCommand (12ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [c].[Id], [c].[Reason], [c].[AuthorId], [c].[ReviewedById]
+FROM [Complaints] AS [c]
+WHERE [c].[AuthorId] = @userId
+ORDER BY [c].[Id] DESC
+2026-12-14 20:47:53.330 [INF] HTTP GET /api/complaints/my responded 200 in 78.2592 ms
+2026-12-14 20:48:15.194 [INF] Executed DbCommand (1ms) [Parameters=[@email='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [u].[Id], [u].[AvatarUrl], [u].[DeletedAt], [u].[Email], [u].[FirstName], [u].[IsBlocked], [u].[IsDeleted], [u].[IsEmailVerified], [u].[LastName], [u].[PasswordHash], [u].[Phone], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Email] = @email
+2026-12-14 20:48:15.327 [INF] HTTP POST /api/auth/login responded 200 in 136.2935 ms
+2026-12-14 20:48:37.341 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Complaints] AS [c]
+2026-12-14 20:48:37.397 [INF] Executed DbCommand (12ms) [Parameters=[@p='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [c0].[Id], [c0].[Reason], [c0].[AuthorId], [u].[Email] AS [AuthorEmail], [c0].[ReviewedById], [u0].[Email] AS [ReviewerEmail]
+FROM (
+    SELECT [c].[Id], [c].[AuthorId], [c].[Reason], [c].[ReviewedById]
+    FROM [Complaints] AS [c]
+    ORDER BY [c].[Id] DESC
+    OFFSET @p ROWS FETCH NEXT @p0 ROWS ONLY
+) AS [c0]
+INNER JOIN [Users] AS [u] ON [c0].[AuthorId] = [u].[Id]
+LEFT JOIN [Users] AS [u0] ON [c0].[ReviewedById] = [u0].[Id]
+ORDER BY [c0].[Id] DESC
+2026-12-14 20:48:37.402 [INF] HTTP GET /api/complaints responded 200 in 107.1116 ms
+2026-12-14 20:48:44.520 [INF] Executed DbCommand (9ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[Reason], [c].[AuthorId], [u].[Email] AS [AuthorEmail], [c].[ReviewedById], [u0].[Email] AS [ReviewerEmail]
+FROM [Complaints] AS [c]
+INNER JOIN [Users] AS [u] ON [c].[AuthorId] = [u].[Id]
+LEFT JOIN [Users] AS [u0] ON [c].[ReviewedById] = [u0].[Id]
+WHERE [c].[Id] = @id
+2026-12-14 20:48:44.521 [INF] HTTP GET /api/complaints/1 responded 200 in 30.7590 ms
+2026-12-14 20:48:49.213 [INF] Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [c].[Id], [c].[AuthorId], [c].[CreatedAt], [c].[Reason], [c].[ReviewedById], [c].[Status], [c].[TargetId], [c].[TargetType], [c].[Text]
+FROM [Complaints] AS [c]
+WHERE [c].[Id] = @id
+2026-12-14 20:48:49.245 [INF] Executed DbCommand (23ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Complaints] SET [ReviewedById] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-12-14 20:48:49.250 [INF] HTTP PUT /api/complaints/1/review responded 200 in 77.6734 ms
+2026-12-14 20:50:44.221 [INF] Executed DbCommand (1ms) [Parameters=[@request_UserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Users] AS [u]
+        WHERE [u].[Id] = @request_UserId AND [u].[IsDeleted] = CAST(0 AS bit)) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-12-14 20:50:44.256 [INF] Executed DbCommand (12ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Boolean), @p2='?' (Size = 4000), @p3='?' (Size = 500), @p4='?' (DbType = Int32), @p5='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Notifications] ([CreatedAt], [IsRead], [Link], [Text], [Type], [UserId])
+OUTPUT INSERTED.[Id]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+2026-12-14 20:50:44.262 [INF] HTTP POST /api/notifications responded 201 in 82.8600 ms
+2026-12-14 20:50:52.230 [INF] Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [n].[Id], [n].[UserId], [n].[Text]
+FROM [Notifications] AS [n]
+WHERE [n].[Id] = @id
+2026-12-14 20:50:52.230 [INF] HTTP GET /api/notifications/3 responded 200 in 15.6495 ms
+2026-12-14 20:50:58.307 [INF] Executed DbCommand (2ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [n].[Id], [n].[UserId], [n].[Text]
+FROM [Notifications] AS [n]
+WHERE [n].[UserId] = @userId
+ORDER BY [n].[Id] DESC
+2026-12-14 20:50:58.308 [INF] HTTP GET /api/notifications responded 200 in 26.7816 ms
+2026-12-14 20:52:10.266 [INF] Application is shutting down...
