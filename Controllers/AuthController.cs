@@ -1,6 +1,5 @@
 ﻿
 using System.Security.Cryptography;
-using System.Text;
 using System.Text.Encodings.Web;
 
 using DiplomnyProject.Server.Data;
@@ -24,7 +23,6 @@ public class AuthController : ControllerBase
     private readonly AppDbContext _db;
     private readonly TokenService _tokens;
     private readonly IEmailService _emailService;
-    private readonly IConfiguration _configuration;
 
     public AuthController(
         AppDbContext db,
@@ -35,7 +33,6 @@ public class AuthController : ControllerBase
         _db = db;
         _tokens = tokens;
         _emailService = emailService;
-        _configuration = configuration;
     }
 
     // POST: api/auth/register
@@ -62,11 +59,9 @@ public class AuthController : ControllerBase
             Email = email,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(
                 request.Password),
-
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
             Phone = request.Phone?.Trim(),
-
             Role = UserRole.Client,
             IsBlocked = false,
             IsDeleted = false,
@@ -74,12 +69,11 @@ public class AuthController : ControllerBase
         };
 
         _db.Users.Add(user);
-
         await _db.SaveChangesAsync(cancellationToken);
 
         try
         {
-            await SendVerificationEmailAsync(
+            await SendVerificationCodeAsync(
                 user,
                 cancellationToken);
         }
@@ -89,70 +83,93 @@ public class AuthController : ControllerBase
                 StatusCodes.Status503ServiceUnavailable,
                 new
                 {
-                    message = "Акаунт створено, але лист не вдалося надіслати. Спробуйте повторно надіслати лист підтвердження."
+                    message = "Акаунт створено, але код не вдалося надіслати. Спробуйте надіслати його повторно."
                 });
         }
 
         return Accepted(new
         {
-            message = "Реєстрацію створено. Перевірте пошту та перейдіть за посиланням для підтвердження email.",
+            message = "Реєстрацію створено. Перевірте пошту та введіть 6-значний код підтвердження.",
             email = user.Email
         });
     }
 
-    // GET: api/auth/verify-email?token=...
+    // POST: api/auth/verify-email
     [AllowAnonymous]
-    [HttpGet("verify-email")]
+    [HttpPost("verify-email")]
     public async Task<IActionResult> VerifyEmail(
-        [FromQuery] string token,
+        VerifyEmailRequest request,
         CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(token))
+        var email = NormalizeEmail(request.Email);
+        var now = DateTime.UtcNow;
+
+        var user = await _db.Users.FirstOrDefaultAsync(
+            u => u.Email == email && !u.IsDeleted,
+            cancellationToken);
+
+        if (user == null)
         {
             return BadRequest(new
             {
-                message = "Посилання підтвердження недійсне."
+                message = "Невірний або прострочений код."
             });
         }
 
-        var tokenHash = HashToken(token);
-        var now = DateTime.UtcNow;
+        if (user.IsEmailVerified)
+        {
+            return Ok(new
+            {
+                message = "Електронну пошту вже підтверджено."
+            });
+        }
 
         var verification = await _db.VerificationCodes
             .Where(v =>
-                v.CodeHash == tokenHash &&
+                v.Contact == email &&
                 v.Purpose == VerificationPurpose.Registration &&
-                v.UsedAt == null &&
-                v.ExpiresAt > now)
+                v.UsedAt == null)
+            .OrderByDescending(v => v.CreatedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
-        if (verification == null)
-        {
-            return Content(
-                "<h2>Посилання недійсне або прострочене.</h2><p>Поверніться до Merydian та запросіть новий лист підтвердження.</p>",
-                "text/html; charset=utf-8");
-        }
-
-        var user = await _db.Users.FirstOrDefaultAsync(
-            u => u.Email == verification.Contact,
-            cancellationToken);
-
-        if (user == null || user.IsDeleted)
+        if (verification == null ||
+            verification.ExpiresAt <= now ||
+            verification.Attempts >= 5)
         {
             return BadRequest(new
             {
-                message = "Користувача не знайдено."
+                message = "Невірний або прострочений код. Запросіть новий."
             });
         }
 
-        user.IsEmailVerified = true;
+        if (!BCrypt.Net.BCrypt.Verify(
+            request.Code,
+            verification.CodeHash))
+        {
+            verification.Attempts++;
+
+            if (verification.Attempts >= 5)
+            {
+                verification.UsedAt = now;
+            }
+
+            await _db.SaveChangesAsync(cancellationToken);
+
+            return BadRequest(new
+            {
+                message = "Неправильний код підтвердження."
+            });
+        }
+
         verification.UsedAt = now;
+        user.IsEmailVerified = true;
 
         await _db.SaveChangesAsync(cancellationToken);
 
-        return Content(
-            "<!DOCTYPE html><html lang='uk'><head><meta charset='UTF-8'><title>Merydian</title></head><body style='font-family:Arial;text-align:center;padding:60px'><h1>Email підтверджено!</h1><p>Ваш акаунт Merydian успішно активовано.</p><p>Тепер ви можете увійти у свій акаунт.</p></body></html>",
-            "text/html; charset=utf-8");
+        return Ok(new
+        {
+            message = "Електронну пошту успішно підтверджено."
+        });
     }
 
     // POST: api/auth/resend-verification
@@ -166,7 +183,7 @@ public class AuthController : ControllerBase
 
         var genericResponse = new
         {
-            message = "Якщо акаунт існує та ще не підтверджений, лист буде надіслано."
+            message = "Якщо акаунт існує та ще не підтверджений, код буде надіслано."
         };
 
         var user = await _db.Users.FirstOrDefaultAsync(
@@ -176,19 +193,17 @@ public class AuthController : ControllerBase
             cancellationToken);
 
         if (user == null)
-        {
             return Ok(genericResponse);
-        }
 
         try
         {
-            await SendVerificationEmailAsync(
+            await SendVerificationCodeAsync(
                 user,
                 cancellationToken);
         }
         catch
         {
-            // Не розкриваємо існування акаунта через відповідь API.
+            // Не розкриваємо існування акаунта.
         }
 
         return Ok(genericResponse);
@@ -254,9 +269,7 @@ public class AuthController : ControllerBase
         var idValue = User.FindFirst("sub")?.Value;
 
         if (!int.TryParse(idValue, out var id))
-        {
             return Unauthorized();
-        }
 
         var user = await _db.Users.FindAsync(
             new object[] { id },
@@ -295,9 +308,7 @@ public class AuthController : ControllerBase
             cancellationToken);
 
         if (user == null)
-        {
             return Ok(genericResponse);
-        }
 
         var now = DateTime.UtcNow;
 
@@ -309,13 +320,9 @@ public class AuthController : ControllerBase
             .ToListAsync(cancellationToken);
 
         foreach (var previous in previousCodes)
-        {
             previous.UsedAt = now;
-        }
 
-        var code = RandomNumberGenerator
-            .GetInt32(0, 1_000_000)
-            .ToString("D6");
+        var code = GenerateSixDigitCode();
 
         var verificationCode = new VerificationCode
         {
@@ -328,7 +335,6 @@ public class AuthController : ControllerBase
         };
 
         _db.VerificationCodes.Add(verificationCode);
-
         await _db.SaveChangesAsync(cancellationToken);
 
         try
@@ -336,7 +342,7 @@ public class AuthController : ControllerBase
             var html = $"""
                 <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto">
                     <h2>Відновлення пароля Merydian</h2>
-                    <p>Використайте цей код для зміни пароля:</p>
+                    <p>Ваш код для зміни пароля:</p>
                     <div style="font-size:32px;font-weight:bold;letter-spacing:8px">{code}</div>
                     <p>Код дійсний 15 хвилин.</p>
                     <p>Якщо ви не запитували зміну пароля, проігноруйте лист.</p>
@@ -351,7 +357,7 @@ public class AuthController : ControllerBase
         }
         catch
         {
-            // Зовнішній API не повідомляє, чи існує адреса.
+            // Не розкриваємо існування акаунта через відповідь API.
         }
 
         return Ok(genericResponse);
@@ -406,9 +412,7 @@ public class AuthController : ControllerBase
             verificationCode.Attempts++;
 
             if (verificationCode.Attempts >= 5)
-            {
                 verificationCode.UsedAt = DateTime.UtcNow;
-            }
 
             await _db.SaveChangesAsync(cancellationToken);
 
@@ -437,7 +441,7 @@ public class AuthController : ControllerBase
         });
     }
 
-    private async Task SendVerificationEmailAsync(
+    private async Task SendVerificationCodeAsync(
         AppUser user,
         CancellationToken cancellationToken)
     {
@@ -451,45 +455,24 @@ public class AuthController : ControllerBase
             .ToListAsync(cancellationToken);
 
         foreach (var previous in previousCodes)
-        {
             previous.UsedAt = now;
-        }
 
-        var tokenBytes = RandomNumberGenerator.GetBytes(32);
-
-        var token = Convert.ToBase64String(tokenBytes)
-            .Replace("+", "-")
-            .Replace("/", "_")
-            .TrimEnd('=');
+        var code = GenerateSixDigitCode();
 
         var verification = new VerificationCode
         {
             Contact = user.Email,
-            CodeHash = HashToken(token),
+            CodeHash = BCrypt.Net.BCrypt.HashPassword(code),
             Purpose = VerificationPurpose.Registration,
             Attempts = 0,
-            ExpiresAt = now.AddHours(24),
+            ExpiresAt = now.AddMinutes(15),
             CreatedAt = now
         };
 
         _db.VerificationCodes.Add(verification);
-
         await _db.SaveChangesAsync(cancellationToken);
 
-        var publicApiUrl = _configuration["App:PublicApiUrl"]
-            ?.TrimEnd('/');
-
-        if (string.IsNullOrWhiteSpace(publicApiUrl))
-        {
-            throw new InvalidOperationException(
-                "App:PublicApiUrl is not configured.");
-        }
-
-        var link =
-            $"{publicApiUrl}/api/auth/verify-email?token={Uri.EscapeDataString(token)}";
-
         var safeName = HtmlEncoder.Default.Encode(user.FirstName);
-        var safeLink = HtmlEncoder.Default.Encode(link);
 
         var html = $"""
             <!DOCTYPE html>
@@ -503,14 +486,12 @@ public class AuthController : ControllerBase
                     <h1 style="color:#254d43">Merydian</h1>
                     <h2>Підтвердження електронної пошти</h2>
                     <p>Вітаємо, {safeName}!</p>
-                    <p>Дякуємо за реєстрацію. Натисніть кнопку нижче, щоб підтвердити свою електронну пошту.</p>
-                    <p style="margin:30px 0">
-                        <a href="{safeLink}" style="background:#254d43;color:white;padding:14px 24px;text-decoration:none;border-radius:7px">
-                            Підтвердити email
-                        </a>
-                    </p>
-                    <p>Посилання дійсне протягом 24 годин.</p>
-                    <p>Якщо ви не реєструвалися в Merydian, просто проігноруйте цей лист.</p>
+                    <p>Ваш 6-значний код підтвердження:</p>
+                    <div style="font-size:36px;font-weight:bold;letter-spacing:10px;color:#254d43;margin:25px 0">
+                        {code}
+                    </div>
+                    <p>Код дійсний протягом 15 хвилин.</p>
+                    <p>Якщо ви не реєструвалися в Merydian, проігноруйте цей лист.</p>
                 </div>
             </body>
             </html>
@@ -518,9 +499,16 @@ public class AuthController : ControllerBase
 
         await _emailService.SendAsync(
             user.Email,
-            "Merydian — підтвердження електронної пошти",
+            "Merydian — код підтвердження email",
             html,
             cancellationToken);
+    }
+
+    private static string GenerateSixDigitCode()
+    {
+        return RandomNumberGenerator
+            .GetInt32(0, 1_000_000)
+            .ToString("D6");
     }
 
     private AuthResponse CreateResponse(AppUser user)
@@ -549,11 +537,5 @@ public class AuthController : ControllerBase
     private static string NormalizeEmail(string email)
     {
         return email.Trim().ToLowerInvariant();
-    }
-
-    private static string HashToken(string token)
-    {
-        var bytes = SHA256.HashData(Encoding.UTF8.GetBytes(token));
-        return Convert.ToHexString(bytes);
     }
 }

@@ -77,3 +77,12 @@ public class ResendVerificationRequest
     [Required, EmailAddress, MaxLength(256)]
     public string Email { get; set; } = string.Empty;
 }
+
+public class VerifyEmailRequest
+{
+    [Required, EmailAddress, MaxLength(256)]
+    public string Email { get; set; } = string.Empty;
+
+    [Required, RegularExpression(@"^\d{6}$")]
+    public string Code { get; set; } = string.Empty;
+}
