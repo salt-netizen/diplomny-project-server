@@ -1,4 +1,5 @@
-﻿
+﻿using System.Security.Claims;
+
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
 using DiplomnyProject.Server.Models;
@@ -25,9 +26,28 @@ public class AdminUsersController : ControllerBase
     {
         get
         {
-            var value = User.FindFirst("sub")?.Value;
+            var value =
+                User.FindFirstValue(ClaimTypes.NameIdentifier) ??
+                User.FindFirstValue("sub");
+
             return int.TryParse(value, out var id) ? id : null;
         }
+    }
+
+    private async Task<bool> IsLastActiveAdminAsync(
+        User user,
+        CancellationToken cancellationToken)
+    {
+        if (user.Role != UserRole.Admin)
+            return false;
+
+        var adminsCount = await _db.Users.CountAsync(
+            u => u.Role == UserRole.Admin &&
+                 !u.IsDeleted &&
+                 !u.IsBlocked,
+            cancellationToken);
+
+        return adminsCount <= 1;
     }
 
     // GET: api/admin/users
@@ -40,6 +60,12 @@ public class AdminUsersController : ControllerBase
         [FromQuery] int pageSize = 20,
         CancellationToken cancellationToken = default)
     {
+        if (role.HasValue &&
+            !Enum.IsDefined(typeof(UserRole), role.Value))
+        {
+            return BadRequest(new { message = "Некоректна роль." });
+        }
+
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 100);
 
@@ -89,6 +115,7 @@ public class AdminUsersController : ControllerBase
             page,
             pageSize,
             total,
+            totalPages = (int)Math.Ceiling(total / (double)pageSize),
             users
         });
     }
@@ -118,14 +145,16 @@ public class AdminUsersController : ControllerBase
             })
             .FirstOrDefaultAsync(cancellationToken);
 
-        return user == null ? NotFound() : Ok(user);
+        return user == null
+            ? NotFound(new { message = "Користувача не знайдено." })
+            : Ok(user);
     }
 
     // PATCH: api/admin/users/{id}/block
     [HttpPatch("{id:int}/block")]
     public async Task<IActionResult> UpdateBlock(
         int id,
-        UpdateUserBlockRequest request,
+        [FromBody] UpdateUserBlockRequest request,
         CancellationToken cancellationToken)
     {
         if (CurrentUserId == id && request.IsBlocked)
@@ -141,7 +170,16 @@ public class AdminUsersController : ControllerBase
             cancellationToken);
 
         if (user == null)
-            return NotFound();
+            return NotFound(new { message = "Користувача не знайдено." });
+
+        if (request.IsBlocked &&
+            await IsLastActiveAdminAsync(user, cancellationToken))
+        {
+            return Conflict(new
+            {
+                message = "Не можна заблокувати останнього активного адміністратора."
+            });
+        }
 
         user.IsBlocked = request.IsBlocked;
 
@@ -170,7 +208,7 @@ public class AdminUsersController : ControllerBase
     [HttpPatch("{id:int}/role")]
     public async Task<IActionResult> UpdateRole(
         int id,
-        UpdateUserRoleRequest request,
+        [FromBody] UpdateUserRoleRequest request,
         CancellationToken cancellationToken)
     {
         if (!Enum.IsDefined(typeof(UserRole), request.Role))
@@ -194,15 +232,42 @@ public class AdminUsersController : ControllerBase
             cancellationToken);
 
         if (user == null)
-            return NotFound();
+            return NotFound(new { message = "Користувача не знайдено." });
+
+        if (user.Role == UserRole.Admin &&
+            request.Role != UserRole.Admin &&
+            await IsLastActiveAdminAsync(user, cancellationToken))
+        {
+            return Conflict(new
+            {
+                message = "Не можна змінити роль останнього активного адміністратора."
+            });
+        }
+
+        if (user.Role == request.Role)
+        {
+            return Ok(new
+            {
+                message = "Користувач уже має цю роль.",
+                user.Id,
+                Role = user.Role.ToString()
+            });
+        }
 
         user.Role = request.Role;
+
+        // Старі refresh-токени містять попередню роль.
+        var tokens = await _db.RefreshTokens
+            .Where(t => t.UserId == id)
+            .ToListAsync(cancellationToken);
+
+        _db.RefreshTokens.RemoveRange(tokens);
 
         await _db.SaveChangesAsync(cancellationToken);
 
         return Ok(new
         {
-            message = "Роль користувача змінено.",
+            message = "Роль користувача змінено. Для отримання нових прав потрібно увійти повторно.",
             user.Id,
             Role = user.Role.ToString()
         });
@@ -227,11 +292,20 @@ public class AdminUsersController : ControllerBase
             cancellationToken);
 
         if (user == null)
-            return NotFound();
+            return NotFound(new { message = "Користувача не знайдено." });
+
+        if (await IsLastActiveAdminAsync(user, cancellationToken))
+        {
+            return Conflict(new
+            {
+                message = "Не можна видалити останнього активного адміністратора."
+            });
+        }
 
         user.IsDeleted = true;
         user.DeletedAt = DateTime.UtcNow;
         user.IsBlocked = true;
+        user.IsEmailVerified = false;
 
         user.Email = $"deleted_{user.Id}_{Guid.NewGuid():N}@deleted.local";
         user.FirstName = "Deleted";

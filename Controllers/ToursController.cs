@@ -29,18 +29,24 @@ public class ToursController : ControllerBase
                 ? id
                 : null;
 
-    private async Task<User?> GetCurrentUserAsync()
+    private async Task<User?> GetCurrentUserAsync(
+        CancellationToken cancellationToken = default)
     {
         if (CurrentUserId is not int id)
             return null;
 
-        return await _db.Set<User>()
-            .FirstOrDefaultAsync(x => x.Id == id);
+        return await _db.Users.FirstOrDefaultAsync(
+            x => x.Id == id &&
+                 !x.IsDeleted &&
+                 !x.IsBlocked,
+            cancellationToken);
     }
 
-    private async Task<bool> CanManageTourAsync(Tour tour)
+    private async Task<bool> CanManageTourAsync(
+        Tour tour,
+        CancellationToken cancellationToken = default)
     {
-        var user = await GetCurrentUserAsync();
+        var user = await GetCurrentUserAsync(cancellationToken);
 
         return user != null &&
                (user.Role == UserRole.Admin ||
@@ -48,17 +54,49 @@ public class ToursController : ControllerBase
                  tour.ManagerId == user.Id));
     }
 
+    private async Task<bool> CanViewPrivateTourAsync(
+        Tour tour,
+        CancellationToken cancellationToken = default)
+    {
+        if (tour.Status == ModerationStatus.Published)
+            return true;
+
+        return await CanManageTourAsync(tour, cancellationToken);
+    }
+
+    private static bool IsValidTourRequest(CreateTourRequest request)
+    {
+        return !string.IsNullOrWhiteSpace(request.Name) &&
+               request.Name.Trim().Length <= 200 &&
+               Enum.IsDefined(typeof(TourType), request.Type) &&
+               request.CityId > 0 &&
+               request.DurationDays > 0 &&
+               request.PricePerPerson >= 0 &&
+               !string.IsNullOrWhiteSpace(request.Description) &&
+               !string.IsNullOrWhiteSpace(request.Included) &&
+               !string.IsNullOrWhiteSpace(request.TravelConditions) &&
+               !string.IsNullOrWhiteSpace(request.CancellationPolicy);
+    }
+
     // GET: api/tours
     [HttpGet]
     [AllowAnonymous]
     public async Task<IActionResult> GetAll(
         [FromQuery] int? cityId,
-        [FromQuery] TourType? type)
+        [FromQuery] TourType? type,
+        CancellationToken cancellationToken)
     {
-        var query = _db.Set<Tour>()
+        if (cityId <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор міста." });
+
+        if (type.HasValue &&
+            !Enum.IsDefined(typeof(TourType), type.Value))
+        {
+            return BadRequest(new { message = "Некоректний тип туру." });
+        }
+
+        var query = _db.Tours
             .AsNoTracking()
-            .Include(x => x.City)
-            .Include(x => x.Photos)
             .Where(x => x.Status == ModerationStatus.Published);
 
         if (cityId.HasValue)
@@ -69,7 +107,32 @@ public class ToursController : ControllerBase
 
         var tours = await query
             .OrderByDescending(x => x.CreatedAt)
-            .ToListAsync();
+            .Select(x => new
+            {
+                x.Id,
+                x.Name,
+                Type = x.Type.ToString(),
+                x.CityId,
+                CityName = x.City.Name,
+                x.DurationDays,
+                x.PricePerPerson,
+                x.Description,
+                x.Included,
+                x.NotIncluded,
+                x.TravelConditions,
+                x.CancellationPolicy,
+                x.Rating,
+                x.ReviewsCount,
+                MainPhoto = x.Photos
+                    .Where(p => p.IsMain)
+                    .Select(p => p.Url)
+                    .FirstOrDefault()
+                    ?? x.Photos
+                        .OrderBy(p => p.SortOrder)
+                        .Select(p => p.Url)
+                        .FirstOrDefault()
+            })
+            .ToListAsync(cancellationToken);
 
         return Ok(tours);
     }
@@ -77,32 +140,24 @@ public class ToursController : ControllerBase
     // GET: api/tours/5
     [HttpGet("{id:int}")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetById(int id)
+    public async Task<IActionResult> GetById(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
+        var tour = await _db.Tours
             .AsNoTracking()
             .Include(x => x.City)
             .Include(x => x.Dates)
             .Include(x => x.Days)
             .Include(x => x.RoutePoints)
             .Include(x => x.Photos)
-            .FirstOrDefaultAsync(x => x.Id == id);
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
             return NotFound(new { message = "Тур не знайдено." });
 
-        if (tour.Status != ModerationStatus.Published)
-        {
-            var user = await GetCurrentUserAsync();
-
-            if (user == null ||
-                (user.Role != UserRole.Admin &&
-                 !(user.Role == UserRole.TouristCompanyManager &&
-                   tour.ManagerId == user.Id)))
-            {
-                return NotFound(new { message = "Тур не знайдено." });
-            }
-        }
+        if (!await CanViewPrivateTourAsync(tour, cancellationToken))
+            return NotFound(new { message = "Тур не знайдено." });
 
         return Ok(tour);
     }
@@ -110,9 +165,10 @@ public class ToursController : ControllerBase
     // GET: api/tours/my
     [HttpGet("my")]
     [Authorize]
-    public async Task<IActionResult> GetMy()
+    public async Task<IActionResult> GetMy(
+        CancellationToken cancellationToken)
     {
-        var user = await GetCurrentUserAsync();
+        var user = await GetCurrentUserAsync(cancellationToken);
 
         if (user == null)
             return Unauthorized();
@@ -123,7 +179,7 @@ public class ToursController : ControllerBase
             return Forbid();
         }
 
-        var query = _db.Set<Tour>()
+        var query = _db.Tours
             .AsNoTracking()
             .Include(x => x.City)
             .AsQueryable();
@@ -133,7 +189,7 @@ public class ToursController : ControllerBase
 
         var tours = await query
             .OrderByDescending(x => x.CreatedAt)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(tours);
     }
@@ -141,9 +197,11 @@ public class ToursController : ControllerBase
     // POST: api/tours
     [HttpPost]
     [Authorize]
-    public async Task<IActionResult> Create(CreateTourRequest request)
+    public async Task<IActionResult> Create(
+        [FromBody] CreateTourRequest request,
+        CancellationToken cancellationToken)
     {
-        var user = await GetCurrentUserAsync();
+        var user = await GetCurrentUserAsync(cancellationToken);
 
         if (user == null)
             return Unauthorized();
@@ -154,18 +212,17 @@ public class ToursController : ControllerBase
             return Forbid();
         }
 
-        if (string.IsNullOrWhiteSpace(request.Name) ||
-            request.DurationDays <= 0 ||
-            request.PricePerPerson < 0)
+        if (!IsValidTourRequest(request))
         {
             return BadRequest(new
             {
-                message = "Перевірте назву, тривалість та ціну туру."
+                message = "Перевірте назву, тип, місто, тривалість, ціну та обов'язкові поля туру."
             });
         }
 
-        var cityExists = await _db.Set<City>()
-            .AnyAsync(x => x.Id == request.CityId);
+        var cityExists = await _db.Cities.AnyAsync(
+            x => x.Id == request.CityId,
+            cancellationToken);
 
         if (!cityExists)
             return BadRequest(new { message = "Місто не знайдено." });
@@ -178,22 +235,33 @@ public class ToursController : ControllerBase
             CityId = request.CityId,
             DurationDays = request.DurationDays,
             PricePerPerson = request.PricePerPerson,
-            Description = request.Description,
-            Included = request.Included,
-            NotIncluded = request.NotIncluded,
-            TravelConditions = request.TravelConditions,
-            CancellationPolicy = request.CancellationPolicy,
-            Status = ModerationStatus.Pending
+            Description = request.Description.Trim(),
+            Included = request.Included.Trim(),
+            NotIncluded = string.IsNullOrWhiteSpace(request.NotIncluded)
+                ? null
+                : request.NotIncluded.Trim(),
+            TravelConditions = request.TravelConditions.Trim(),
+            CancellationPolicy = request.CancellationPolicy.Trim(),
+            Status = ModerationStatus.Pending,
+            CreatedAt = DateTime.UtcNow
         };
 
-        _db.Set<Tour>().Add(tour);
-
-        await _db.SaveChangesAsync();
+        _db.Tours.Add(tour);
+        await _db.SaveChangesAsync(cancellationToken);
 
         return CreatedAtAction(
             nameof(GetById),
             new { id = tour.Id },
-            tour);
+            new
+            {
+                tour.Id,
+                tour.Name,
+                Type = tour.Type.ToString(),
+                tour.CityId,
+                tour.DurationDays,
+                tour.PricePerPerson,
+                Status = tour.Status.ToString()
+            });
     }
 
     // PUT: api/tours/5
@@ -201,26 +269,29 @@ public class ToursController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Update(
         int id,
-        UpdateTourRequest request)
+        [FromBody] UpdateTourRequest request,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound();
+            return NotFound(new { message = "Тур не знайдено." });
 
-        if (!await CanManageTourAsync(tour))
+        if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
 
-        if (string.IsNullOrWhiteSpace(request.Name) ||
-            request.DurationDays <= 0 ||
-            request.PricePerPerson < 0)
+        if (!IsValidTourRequest(request))
         {
-            return BadRequest(new { message = "Некоректні дані туру." });
+            return BadRequest(new
+            {
+                message = "Перевірте дані туру."
+            });
         }
 
-        var cityExists = await _db.Set<City>()
-            .AnyAsync(x => x.Id == request.CityId);
+        var cityExists = await _db.Cities.AnyAsync(
+            x => x.Id == request.CityId,
+            cancellationToken);
 
         if (!cityExists)
             return BadRequest(new { message = "Місто не знайдено." });
@@ -230,58 +301,68 @@ public class ToursController : ControllerBase
         tour.CityId = request.CityId;
         tour.DurationDays = request.DurationDays;
         tour.PricePerPerson = request.PricePerPerson;
-        tour.Description = request.Description;
-        tour.Included = request.Included;
-        tour.NotIncluded = request.NotIncluded;
-        tour.TravelConditions = request.TravelConditions;
-        tour.CancellationPolicy = request.CancellationPolicy;
+        tour.Description = request.Description.Trim();
+        tour.Included = request.Included.Trim();
+        tour.NotIncluded = string.IsNullOrWhiteSpace(request.NotIncluded)
+            ? null
+            : request.NotIncluded.Trim();
+        tour.TravelConditions = request.TravelConditions.Trim();
+        tour.CancellationPolicy = request.CancellationPolicy.Trim();
 
-        var user = await GetCurrentUserAsync();
+        var user = await GetCurrentUserAsync(cancellationToken);
 
         if (user?.Role != UserRole.Admin)
+        {
             tour.Status = ModerationStatus.Pending;
+            tour.RejectionReason = null;
+        }
 
-        await _db.SaveChangesAsync();
+        await _db.SaveChangesAsync(cancellationToken);
 
-        return Ok(tour);
+        return Ok(new
+        {
+            message = "Тур оновлено.",
+            tour.Id,
+            tour.Name,
+            Status = tour.Status.ToString()
+        });
     }
 
     // DELETE: api/tours/5
     [HttpDelete("{id:int}")]
     [Authorize]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
-            .Include(x => x.Dates)
-            .Include(x => x.Days)
-            .Include(x => x.RoutePoints)
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound();
+            return NotFound(new { message = "Тур не знайдено." });
 
-        if (!await CanManageTourAsync(tour))
+        if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
 
-        var hasActiveBookings = await _db.Set<Booking>()
-            .AnyAsync(x =>
-                x.Type == BookingType.Tour &&
-                x.TourDate != null &&
-                x.TourDate.TourId == id &&
-                x.Status != BookingStatus.Cancelled &&
-                x.Status != BookingStatus.Rejected);
+        var hasBookings = await _db.Bookings.AnyAsync(
+            x => x.TourDate != null &&
+                 x.TourDate.TourId == id,
+            cancellationToken);
 
-        if (hasActiveBookings)
+        var hasReviews = await _db.Reviews.AnyAsync(
+            x => x.TourId == id,
+            cancellationToken);
+
+        if (hasBookings || hasReviews)
         {
             return Conflict(new
             {
-                message = "Неможливо видалити тур, для якого існують активні бронювання."
+                message = "Неможливо видалити тур, оскільки з ним пов'язані бронювання або відгуки."
             });
         }
 
-        _db.Set<Tour>().Remove(tour);
-
-        await _db.SaveChangesAsync();
+        _db.Tours.Remove(tour);
+        await _db.SaveChangesAsync(cancellationToken);
 
         return NoContent();
     }
@@ -291,15 +372,16 @@ public class ToursController : ControllerBase
     [Authorize]
     public async Task<IActionResult> AddDate(
         int id,
-        CreateTourDateRequest request)
+        [FromBody] CreateTourDateRequest request,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound();
+            return NotFound(new { message = "Тур не знайдено." });
 
-        if (!await CanManageTourAsync(tour))
+        if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
 
         if (request.DepartureDate < DateOnly.FromDateTime(DateTime.UtcNow) ||
@@ -307,7 +389,20 @@ public class ToursController : ControllerBase
         {
             return BadRequest(new
             {
-                message = "Некоректна дата або кількість місць."
+                message = "Дата не може бути в минулому, а кількість місць має бути більшою за нуль."
+            });
+        }
+
+        var dateExists = await _db.TourDates.AnyAsync(
+            x => x.TourId == id &&
+                 x.DepartureDate == request.DepartureDate,
+            cancellationToken);
+
+        if (dateExists)
+        {
+            return Conflict(new
+            {
+                message = "Для цього туру така дата вже існує."
             });
         }
 
@@ -319,9 +414,8 @@ public class ToursController : ControllerBase
             AvailableSeats = request.TotalSeats
         };
 
-        _db.Set<TourDate>().Add(date);
-
-        await _db.SaveChangesAsync();
+        _db.TourDates.Add(date);
+        await _db.SaveChangesAsync(cancellationToken);
 
         return Ok(date);
     }
@@ -329,21 +423,24 @@ public class ToursController : ControllerBase
     // GET: api/tours/5/dates
     [HttpGet("{id:int}/dates")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetDates(int id)
+    public async Task<IActionResult> GetDates(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var tourExists = await _db.Set<Tour>()
-            .AnyAsync(x =>
-                x.Id == id &&
-                x.Status == ModerationStatus.Published);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
-        if (!tourExists)
+        if (tour == null ||
+            !await CanViewPrivateTourAsync(tour, cancellationToken))
+        {
             return NotFound();
+        }
 
-        var dates = await _db.Set<TourDate>()
+        var dates = await _db.TourDates
             .AsNoTracking()
             .Where(x => x.TourId == id)
             .OrderBy(x => x.DepartureDate)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(dates);
     }
@@ -353,21 +450,39 @@ public class ToursController : ControllerBase
     [Authorize]
     public async Task<IActionResult> AddDay(
         int id,
-        CreateTourDayRequest request)
+        [FromBody] CreateTourDayRequest request,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound();
+            return NotFound(new { message = "Тур не знайдено." });
 
-        if (!await CanManageTourAsync(tour))
+        if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
 
         if (request.DayNumber <= 0 ||
-            string.IsNullOrWhiteSpace(request.Title))
+            string.IsNullOrWhiteSpace(request.Title) ||
+            request.Title.Trim().Length > 200)
         {
-            return BadRequest(new { message = "Некоректні дані дня туру." });
+            return BadRequest(new
+            {
+                message = "Номер дня має бути додатним, назва обов'язкова та не довша за 200 символів."
+            });
+        }
+
+        var dayExists = await _db.TourDays.AnyAsync(
+            x => x.TourId == id &&
+                 x.DayNumber == request.DayNumber,
+            cancellationToken);
+
+        if (dayExists)
+        {
+            return Conflict(new
+            {
+                message = "Такий номер дня вже використовується в цьому турі."
+            });
         }
 
         var day = new TourDay
@@ -375,12 +490,11 @@ public class ToursController : ControllerBase
             TourId = id,
             DayNumber = request.DayNumber,
             Title = request.Title.Trim(),
-            Description = request.Description
+            Description = request.Description?.Trim() ?? string.Empty
         };
 
-        _db.Set<TourDay>().Add(day);
-
-        await _db.SaveChangesAsync();
+        _db.TourDays.Add(day);
+        await _db.SaveChangesAsync(cancellationToken);
 
         return Ok(day);
     }
@@ -388,21 +502,24 @@ public class ToursController : ControllerBase
     // GET: api/tours/5/days
     [HttpGet("{id:int}/days")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetDays(int id)
+    public async Task<IActionResult> GetDays(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var tourExists = await _db.Set<Tour>()
-            .AnyAsync(x =>
-                x.Id == id &&
-                x.Status == ModerationStatus.Published);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
-        if (!tourExists)
+        if (tour == null ||
+            !await CanViewPrivateTourAsync(tour, cancellationToken))
+        {
             return NotFound();
+        }
 
-        var days = await _db.Set<TourDay>()
+        var days = await _db.TourDays
             .AsNoTracking()
             .Where(x => x.TourId == id)
             .OrderBy(x => x.DayNumber)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(days);
     }
@@ -412,25 +529,43 @@ public class ToursController : ControllerBase
     [Authorize]
     public async Task<IActionResult> AddRoutePoint(
         int id,
-        CreateTourRoutePointRequest request)
+        [FromBody] CreateTourRoutePointRequest request,
+        CancellationToken cancellationToken)
     {
-        var tour = await _db.Set<Tour>()
-            .FirstOrDefaultAsync(x => x.Id == id);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound();
+            return NotFound(new { message = "Тур не знайдено." });
 
-        if (!await CanManageTourAsync(tour))
+        if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
 
         if (request.SortOrder < 0 ||
             string.IsNullOrWhiteSpace(request.Name) ||
-            request.Latitude < -90 ||
-            request.Latitude > 90 ||
-            request.Longitude < -180 ||
-            request.Longitude > 180)
+            request.Name.Trim().Length > 200 ||
+            !double.IsFinite(request.Latitude) ||
+            !double.IsFinite(request.Longitude) ||
+            request.Latitude is < -90 or > 90 ||
+            request.Longitude is < -180 or > 180)
         {
-            return BadRequest(new { message = "Некоректні дані точки маршруту." });
+            return BadRequest(new
+            {
+                message = "Перевірте назву, порядок та координати точки маршруту."
+            });
+        }
+
+        var orderExists = await _db.TourRoutePoints.AnyAsync(
+            x => x.TourId == id &&
+                 x.SortOrder == request.SortOrder,
+            cancellationToken);
+
+        if (orderExists)
+        {
+            return Conflict(new
+            {
+                message = "Цей порядковий номер точки вже використовується."
+            });
         }
 
         var point = new TourRoutePoint
@@ -442,9 +577,8 @@ public class ToursController : ControllerBase
             Longitude = request.Longitude
         };
 
-        _db.Set<TourRoutePoint>().Add(point);
-
-        await _db.SaveChangesAsync();
+        _db.TourRoutePoints.Add(point);
+        await _db.SaveChangesAsync(cancellationToken);
 
         return Ok(point);
     }
@@ -452,21 +586,24 @@ public class ToursController : ControllerBase
     // GET: api/tours/5/route
     [HttpGet("{id:int}/route")]
     [AllowAnonymous]
-    public async Task<IActionResult> GetRoute(int id)
+    public async Task<IActionResult> GetRoute(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var tourExists = await _db.Set<Tour>()
-            .AnyAsync(x =>
-                x.Id == id &&
-                x.Status == ModerationStatus.Published);
+        var tour = await _db.Tours
+            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
-        if (!tourExists)
+        if (tour == null ||
+            !await CanViewPrivateTourAsync(tour, cancellationToken))
+        {
             return NotFound();
+        }
 
-        var points = await _db.Set<TourRoutePoint>()
+        var points = await _db.TourRoutePoints
             .AsNoTracking()
             .Where(x => x.TourId == id)
             .OrderBy(x => x.SortOrder)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(points);
     }

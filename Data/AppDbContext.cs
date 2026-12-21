@@ -43,6 +43,9 @@ public class AppDbContext : DbContext
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<ManagerAssignment> ManagerAssignments => Set<ManagerAssignment>();
 
+    // PAGES
+    public DbSet<Page> Pages => Set<Page>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -648,6 +651,27 @@ public class AppDbContext : DbContext
                 .WithMany()
                 .HasForeignKey(m => m.TourId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // PAGE
+        modelBuilder.Entity<Page>(entity =>
+        {
+            entity.HasKey(p => p.Id);
+
+            entity.Property(p => p.Slug)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.HasIndex(p => p.Slug)
+                .IsUnique();
+
+            entity.Property(p => p.Title)
+                .IsRequired()
+                .HasMaxLength(200);
+
+            entity.Property(p => p.Content)
+                .IsRequired()
+                .HasColumnType("nvarchar(max)");
         });
     }
 }

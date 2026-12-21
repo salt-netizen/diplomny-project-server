@@ -29,14 +29,87 @@ public class ReviewsController : ControllerBase
                 ? id
                 : null;
 
-    private static bool IsValidRating(int rating)
+    private static bool IsValidRating(int rating) =>
+        rating is >= 1 and <= 5;
+
+    private static bool IsValidOptionalRating(int? rating) =>
+        rating == null || IsValidRating(rating.Value);
+
+    private static bool IsValidReview(CreateReviewRequest request) =>
+        IsValidRating(request.Rating) &&
+        IsValidOptionalRating(request.CleanlinessRating) &&
+        IsValidOptionalRating(request.LocationRating) &&
+        IsValidOptionalRating(request.StaffRating) &&
+        IsValidOptionalRating(request.ValueRating) &&
+        !string.IsNullOrWhiteSpace(request.Text) &&
+        request.Text.Trim().Length <= 5000;
+
+    private static bool IsValidReview(UpdateReviewRequest request) =>
+        IsValidRating(request.Rating) &&
+        IsValidOptionalRating(request.CleanlinessRating) &&
+        IsValidOptionalRating(request.LocationRating) &&
+        IsValidOptionalRating(request.StaffRating) &&
+        IsValidOptionalRating(request.ValueRating) &&
+        !string.IsNullOrWhiteSpace(request.Text) &&
+        request.Text.Trim().Length <= 5000;
+
+    private async Task RecalculateRatingAsync(
+        int? propertyId,
+        int? tourId)
     {
-        return rating >= 1 && rating <= 5;
+        if (propertyId.HasValue)
+        {
+            var property = await _db.Properties
+                .FirstOrDefaultAsync(x => x.Id == propertyId.Value);
+
+            if (property != null)
+            {
+                var ratings = await _db.Reviews
+                    .Where(x =>
+                        x.PropertyId == propertyId.Value &&
+                        !x.IsHidden)
+                    .Select(x => x.Rating)
+                    .ToListAsync();
+
+                property.ReviewsCount = ratings.Count;
+                property.Rating = ratings.Count == 0
+                    ? 0
+                    : Math.Round((decimal)ratings.Average(), 2);
+            }
+        }
+
+        if (tourId.HasValue)
+        {
+            var tour = await _db.Tours
+                .FirstOrDefaultAsync(x => x.Id == tourId.Value);
+
+            if (tour != null)
+            {
+                var ratings = await _db.Reviews
+                    .Where(x =>
+                        x.TourId == tourId.Value &&
+                        !x.IsHidden)
+                    .Select(x => x.Rating)
+                    .ToListAsync();
+
+                tour.ReviewsCount = ratings.Count;
+                tour.Rating = ratings.Count == 0
+                    ? 0
+                    : Math.Round((decimal)ratings.Average(), 2);
+            }
+        }
     }
 
-    private static bool IsValidOptionalRating(int? rating)
+    private static void ApplyReview(
+        Review review,
+        UpdateReviewRequest request)
     {
-        return rating == null || IsValidRating(rating.Value);
+        review.Rating = request.Rating;
+        review.CleanlinessRating = request.CleanlinessRating;
+        review.LocationRating = request.LocationRating;
+        review.StaffRating = request.StaffRating;
+        review.ValueRating = request.ValueRating;
+        review.Text = request.Text.Trim();
     }
 
     // GET: api/reviews
@@ -48,25 +121,48 @@ public class ReviewsController : ControllerBase
         [FromQuery] int? propertyId,
         [FromQuery] int? tourId)
     {
-        var query = _db.Set<Review>()
+        if (propertyId.HasValue && tourId.HasValue)
+        {
+            return BadRequest(new
+            {
+                message = "Можна вказати або propertyId, або tourId."
+            });
+        }
+
+        if (propertyId <= 0 || tourId <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
+
+        var query = _db.Reviews
             .AsNoTracking()
             .Include(x => x.Author)
             .Where(x => !x.IsHidden);
 
         if (propertyId.HasValue)
-        {
-            query = query.Where(x =>
-                x.PropertyId == propertyId.Value);
-        }
+            query = query.Where(x => x.PropertyId == propertyId.Value);
 
         if (tourId.HasValue)
-        {
-            query = query.Where(x =>
-                x.TourId == tourId.Value);
-        }
+            query = query.Where(x => x.TourId == tourId.Value);
 
         var reviews = await query
             .OrderByDescending(x => x.CreatedAt)
+            .Select(x => new
+            {
+                x.Id,
+                x.BookingId,
+                x.AuthorId,
+                AuthorName = x.Author.FirstName,
+                x.PropertyId,
+                x.TourId,
+                x.Rating,
+                x.CleanlinessRating,
+                x.LocationRating,
+                x.StaffRating,
+                x.ValueRating,
+                x.Text,
+                x.OwnerReply,
+                x.OwnerReplyAt,
+                x.CreatedAt
+            })
             .ToListAsync();
 
         return Ok(reviews);
@@ -77,67 +173,67 @@ public class ReviewsController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> GetById(int id)
     {
-        var review = await _db.Set<Review>()
+        var review = await _db.Reviews
             .AsNoTracking()
-            .Include(x => x.Author)
-            .FirstOrDefaultAsync(x =>
-                x.Id == id &&
-                !x.IsHidden);
+            .Where(x => x.Id == id && !x.IsHidden)
+            .Select(x => new
+            {
+                x.Id,
+                x.BookingId,
+                x.AuthorId,
+                AuthorName = x.Author.FirstName,
+                x.PropertyId,
+                x.TourId,
+                x.Rating,
+                x.CleanlinessRating,
+                x.LocationRating,
+                x.StaffRating,
+                x.ValueRating,
+                x.Text,
+                x.OwnerReply,
+                x.OwnerReplyAt,
+                x.CreatedAt
+            })
+            .FirstOrDefaultAsync();
 
-        if (review == null)
-            return NotFound();
-
-        return Ok(review);
+        return review == null ? NotFound() : Ok(review);
     }
 
     // POST: api/reviews
     [HttpPost]
     [Authorize]
     public async Task<IActionResult> Create(
-        CreateReviewRequest request)
+        [FromBody] CreateReviewRequest request)
     {
         if (CurrentUserId is not int userId)
             return Unauthorized();
 
-        if (!IsValidRating(request.Rating) ||
-            !IsValidOptionalRating(request.CleanlinessRating) ||
-            !IsValidOptionalRating(request.LocationRating) ||
-            !IsValidOptionalRating(request.StaffRating) ||
-            !IsValidOptionalRating(request.ValueRating) ||
-            string.IsNullOrWhiteSpace(request.Text))
+        if (!IsValidReview(request))
         {
             return BadRequest(new
             {
-                message = "Оцінки мають бути від 1 до 5, текст відгуку обов'язковий."
+                message = "Оцінки мають бути від 1 до 5, а текст — від 1 до 5000 символів."
             });
         }
 
-        var booking = await _db.Set<Booking>()
+        var booking = await _db.Bookings
             .Include(x => x.TourDate)
             .FirstOrDefaultAsync(x =>
                 x.Id == request.BookingId &&
                 x.ClientId == userId);
 
         if (booking == null)
-        {
-            return NotFound(new
-            {
-                message = "Ваше бронювання не знайдено."
-            });
-        }
+            return NotFound(new { message = "Ваше бронювання не знайдено." });
 
         if (booking.Status != BookingStatus.Completed)
         {
             return BadRequest(new
             {
-                message = "Відгук можна залишити після завершення бронювання."
+                message = "Відгук можна залишити лише після завершення бронювання."
             });
         }
 
-        var alreadyReviewed = await _db.Set<Review>()
-            .AnyAsync(x => x.BookingId == booking.Id);
-
-        if (alreadyReviewed)
+        if (await _db.Reviews.AnyAsync(x => x.BookingId == booking.Id))
         {
             return Conflict(new
             {
@@ -150,54 +246,58 @@ public class ReviewsController : ControllerBase
 
         if (booking.Type == BookingType.Property)
         {
-            propertyId = booking.PropertyId;
+            if (booking.PropertyId == null)
+                return BadRequest(new { message = "У бронюванні не вказано житло." });
 
-            if (propertyId == null)
-            {
-                return BadRequest(new
-                {
-                    message = "У бронюванні не вказано житло."
-                });
-            }
+            propertyId = booking.PropertyId;
         }
         else if (booking.Type == BookingType.Tour)
         {
             if (booking.TourDate == null)
-            {
-                return BadRequest(new
-                {
-                    message = "У бронюванні не вказано дату туру."
-                });
-            }
+                return BadRequest(new { message = "У бронюванні не вказано дату туру." });
 
             tourId = booking.TourDate.TourId;
+        }
+        else
+        {
+            return BadRequest(new { message = "Невідомий тип бронювання." });
         }
 
         var review = new Review
         {
             BookingId = booking.Id,
             AuthorId = userId,
-
             PropertyId = propertyId,
             TourId = tourId,
-
             Rating = request.Rating,
             CleanlinessRating = request.CleanlinessRating,
             LocationRating = request.LocationRating,
             StaffRating = request.StaffRating,
             ValueRating = request.ValueRating,
-
-            Text = request.Text.Trim()
+            Text = request.Text.Trim(),
+            CreatedAt = DateTime.UtcNow
         };
 
-        _db.Set<Review>().Add(review);
+        _db.Reviews.Add(review);
+        await _db.SaveChangesAsync();
 
+        await RecalculateRatingAsync(propertyId, tourId);
         await _db.SaveChangesAsync();
 
         return CreatedAtAction(
             nameof(GetById),
             new { id = review.Id },
-            review);
+            new
+            {
+                review.Id,
+                review.BookingId,
+                review.AuthorId,
+                review.PropertyId,
+                review.TourId,
+                review.Rating,
+                review.Text,
+                review.CreatedAt
+            });
     }
 
     // PUT: api/reviews/5
@@ -205,17 +305,12 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Update(
         int id,
-        UpdateReviewRequest request)
+        [FromBody] UpdateReviewRequest request)
     {
         if (CurrentUserId is not int userId)
             return Unauthorized();
 
-        if (!IsValidRating(request.Rating) ||
-            !IsValidOptionalRating(request.CleanlinessRating) ||
-            !IsValidOptionalRating(request.LocationRating) ||
-            !IsValidOptionalRating(request.StaffRating) ||
-            !IsValidOptionalRating(request.ValueRating) ||
-            string.IsNullOrWhiteSpace(request.Text))
+        if (!IsValidReview(request))
         {
             return BadRequest(new
             {
@@ -223,7 +318,7 @@ public class ReviewsController : ControllerBase
             });
         }
 
-        var review = await _db.Set<Review>()
+        var review = await _db.Reviews
             .FirstOrDefaultAsync(x => x.Id == id);
 
         if (review == null)
@@ -240,16 +335,27 @@ public class ReviewsController : ControllerBase
             });
         }
 
-        review.Rating = request.Rating;
-        review.CleanlinessRating = request.CleanlinessRating;
-        review.LocationRating = request.LocationRating;
-        review.StaffRating = request.StaffRating;
-        review.ValueRating = request.ValueRating;
-        review.Text = request.Text.Trim();
+        ApplyReview(review, request);
 
         await _db.SaveChangesAsync();
 
-        return Ok(review);
+        await RecalculateRatingAsync(review.PropertyId, review.TourId);
+        await _db.SaveChangesAsync();
+
+        return Ok(new
+        {
+            review.Id,
+            review.BookingId,
+            review.Rating,
+            review.CleanlinessRating,
+            review.LocationRating,
+            review.StaffRating,
+            review.ValueRating,
+            review.Text,
+            review.OwnerReply,
+            review.OwnerReplyAt,
+            review.CreatedAt
+        });
     }
 
     // DELETE: api/reviews/5
@@ -260,7 +366,7 @@ public class ReviewsController : ControllerBase
         if (CurrentUserId is not int userId)
             return Unauthorized();
 
-        var review = await _db.Set<Review>()
+        var review = await _db.Reviews
             .FirstOrDefaultAsync(x => x.Id == id);
 
         if (review == null)
@@ -269,8 +375,13 @@ public class ReviewsController : ControllerBase
         if (review.AuthorId != userId)
             return Forbid();
 
-        _db.Set<Review>().Remove(review);
+        var propertyId = review.PropertyId;
+        var tourId = review.TourId;
 
+        _db.Reviews.Remove(review);
+        await _db.SaveChangesAsync();
+
+        await RecalculateRatingAsync(propertyId, tourId);
         await _db.SaveChangesAsync();
 
         return NoContent();
@@ -281,20 +392,21 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Reply(
         int id,
-        OwnerReplyRequest request)
+        [FromBody] OwnerReplyRequest request)
     {
         if (CurrentUserId is not int userId)
             return Unauthorized();
 
-        if (string.IsNullOrWhiteSpace(request.OwnerReply))
+        if (string.IsNullOrWhiteSpace(request.OwnerReply) ||
+            request.OwnerReply.Trim().Length > 2000)
         {
             return BadRequest(new
             {
-                message = "Відповідь не може бути порожньою."
+                message = "Відповідь має містити від 1 до 2000 символів."
             });
         }
 
-        var review = await _db.Set<Review>()
+        var review = await _db.Reviews
             .Include(x => x.Property)
             .Include(x => x.Tour)
             .FirstOrDefaultAsync(x => x.Id == id);
@@ -302,18 +414,19 @@ public class ReviewsController : ControllerBase
         if (review == null)
             return NotFound();
 
-        var user = await _db.Set<User>()
-            .FirstOrDefaultAsync(x => x.Id == userId);
+        if (review.IsHidden)
+            return BadRequest(new { message = "Не можна відповідати на прихований відгук." });
+
+        var user = await _db.Users
+            .FirstOrDefaultAsync(x => x.Id == userId && !x.IsDeleted && !x.IsBlocked);
 
         if (user == null)
             return Unauthorized();
 
-        bool canReply =
+        var canReply =
             user.Role == UserRole.Admin ||
-            (review.Property != null &&
-             review.Property.OwnerId == userId) ||
-            (review.Tour != null &&
-             review.Tour.ManagerId == userId);
+            (review.Property != null && review.Property.OwnerId == userId) ||
+            (review.Tour != null && review.Tour.ManagerId == userId);
 
         if (!canReply)
             return Forbid();
@@ -323,7 +436,12 @@ public class ReviewsController : ControllerBase
 
         await _db.SaveChangesAsync();
 
-        return Ok(review);
+        return Ok(new
+        {
+            review.Id,
+            review.OwnerReply,
+            review.OwnerReplyAt
+        });
     }
 
     // PATCH: api/reviews/5/hide
@@ -334,22 +452,33 @@ public class ReviewsController : ControllerBase
         if (CurrentUserId is not int userId)
             return Unauthorized();
 
-        var user = await _db.Set<User>()
-            .FirstOrDefaultAsync(x => x.Id == userId);
+        var user = await _db.Users
+            .FirstOrDefaultAsync(x => x.Id == userId && !x.IsDeleted && !x.IsBlocked);
 
         if (user?.Role != UserRole.Admin)
             return Forbid();
 
-        var review = await _db.Set<Review>()
+        var review = await _db.Reviews
             .FirstOrDefaultAsync(x => x.Id == id);
 
         if (review == null)
             return NotFound();
 
+        if (review.IsHidden)
+            return Ok(new { message = "Відгук уже приховано.", review.Id });
+
         review.IsHidden = true;
 
         await _db.SaveChangesAsync();
 
-        return Ok(review);
+        await RecalculateRatingAsync(review.PropertyId, review.TourId);
+        await _db.SaveChangesAsync();
+
+        return Ok(new
+        {
+            message = "Відгук приховано.",
+            review.Id,
+            review.IsHidden
+        });
     }
 }

@@ -33,7 +33,9 @@ if (!string.IsNullOrWhiteSpace(logDirectory))
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
-    .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+    .MinimumLevel.Override(
+        "Microsoft.AspNetCore",
+        Serilog.Events.LogEventLevel.Warning)
     .Enrich.FromLogContext()
     .WriteTo.File(
         path: logPath,
@@ -174,6 +176,15 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+// Seed countries
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider
+        .GetRequiredService<AppDbContext>();
+
+    await CountrySeeder.SeedAsync(db);
+}
 
 // Swagger
 if (app.Environment.IsDevelopment())

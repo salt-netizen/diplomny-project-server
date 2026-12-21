@@ -1,5 +1,4 @@
-﻿
-using DiplomnyProject.Server.Data;
+﻿using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.Models;
 
 using Microsoft.AspNetCore.Authorization;
@@ -20,19 +19,23 @@ public class ClientsController : ControllerBase
         _db = db;
     }
 
+    // GET: api/clients
     [HttpGet]
     public async Task<IActionResult> GetClients(
         [FromQuery] string? search,
         [FromQuery] bool? isBlocked,
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 20)
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
         page = Math.Max(page, 1);
         pageSize = Math.Clamp(pageSize, 1, 100);
 
-        var query = _db.Set<User>()
+        var query = _db.Users
             .AsNoTracking()
-            .Where(u => u.Role == UserRole.Client && !u.IsDeleted);
+            .Where(u =>
+                u.Role == UserRole.Client &&
+                !u.IsDeleted);
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -48,11 +51,12 @@ public class ClientsController : ControllerBase
         if (isBlocked.HasValue)
             query = query.Where(u => u.IsBlocked == isBlocked.Value);
 
-        var totalCount = await query.CountAsync();
+        var totalCount = await query.CountAsync(cancellationToken);
 
         var clients = await query
             .OrderBy(u => u.LastName)
             .ThenBy(u => u.FirstName)
+            .ThenBy(u => u.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(u => new
@@ -64,9 +68,9 @@ public class ClientsController : ControllerBase
                 u.Phone,
                 u.AvatarUrl,
                 u.IsBlocked,
-                u.IsDeleted
+                u.IsEmailVerified
             })
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(new
         {
@@ -78,12 +82,18 @@ public class ClientsController : ControllerBase
         });
     }
 
+    // GET: api/clients/{id}
     [HttpGet("{id:int}")]
-    public async Task<IActionResult> GetClient(int id)
+    public async Task<IActionResult> GetClient(
+        int id,
+        CancellationToken cancellationToken)
     {
-        var client = await _db.Set<User>()
+        var client = await _db.Users
             .AsNoTracking()
-            .Where(u => u.Id == id && u.Role == UserRole.Client)
+            .Where(u =>
+                u.Id == id &&
+                u.Role == UserRole.Client &&
+                !u.IsDeleted)
             .Select(u => new
             {
                 u.Id,
@@ -93,15 +103,14 @@ public class ClientsController : ControllerBase
                 u.Phone,
                 u.AvatarUrl,
                 u.IsBlocked,
-                u.IsDeleted,
-                BookingsCount = _db.Set<Booking>()
-                    .Count(b => b.ClientId == u.Id),
-                CompletedBookingsCount = _db.Set<Booking>()
-                    .Count(b =>
-                        b.ClientId == u.Id &&
-                        b.Status == BookingStatus.Completed)
+                u.IsEmailVerified,
+                BookingsCount = _db.Bookings.Count(
+                    b => b.ClientId == u.Id),
+                CompletedBookingsCount = _db.Bookings.Count(
+                    b => b.ClientId == u.Id &&
+                         b.Status == BookingStatus.Completed)
             })
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync(cancellationToken);
 
         if (client == null)
             return NotFound(new { message = "Клієнта не знайдено." });
@@ -109,29 +118,35 @@ public class ClientsController : ControllerBase
         return Ok(client);
     }
 
+    // GET: api/clients/{id}/bookings
     [HttpGet("{id:int}/bookings")]
     public async Task<IActionResult> GetClientBookings(
         int id,
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 20)
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
         page = Math.Max(page, 1);
         pageSize = Math.Clamp(pageSize, 1, 100);
 
-        var clientExists = await _db.Set<User>()
-            .AnyAsync(u => u.Id == id && u.Role == UserRole.Client);
+        var clientExists = await _db.Users.AnyAsync(
+            u => u.Id == id &&
+                 u.Role == UserRole.Client &&
+                 !u.IsDeleted,
+            cancellationToken);
 
         if (!clientExists)
             return NotFound(new { message = "Клієнта не знайдено." });
 
-        var query = _db.Set<Booking>()
+        var query = _db.Bookings
             .AsNoTracking()
             .Where(b => b.ClientId == id);
 
-        var totalCount = await query.CountAsync();
+        var totalCount = await query.CountAsync(cancellationToken);
 
         var bookings = await query
             .OrderByDescending(b => b.CreatedAt)
+            .ThenByDescending(b => b.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(b => new
@@ -140,8 +155,13 @@ public class ClientsController : ControllerBase
                 b.Number,
                 Type = b.Type.ToString(),
                 b.PropertyId,
+                PropertyName = b.Property != null ? b.Property.Name : null,
                 b.RoomId,
+                RoomName = b.Room != null ? b.Room.Name : null,
                 b.TourDateId,
+                TourName = b.TourDate != null
+                    ? b.TourDate.Tour.Name
+                    : null,
                 b.DateFrom,
                 b.DateTo,
                 b.GuestsCount,
@@ -149,7 +169,7 @@ public class ClientsController : ControllerBase
                 Status = b.Status.ToString(),
                 b.CreatedAt
             })
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
         return Ok(new
         {
