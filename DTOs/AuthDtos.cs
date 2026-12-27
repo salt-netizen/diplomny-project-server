@@ -1,5 +1,4 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace DiplomnyProject.Server.DTOs;
 
@@ -19,6 +18,16 @@ public class RegisterRequest
 
     [MaxLength(30)]
     public string? Phone { get; set; }
+
+    [Required]
+    public RegistrationAccountType? AccountType { get; set; }
+}
+
+public enum RegistrationAccountType
+{
+    Owner,
+    Guest,
+    Both
 }
 
 public class LoginRequest
@@ -41,6 +50,10 @@ public class UserInfo
     public string LastName { get; set; } = string.Empty;
 
     public string Role { get; set; } = string.Empty;
+
+    public bool IsOwner { get; set; }
+
+    public bool IsClient { get; set; }
 
     public string? AvatarUrl { get; set; }
 

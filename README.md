@@ -25,6 +25,9 @@
 ## Зв'язок із клієнтом
 Цей API використовує клієнтська частина: https://github.com/salt-netizen/diplomny-project-client
 CORS дозволений для http://localhost:5173.
+Відправлення емейлів з пошти: merydian.tours@gmail.com
+Юзернейм: Merydian
+Пароль: ehrx mfib jyui nbco
 
 ## Команда
 - Мамай Надія — backend

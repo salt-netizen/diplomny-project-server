@@ -42,6 +42,17 @@ public class AuthController : ControllerBase
         RegisterRequest request,
         CancellationToken cancellationToken)
     {
+        if (request.AccountType == null ||
+            !Enum.IsDefined(
+                typeof(RegistrationAccountType),
+                request.AccountType.Value))
+        {
+            return BadRequest(new
+            {
+                message = "Оберіть тип акаунта: Owner, Guest або Both."
+            });
+        }
+
         var email = NormalizeEmail(request.Email);
 
         if (await _db.Users.AnyAsync(
@@ -54,6 +65,15 @@ public class AuthController : ControllerBase
             });
         }
 
+        var (isClient, isOwner) = request.AccountType.Value switch
+        {
+            RegistrationAccountType.Owner => (false, true),
+            RegistrationAccountType.Guest => (true, false),
+            RegistrationAccountType.Both => (true, true),
+            _ => throw new InvalidOperationException(
+                "Невідомий тип акаунта.")
+        };
+
         var user = new AppUser
         {
             Email = email,
@@ -62,7 +82,13 @@ public class AuthController : ControllerBase
             FirstName = request.FirstName.Trim(),
             LastName = request.LastName.Trim(),
             Phone = request.Phone?.Trim(),
+
+            // Системна роль не залежить від можливостей акаунта.
             Role = UserRole.Client,
+
+            IsClient = isClient,
+            IsOwner = isOwner,
+
             IsBlocked = false,
             IsDeleted = false,
             IsEmailVerified = false
@@ -193,7 +219,9 @@ public class AuthController : ControllerBase
             cancellationToken);
 
         if (user == null)
+        {
             return Ok(genericResponse);
+        }
 
         try
         {
@@ -269,7 +297,9 @@ public class AuthController : ControllerBase
         var idValue = User.FindFirst("sub")?.Value;
 
         if (!int.TryParse(idValue, out var id))
+        {
             return Unauthorized();
+        }
 
         var user = await _db.Users.FindAsync(
             new object[] { id },
@@ -308,7 +338,9 @@ public class AuthController : ControllerBase
             cancellationToken);
 
         if (user == null)
+        {
             return Ok(genericResponse);
+        }
 
         var now = DateTime.UtcNow;
 
@@ -320,7 +352,9 @@ public class AuthController : ControllerBase
             .ToListAsync(cancellationToken);
 
         foreach (var previous in previousCodes)
+        {
             previous.UsedAt = now;
+        }
 
         var code = GenerateSixDigitCode();
 
@@ -412,7 +446,9 @@ public class AuthController : ControllerBase
             verificationCode.Attempts++;
 
             if (verificationCode.Attempts >= 5)
+            {
                 verificationCode.UsedAt = DateTime.UtcNow;
+            }
 
             await _db.SaveChangesAsync(cancellationToken);
 
@@ -455,7 +491,9 @@ public class AuthController : ControllerBase
             .ToListAsync(cancellationToken);
 
         foreach (var previous in previousCodes)
+        {
             previous.UsedAt = now;
+        }
 
         var code = GenerateSixDigitCode();
 
@@ -529,6 +567,10 @@ public class AuthController : ControllerBase
             FirstName = user.FirstName,
             LastName = user.LastName,
             Role = user.Role.ToString(),
+
+            IsOwner = user.IsOwner,
+            IsClient = user.IsClient,
+
             AvatarUrl = user.AvatarUrl,
             IsEmailVerified = user.IsEmailVerified
         };

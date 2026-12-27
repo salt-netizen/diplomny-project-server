@@ -42,8 +42,6 @@ public class AppDbContext : DbContext
     public DbSet<AppealMessage> AppealMessages => Set<AppealMessage>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<ManagerAssignment> ManagerAssignments => Set<ManagerAssignment>();
-
-    // PAGES
     public DbSet<Page> Pages => Set<Page>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -169,7 +167,7 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Properties_Rating",
-                    "[Rating] >= 0 AND [Rating] <= 5");
+                    "\"Rating\" >= 0 AND \"Rating\" <= 5");
             });
 
             entity.HasOne(p => p.Owner)
@@ -201,15 +199,15 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Rooms_Capacity",
-                    "[Capacity] > 0");
+                    "\"Capacity\" > 0");
 
                 table.HasCheckConstraint(
                     "CK_Rooms_Quantity",
-                    "[Quantity] > 0");
+                    "\"Quantity\" > 0");
 
                 table.HasCheckConstraint(
                     "CK_Rooms_Price",
-                    "[PricePerNight] >= 0");
+                    "\"PricePerNight\" >= 0");
             });
 
             entity.HasOne(r => r.Property)
@@ -225,7 +223,7 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_BlockedDates_DateRange",
-                    "[DateTo] >= [DateFrom]");
+                    "\"DateTo\" >= \"DateFrom\"");
             });
 
             entity.HasOne(b => b.Room)
@@ -245,8 +243,8 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Photos_OneTarget",
-                    "([PropertyId] IS NOT NULL AND [TourId] IS NULL) OR " +
-                    "([PropertyId] IS NULL AND [TourId] IS NOT NULL)");
+                    "(\"PropertyId\" IS NOT NULL AND \"TourId\" IS NULL) OR " +
+                    "(\"PropertyId\" IS NULL AND \"TourId\" IS NOT NULL)");
             });
 
             entity.HasOne(p => p.Property)
@@ -277,15 +275,15 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Tours_Duration",
-                    "[DurationDays] > 0");
+                    "\"DurationDays\" > 0");
 
                 table.HasCheckConstraint(
                     "CK_Tours_Price",
-                    "[PricePerPerson] >= 0");
+                    "\"PricePerPerson\" >= 0");
 
                 table.HasCheckConstraint(
                     "CK_Tours_Rating",
-                    "[Rating] >= 0 AND [Rating] <= 5");
+                    "\"Rating\" >= 0 AND \"Rating\" <= 5");
             });
 
             entity.HasOne(t => t.Manager)
@@ -306,11 +304,11 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_TourDates_TotalSeats",
-                    "[TotalSeats] > 0");
+                    "\"TotalSeats\" > 0");
 
                 table.HasCheckConstraint(
                     "CK_TourDates_AvailableSeats",
-                    "[AvailableSeats] >= 0 AND [AvailableSeats] <= [TotalSeats]");
+                    "\"AvailableSeats\" >= 0 AND \"AvailableSeats\" <= \"TotalSeats\"");
             });
 
             entity.HasIndex(d => new { d.TourId, d.DepartureDate })
@@ -336,7 +334,7 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_TourDays_DayNumber",
-                    "[DayNumber] > 0");
+                    "\"DayNumber\" > 0");
             });
 
             entity.HasOne(d => d.Tour)
@@ -394,22 +392,22 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Bookings_TypeTarget",
-                    "([Type] = 0 AND [PropertyId] IS NOT NULL " +
-                    "AND [RoomId] IS NOT NULL AND [TourDateId] IS NULL) OR " +
-                    "([Type] = 1 AND [PropertyId] IS NULL " +
-                    "AND [RoomId] IS NULL AND [TourDateId] IS NOT NULL)");
+                    "(\"Type\" = 0 AND \"PropertyId\" IS NOT NULL " +
+                    "AND \"RoomId\" IS NOT NULL AND \"TourDateId\" IS NULL) OR " +
+                    "(\"Type\" = 1 AND \"PropertyId\" IS NULL " +
+                    "AND \"RoomId\" IS NULL AND \"TourDateId\" IS NOT NULL)");
 
                 table.HasCheckConstraint(
                     "CK_Bookings_DateRange",
-                    "[DateTo] > [DateFrom]");
+                    "\"DateTo\" > \"DateFrom\"");
 
                 table.HasCheckConstraint(
                     "CK_Bookings_GuestsCount",
-                    "[GuestsCount] > 0");
+                    "\"GuestsCount\" > 0");
 
                 table.HasCheckConstraint(
                     "CK_Bookings_TotalPrice",
-                    "[TotalPrice] >= 0");
+                    "\"TotalPrice\" >= 0");
             });
 
             entity.HasOne(b => b.Client)
@@ -465,7 +463,7 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Payments_Amount",
-                    "[Amount] >= 0");
+                    "\"Amount\" >= 0");
             });
 
             entity.HasOne(p => p.Booking)
@@ -475,7 +473,7 @@ public class AppDbContext : DbContext
 
             entity.HasIndex(p => p.ProviderTransactionId)
                 .IsUnique()
-                .HasFilter("[ProviderTransactionId] IS NOT NULL");
+                .HasFilter("\"ProviderTransactionId\" IS NOT NULL");
         });
 
         // REVIEW
@@ -491,12 +489,12 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Reviews_OneTarget",
-                    "([PropertyId] IS NOT NULL AND [TourId] IS NULL) OR " +
-                    "([PropertyId] IS NULL AND [TourId] IS NOT NULL)");
+                    "(\"PropertyId\" IS NOT NULL AND \"TourId\" IS NULL) OR " +
+                    "(\"PropertyId\" IS NULL AND \"TourId\" IS NOT NULL)");
 
                 table.HasCheckConstraint(
                     "CK_Reviews_Rating",
-                    "[Rating] >= 1 AND [Rating] <= 5");
+                    "\"Rating\" >= 1 AND \"Rating\" <= 5");
             });
 
             entity.HasOne(r => r.Booking)
@@ -545,17 +543,17 @@ public class AppDbContext : DbContext
             {
                 table.HasCheckConstraint(
                     "CK_Favorites_OneTarget",
-                    "([PropertyId] IS NOT NULL AND [TourId] IS NULL) OR " +
-                    "([PropertyId] IS NULL AND [TourId] IS NOT NULL)");
+                    "(\"PropertyId\" IS NOT NULL AND \"TourId\" IS NULL) OR " +
+                    "(\"PropertyId\" IS NULL AND \"TourId\" IS NOT NULL)");
             });
 
             entity.HasIndex(f => new { f.UserId, f.PropertyId })
                 .IsUnique()
-                .HasFilter("[PropertyId] IS NOT NULL");
+                .HasFilter("\"PropertyId\" IS NOT NULL");
 
             entity.HasIndex(f => new { f.UserId, f.TourId })
                 .IsUnique()
-                .HasFilter("[TourId] IS NOT NULL");
+                .HasFilter("\"TourId\" IS NOT NULL");
 
             entity.HasOne(f => f.User)
                 .WithMany()
@@ -626,33 +624,6 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // MANAGER ASSIGNMENT
-        modelBuilder.Entity<ManagerAssignment>(entity =>
-        {
-            entity.ToTable("ManagerAssignments", table =>
-            {
-                table.HasCheckConstraint(
-                    "CK_ManagerAssignments_OneTarget",
-                    "([PropertyId] IS NOT NULL AND [TourId] IS NULL) OR " +
-                    "([PropertyId] IS NULL AND [TourId] IS NOT NULL)");
-            });
-
-            entity.HasOne(m => m.Manager)
-                .WithMany()
-                .HasForeignKey(m => m.ManagerId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            entity.HasOne(m => m.Property)
-                .WithMany()
-                .HasForeignKey(m => m.PropertyId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            entity.HasOne(m => m.Tour)
-                .WithMany()
-                .HasForeignKey(m => m.TourId)
-                .OnDelete(DeleteBehavior.Cascade);
-        });
-
         // PAGE
         modelBuilder.Entity<Page>(entity =>
         {
@@ -670,8 +641,34 @@ public class AppDbContext : DbContext
                 .HasMaxLength(200);
 
             entity.Property(p => p.Content)
-                .IsRequired()
-                .HasColumnType("nvarchar(max)");
+                .IsRequired();
+        });
+
+        // MANAGER ASSIGNMENT
+        modelBuilder.Entity<ManagerAssignment>(entity =>
+        {
+            entity.ToTable("ManagerAssignments", table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_ManagerAssignments_OneTarget",
+                    "(\"PropertyId\" IS NOT NULL AND \"TourId\" IS NULL) OR " +
+                    "(\"PropertyId\" IS NULL AND \"TourId\" IS NOT NULL)");
+            });
+
+            entity.HasOne(m => m.Manager)
+                .WithMany()
+                .HasForeignKey(m => m.ManagerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(m => m.Property)
+                .WithMany()
+                .HasForeignKey(m => m.PropertyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(m => m.Tour)
+                .WithMany()
+                .HasForeignKey(m => m.TourId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

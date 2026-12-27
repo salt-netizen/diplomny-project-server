@@ -1,5 +1,4 @@
-﻿
-using System.Text.Json;
+﻿using System.Text.Json;
 
 using DiplomnyProject.Server.Data;
 
@@ -14,13 +13,16 @@ public class CatalogController : ControllerBase
 {
     private readonly AppDbContext _db;
     private readonly IHttpClientFactory _httpClientFactory;
+    private readonly ILogger<CatalogController> _logger;
 
     public CatalogController(
         AppDbContext db,
-        IHttpClientFactory httpClientFactory)
+        IHttpClientFactory httpClientFactory,
+        ILogger<CatalogController> logger)
     {
         _db = db;
         _httpClientFactory = httpClientFactory;
+        _logger = logger;
     }
 
     // GET: api/catalog/countries
@@ -42,7 +44,7 @@ public class CatalogController : ControllerBase
         return Ok(countries);
     }
 
-    // GET: api/catalog/cities?countryId=1
+    // GET: api/catalog/cities?countryId=230
     [HttpGet("cities")]
     public async Task<IActionResult> GetCities(
         [FromQuery] int? countryId,
@@ -50,13 +52,11 @@ public class CatalogController : ControllerBase
     {
         var query = _db.Cities
             .AsNoTracking()
-            .Include(c => c.Country)
             .AsQueryable();
 
         if (countryId.HasValue)
         {
-            query = query.Where(
-                c => c.CountryId == countryId.Value);
+            query = query.Where(c => c.CountryId == countryId.Value);
         }
 
         var cities = await query
@@ -93,13 +93,21 @@ public class CatalogController : ControllerBase
         return Ok(amenities);
     }
 
-    // GET: api/catalog/locations/search?q=Kyiv
+    // GET: api/catalog/locations/search?q=Kyiv&limit=10
     [HttpGet("locations/search")]
     public async Task<IActionResult> SearchLocations(
         [FromQuery] string q,
         [FromQuery] int limit = 10,
         CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(q))
+        {
+            return BadRequest(new
+            {
+                message = "Вкажіть пошуковий запит."
+            });
+        }
+
         return await SearchPhoton(
             q,
             limit,
@@ -107,13 +115,21 @@ public class CatalogController : ControllerBase
             cancellationToken);
     }
 
-    // GET: api/catalog/cities/search?q=Kyiv
+    // GET: api/catalog/cities/search?q=Kyiv&limit=10
     [HttpGet("cities/search")]
     public async Task<IActionResult> SearchCities(
         [FromQuery] string q,
         [FromQuery] int limit = 10,
         CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(q))
+        {
+            return BadRequest(new
+            {
+                message = "Вкажіть назву міста."
+            });
+        }
+
         return await SearchPhoton(
             q,
             limit,
@@ -121,20 +137,28 @@ public class CatalogController : ControllerBase
             cancellationToken);
     }
 
-    // GET: api/catalog/streets/search?q=Khreshchatyk&city=Kyiv
+    // GET: api/catalog/streets/search?q=Khreshchatyk&city=Kyiv&limit=10
     [HttpGet("streets/search")]
     public async Task<IActionResult> SearchStreets(
         [FromQuery] string q,
-        [FromQuery] string? city,
+        [FromQuery] string? city = null,
         [FromQuery] int limit = 10,
         CancellationToken cancellationToken = default)
     {
-        var query = string.IsNullOrWhiteSpace(city)
+        if (string.IsNullOrWhiteSpace(q))
+        {
+            return BadRequest(new
+            {
+                message = "Вкажіть назву вулиці."
+            });
+        }
+
+        var searchQuery = string.IsNullOrWhiteSpace(city)
             ? q
             : $"{q}, {city}";
 
         return await SearchPhoton(
-            query,
+            searchQuery,
             limit,
             "street",
             cancellationToken);
@@ -146,57 +170,52 @@ public class CatalogController : ControllerBase
         string? layer,
         CancellationToken cancellationToken)
     {
-        if (string.IsNullOrWhiteSpace(query) ||
-            query.Trim().Length < 2)
-        {
-            return BadRequest(new
-            {
-                message = "Введіть щонайменше 2 символи для пошуку."
-            });
-        }
-
         limit = Math.Clamp(limit, 1, 20);
 
         var url =
             "https://photon.komoot.io/api/?" +
             $"q={Uri.EscapeDataString(query.Trim())}" +
-            $"&limit={limit}&lang=uk";
+            $"&limit={limit}";
 
         if (!string.IsNullOrWhiteSpace(layer))
         {
             url += $"&layer={Uri.EscapeDataString(layer)}";
         }
 
-        var client = _httpClientFactory.CreateClient("Photon");
-
         try
         {
+            var client = _httpClientFactory.CreateClient("Photon");
+
             using var response = await client.GetAsync(
                 url,
                 cancellationToken);
 
+            var responseBody = await response.Content.ReadAsStringAsync(
+                cancellationToken);
+
             if (!response.IsSuccessStatusCode)
             {
-                return StatusCode(
-                    StatusCodes.Status502BadGateway,
-                    new
-                    {
-                        message = "Сервіс пошуку адрес тимчасово недоступний."
-                    });
+                _logger.LogError(
+                    "Photon returned HTTP {StatusCode}. Response: {Response}",
+                    (int)response.StatusCode,
+                    responseBody);
+
+                return StatusCode(502, new
+                {
+                    message = "Сервіс пошуку адрес тимчасово недоступний."
+                });
             }
 
-            await using var stream =
-                await response.Content.ReadAsStreamAsync(
-                    cancellationToken);
-
-            using var document = await JsonDocument.ParseAsync(
-                stream,
-                cancellationToken: cancellationToken);
+            using var document = JsonDocument.Parse(responseBody);
 
             if (!document.RootElement.TryGetProperty(
-                "features",
-                out var features))
+                    "features",
+                    out var features) ||
+                features.ValueKind != JsonValueKind.Array)
             {
+                _logger.LogWarning(
+                    "Photon returned an unexpected JSON structure.");
+
                 return Ok(Array.Empty<object>());
             }
 
@@ -204,13 +223,40 @@ public class CatalogController : ControllerBase
 
             foreach (var feature in features.EnumerateArray())
             {
-                var properties = feature.GetProperty("properties");
+                if (!feature.TryGetProperty(
+                        "properties",
+                        out var properties) ||
+                    properties.ValueKind != JsonValueKind.Object)
+                {
+                    continue;
+                }
 
-                var geometry = feature.GetProperty("geometry");
-                var coordinates = geometry.GetProperty("coordinates");
+                double? latitude = null;
+                double? longitude = null;
 
-                var longitude = coordinates[0].GetDouble();
-                var latitude = coordinates[1].GetDouble();
+                if (feature.TryGetProperty(
+                        "geometry",
+                        out var geometry) &&
+                    geometry.ValueKind == JsonValueKind.Object &&
+                    geometry.TryGetProperty(
+                        "coordinates",
+                        out var coordinates) &&
+                    coordinates.ValueKind == JsonValueKind.Array &&
+                    coordinates.GetArrayLength() >= 2)
+                {
+                    var coordinateArray = coordinates
+                        .EnumerateArray()
+                        .ToArray();
+
+                    if (coordinateArray[0].TryGetDouble(
+                            out var lon) &&
+                        coordinateArray[1].TryGetDouble(
+                            out var lat))
+                    {
+                        longitude = lon;
+                        latitude = lat;
+                    }
+                }
 
                 results.Add(new
                 {
@@ -232,33 +278,42 @@ public class CatalogController : ControllerBase
 
             return Ok(results);
         }
-        catch (TaskCanceledException)
+        catch (TaskCanceledException ex)
             when (!cancellationToken.IsCancellationRequested)
         {
-            return StatusCode(
-                StatusCodes.Status504GatewayTimeout,
-                new
-                {
-                    message = "Сервіс пошуку адрес не відповів вчасно."
-                });
+            _logger.LogError(
+                ex,
+                "Photon request timed out. Query: {Query}",
+                query);
+
+            return StatusCode(502, new
+            {
+                message = "Час очікування відповіді сервісу пошуку вичерпано."
+            });
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException ex)
         {
-            return StatusCode(
-                StatusCodes.Status502BadGateway,
-                new
-                {
-                    message = "Не вдалося підключитися до сервісу пошуку адрес."
-                });
+            _logger.LogError(
+                ex,
+                "Photon connection error. Query: {Query}",
+                query);
+
+            return StatusCode(502, new
+            {
+                message = "Не вдалося підключитися до сервісу пошуку адрес."
+            });
         }
-        catch (JsonException)
+        catch (JsonException ex)
         {
-            return StatusCode(
-                StatusCodes.Status502BadGateway,
-                new
-                {
-                    message = "Сервіс пошуку адрес повернув некоректні дані."
-                });
+            _logger.LogError(
+                ex,
+                "Photon returned invalid JSON. Query: {Query}",
+                query);
+
+            return StatusCode(502, new
+            {
+                message = "Сервіс пошуку повернув некоректну відповідь."
+            });
         }
     }
 
@@ -267,16 +322,18 @@ public class CatalogController : ControllerBase
         string propertyName)
     {
         if (!element.TryGetProperty(
-            propertyName,
-            out var value))
+                propertyName,
+                out var property))
         {
             return null;
         }
 
-        return value.ValueKind switch
+        return property.ValueKind switch
         {
-            JsonValueKind.String => value.GetString(),
-            JsonValueKind.Number => value.ToString(),
+            JsonValueKind.String => property.GetString(),
+            JsonValueKind.Number => property.GetRawText(),
+            JsonValueKind.True => "true",
+            JsonValueKind.False => "false",
             _ => null
         };
     }

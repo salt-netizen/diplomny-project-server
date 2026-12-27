@@ -1,5 +1,4 @@
-﻿
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
@@ -41,9 +40,39 @@ public class TokenService
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new(JwtRegisteredClaimNames.Email, user.Email),
-            new("role", user.Role.ToString())
+            new(JwtRegisteredClaimNames.Email, user.Email)
         };
+
+        // Адміністратор і менеджер зберігають свої системні ролі.
+        if (user.Role is UserRole.Admin or UserRole.TouristCompanyManager)
+        {
+            claims.Add(new Claim("role", user.Role.ToString()));
+        }
+        else
+        {
+            // Комбінований акаунт отримує обидва права.
+            if (user.IsClient)
+            {
+                claims.Add(new Claim(
+                    "role",
+                    UserRole.Client.ToString()));
+            }
+
+            if (user.IsOwner)
+            {
+                claims.Add(new Claim(
+                    "role",
+                    UserRole.Owner.ToString()));
+            }
+
+            // Сумісність зі старими записами до заповнення прапорців.
+            if (!user.IsClient && !user.IsOwner)
+            {
+                claims.Add(new Claim(
+                    "role",
+                    user.Role.ToString()));
+            }
+        }
 
         var key = new SymmetricSecurityKey(
             Encoding.UTF8.GetBytes(keyValue));

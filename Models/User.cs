@@ -1,4 +1,3 @@
-
 namespace DiplomnyProject.Server.Models;
 
 public class User
@@ -15,7 +14,13 @@ public class User
 
     public string? Phone { get; set; }
 
+    // Основна роль для сумісності з наявною адміністративною логікою.
     public UserRole Role { get; set; } = UserRole.Client;
+
+    // Незалежні можливості акаунта.
+    public bool IsClient { get; set; } = false;
+
+    public bool IsOwner { get; set; } = false;
 
     public bool IsBlocked { get; set; } = false;
 
