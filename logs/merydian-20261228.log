@@ -1478,3 +1478,893 @@ WHERE b."ClientId" = @userId AND b."Type" = 1
 ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
 2026-12-28 00:59:32.834 [INF] HTTP GET /api/tour-bookings/my responded 200 in 792.8608 ms
 2026-12-28 01:01:58.833 [INF] Application is shutting down...
+2026-12-28 19:06:28.344 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 19:06:28.471 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 19:12:39.731 [INF] Executed DbCommand (87ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 19:12:40.059 [INF] Executed DbCommand (74ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 19:12:40.328 [INF] Executed DbCommand (70ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 19:12:40.413 [INF] Executed DbCommand (77ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 19:12:40.555 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 19:12:40.853 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 19:12:40.956 [INF] Executed DbCommand (56ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:12:41.026 [INF] Executed DbCommand (55ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:12:41.082 [INF] Executed DbCommand (54ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:12:41.139 [INF] Executed DbCommand (56ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:12:41.923 [INF] Merydian API starting
+2026-12-28 19:12:42.203 [INF] Now listening on: http://localhost:5221
+2026-12-28 19:12:42.208 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 19:12:42.209 [INF] Hosting environment: Development
+2026-12-28 19:12:42.209 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 19:13:02.498 [INF] Application is shutting down...
+2026-12-28 19:13:09.266 [INF] Executed DbCommand (75ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 19:13:09.505 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 19:13:09.662 [INF] Executed DbCommand (74ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 19:13:09.739 [INF] Executed DbCommand (72ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 19:13:09.906 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 19:13:10.163 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 19:13:10.319 [INF] Executed DbCommand (77ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:13:10.404 [INF] Executed DbCommand (77ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:13:10.463 [INF] Executed DbCommand (58ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:13:10.519 [INF] Executed DbCommand (56ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:13:10.844 [INF] Merydian API starting
+2026-12-28 19:13:11.010 [INF] Now listening on: http://localhost:5221
+2026-12-28 19:13:11.013 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 19:13:11.014 [INF] Hosting environment: Development
+2026-12-28 19:13:11.014 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 19:13:20.076 [WRN] Failed to determine the https port for redirect.
+2026-12-28 19:13:20.306 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:13:20.399 [INF] HTTP GET /api/catalog/cities responded 200 in 326.1417 ms
+2026-12-28 19:13:20.482 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:13:20.484 [INF] HTTP GET /api/catalog/cities responded 200 in 79.8614 ms
+2026-12-28 19:13:20.892 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:13:20.917 [INF] HTTP GET /api/tours responded 200 in 847.6538 ms
+2026-12-28 19:13:20.994 [INF] Executed DbCommand (68ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:13:20.996 [INF] HTTP GET /api/tours responded 200 in 72.2438 ms
+2026-12-28 19:13:41.956 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:13:41.957 [INF] HTTP GET /api/catalog/cities responded 200 in 58.5761 ms
+2026-12-28 19:13:42.018 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:13:42.018 [INF] HTTP GET /api/catalog/cities responded 200 in 56.9576 ms
+2026-12-28 19:14:02.026 [INF] Executed DbCommand (63ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 19:14:02.343 [INF] HTTP POST /api/auth/login responded 401 in 576.5903 ms
+2026-12-28 19:14:31.642 [INF] Executed DbCommand (56ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 19:14:32.063 [INF] HTTP POST /api/auth/login responded 200 in 490.4780 ms
+2026-12-28 19:14:42.501 [INF] Executed DbCommand (58ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 19:14:42.589 [INF] HTTP GET /api/tour-bookings/my responded 200 in 353.6075 ms
+2026-12-28 19:14:42.654 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 19:14:42.654 [INF] HTTP GET /api/tour-bookings/my responded 200 in 60.4626 ms
+2026-12-28 19:14:47.977 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:14:47.978 [INF] HTTP GET /api/catalog/cities responded 200 in 59.0120 ms
+2026-12-28 19:14:47.978 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:14:47.979 [INF] HTTP GET /api/tours responded 200 in 60.1893 ms
+2026-12-28 19:14:48.040 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:14:48.041 [INF] HTTP GET /api/catalog/cities responded 200 in 57.2476 ms
+2026-12-28 19:14:48.043 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:14:48.044 [INF] HTTP GET /api/tours responded 200 in 58.8099 ms
+2026-12-28 19:15:24.136 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:15:24.138 [INF] HTTP GET /api/catalog/cities responded 200 in 64.2076 ms
+2026-12-28 19:15:24.211 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:15:24.212 [INF] HTTP GET /api/catalog/cities responded 200 in 60.8772 ms
+2026-12-28 19:15:34.172 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:15:34.172 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:15:34.174 [INF] HTTP GET /api/catalog/cities responded 200 in 62.6698 ms
+2026-12-28 19:15:34.175 [INF] HTTP GET /api/tours responded 200 in 63.7682 ms
+2026-12-28 19:15:34.272 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:15:34.272 [INF] Executed DbCommand (63ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:15:34.276 [INF] HTTP GET /api/tours responded 200 in 74.5155 ms
+2026-12-28 19:15:34.278 [INF] HTTP GET /api/catalog/cities responded 200 in 77.4163 ms
+2026-12-28 19:22:25.823 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:22:25.826 [INF] HTTP GET /api/catalog/cities responded 200 in 638.5584 ms
+2026-12-28 19:22:25.903 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:22:25.905 [INF] HTTP GET /api/catalog/cities responded 200 in 62.0804 ms
+2026-12-28 19:26:55.076 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:26:55.078 [INF] HTTP GET /api/catalog/cities responded 200 in 64.7436 ms
+2026-12-28 19:26:55.143 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:26:55.144 [INF] HTTP GET /api/catalog/cities responded 200 in 60.9587 ms
+2026-12-28 19:26:55.660 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:26:55.661 [INF] HTTP GET /api/tours responded 200 in 648.0249 ms
+2026-12-28 19:26:55.724 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:26:55.725 [INF] HTTP GET /api/tours responded 200 in 58.8896 ms
+2026-12-28 19:37:02.416 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-28 19:37:03.218 [INF] Executed DbCommand (109ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CancellationPolicy", s."CityId", s."CreatedAt", s."Description", s."DurationDays", s."Included", s."ManagerId", s."Name", s."NotIncluded", s."PricePerPerson", s."Rating", s."RejectionReason", s."ReviewsCount", s."Status", s."TravelConditions", s."Type", s."Id0", s."CountryId", s."ImageUrl", s."Name0", t0."Id", t0."AvailableSeats", t0."DepartureDate", t0."TotalSeats", t0."TourId", t1."Id", t1."DayNumber", t1."Description", t1."Title", t1."TourId", t2."Id", t2."Latitude", t2."Longitude", t2."Name", t2."SortOrder", t2."TourId", p."Id", p."IsMain", p."PropertyId", p."SortOrder", p."TourId", p."Url"
+FROM (
+    SELECT t."Id", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", c."Id" AS "Id0", c."CountryId", c."ImageUrl", c."Name" AS "Name0"
+    FROM "Tours" AS t
+    INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+    WHERE t."Id" = @id
+    LIMIT 1
+) AS s
+LEFT JOIN "TourDates" AS t0 ON s."Id" = t0."TourId"
+LEFT JOIN "TourDays" AS t1 ON s."Id" = t1."TourId"
+LEFT JOIN "TourRoutePoints" AS t2 ON s."Id" = t2."TourId"
+LEFT JOIN "Photos" AS p ON s."Id" = p."TourId"
+ORDER BY s."Id", s."Id0", t0."Id", t1."Id", t2."Id"
+2026-12-28 19:37:03.361 [INF] HTTP GET /api/tours/4 responded 200 in 1070.4597 ms
+2026-12-28 19:37:03.433 [INF] Executed DbCommand (63ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CancellationPolicy", s."CityId", s."CreatedAt", s."Description", s."DurationDays", s."Included", s."ManagerId", s."Name", s."NotIncluded", s."PricePerPerson", s."Rating", s."RejectionReason", s."ReviewsCount", s."Status", s."TravelConditions", s."Type", s."Id0", s."CountryId", s."ImageUrl", s."Name0", t0."Id", t0."AvailableSeats", t0."DepartureDate", t0."TotalSeats", t0."TourId", t1."Id", t1."DayNumber", t1."Description", t1."Title", t1."TourId", t2."Id", t2."Latitude", t2."Longitude", t2."Name", t2."SortOrder", t2."TourId", p."Id", p."IsMain", p."PropertyId", p."SortOrder", p."TourId", p."Url"
+FROM (
+    SELECT t."Id", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", c."Id" AS "Id0", c."CountryId", c."ImageUrl", c."Name" AS "Name0"
+    FROM "Tours" AS t
+    INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+    WHERE t."Id" = @id
+    LIMIT 1
+) AS s
+LEFT JOIN "TourDates" AS t0 ON s."Id" = t0."TourId"
+LEFT JOIN "TourDays" AS t1 ON s."Id" = t1."TourId"
+LEFT JOIN "TourRoutePoints" AS t2 ON s."Id" = t2."TourId"
+LEFT JOIN "Photos" AS p ON s."Id" = p."TourId"
+ORDER BY s."Id", s."Id0", t0."Id", t1."Id", t2."Id"
+2026-12-28 19:37:03.434 [INF] HTTP GET /api/tours/4 responded 200 in 66.4456 ms
+2026-12-28 19:37:11.188 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:37:11.190 [INF] HTTP GET /api/catalog/cities responded 200 in 68.6266 ms
+2026-12-28 19:37:11.265 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:37:11.266 [INF] HTTP GET /api/catalog/cities responded 200 in 60.9949 ms
+2026-12-28 19:37:11.788 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:37:11.792 [INF] HTTP GET /api/tours responded 200 in 670.4896 ms
+2026-12-28 19:37:11.874 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:37:11.875 [INF] HTTP GET /api/tours responded 200 in 65.6205 ms
+2026-12-28 19:39:43.647 [INF] Application is shutting down...
+2026-12-28 19:40:00.059 [INF] Executed DbCommand (78ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 19:40:00.300 [INF] Executed DbCommand (73ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 19:40:00.485 [INF] Executed DbCommand (98ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 19:40:00.562 [INF] Executed DbCommand (73ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 19:40:00.751 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 19:40:00.917 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 19:40:01.032 [INF] Executed DbCommand (57ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:40:01.096 [INF] Executed DbCommand (55ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:40:01.157 [INF] Executed DbCommand (60ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:40:01.219 [INF] Executed DbCommand (61ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:40:01.425 [INF] Merydian API starting
+2026-12-28 19:40:01.561 [INF] Now listening on: http://localhost:5221
+2026-12-28 19:40:01.563 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 19:40:01.563 [INF] Hosting environment: Development
+2026-12-28 19:40:01.563 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 19:40:05.273 [WRN] Failed to determine the https port for redirect.
+2026-12-28 19:40:05.486 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:40:05.586 [INF] HTTP GET /api/catalog/cities responded 200 in 313.2439 ms
+2026-12-28 19:40:05.670 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:40:05.671 [INF] HTTP GET /api/catalog/cities responded 200 in 78.7515 ms
+2026-12-28 19:40:06.091 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:40:06.138 [INF] HTTP GET /api/tours responded 200 in 868.7545 ms
+2026-12-28 19:40:06.219 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 19:40:06.220 [INF] HTTP GET /api/tours responded 200 in 73.1278 ms
+2026-12-28 19:44:58.603 [INF] Application is shutting down...
+2026-12-28 19:45:36.618 [INF] Executed DbCommand (129ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 19:45:36.875 [INF] Executed DbCommand (71ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 19:45:37.064 [INF] Executed DbCommand (82ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 19:45:37.142 [INF] Executed DbCommand (67ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 19:45:37.459 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 19:45:37.621 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 19:45:37.743 [INF] Executed DbCommand (57ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:45:37.813 [INF] Executed DbCommand (56ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:45:37.887 [INF] Executed DbCommand (73ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:45:37.944 [INF] Executed DbCommand (55ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 19:45:38.173 [INF] Merydian API starting
+2026-12-28 19:45:38.309 [INF] Now listening on: http://localhost:5221
+2026-12-28 19:45:38.311 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 19:45:38.312 [INF] Hosting environment: Development
+2026-12-28 19:45:38.312 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 19:45:51.911 [WRN] Failed to determine the https port for redirect.
+2026-12-28 19:45:52.107 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:45:52.228 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:45:52.287 [INF] HTTP GET /api/catalog/cities responded 200 in 373.7315 ms
+2026-12-28 19:45:52.295 [INF] HTTP GET /api/tours responded 200 in 387.2802 ms
+2026-12-28 19:45:52.416 [INF] Executed DbCommand (65ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:45:52.417 [INF] HTTP GET /api/tours responded 200 in 99.9938 ms
+2026-12-28 19:45:53.113 [INF] Executed DbCommand (76ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:45:53.114 [INF] HTTP GET /api/catalog/cities responded 200 in 813.1871 ms
+2026-12-28 19:55:42.316 [INF] Executed DbCommand (63ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:55:42.323 [INF] HTTP GET /api/tours responded 200 in 591.3319 ms
+2026-12-28 19:55:42.340 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:55:42.344 [INF] HTTP GET /api/catalog/cities responded 200 in 612.1739 ms
+2026-12-28 19:55:42.416 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:55:42.417 [INF] HTTP GET /api/tours responded 200 in 65.5246 ms
+2026-12-28 19:55:42.421 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:55:42.422 [INF] HTTP GET /api/catalog/cities responded 200 in 61.0986 ms
+2026-12-28 19:56:34.885 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:56:34.885 [INF] HTTP GET /api/catalog/cities responded 200 in 60.2621 ms
+2026-12-28 19:56:34.890 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:56:34.891 [INF] HTTP GET /api/tours responded 200 in 64.1774 ms
+2026-12-28 19:56:34.948 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:56:34.948 [INF] HTTP GET /api/catalog/cities responded 200 in 58.3150 ms
+2026-12-28 19:56:34.957 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END, t."CityId", c."Name", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", c."Id", p."Url", p."IsMain", p."SortOrder", p."Id", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE t."Id" = p1."TourId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1))
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+LEFT JOIN "Photos" AS p ON t."Id" = p."TourId"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC, t."Id", c."Id", p."SortOrder"
+2026-12-28 19:56:34.957 [INF] HTTP GET /api/tours responded 200 in 60.8290 ms
+2026-12-28 19:56:40.651 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:56:40.653 [INF] HTTP GET /api/catalog/cities responded 200 in 66.0548 ms
+2026-12-28 19:56:40.732 [INF] Executed DbCommand (57ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 19:56:40.734 [INF] HTTP GET /api/catalog/cities responded 200 in 65.3015 ms
+2026-12-28 20:00:43.118 [INF] Application is shutting down...

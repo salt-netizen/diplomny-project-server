@@ -142,8 +142,6 @@ public static class DemoDataSeeder
 
         if (manager is null)
         {
-            // Без реального користувача не можна створити тур,
-            // оскільки Tour.ManagerId є зовнішнім ключем.
             return;
         }
 
@@ -168,7 +166,7 @@ public static class DemoDataSeeder
                 "Залізничні квитки, особисті витрати та додаткове харчування.",
                 "Збір групи у Львові. Рекомендуємо зручне взуття.",
                 "Повернення коштів відповідно до умов скасування бронювання.",
-                "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQy6aeDIIG1XDWlOzaylCpNaOkBT-Gx7IUDAka09I1vQA&s=10",
                 18,
                 new DateOnly(2027, 2, 12),
                 new DateOnly(2027, 3, 12),
@@ -194,7 +192,7 @@ public static class DemoDataSeeder
                 "Прокат спорядження, підйомники та додаткові розваги.",
                 "Для гірських прогулянок потрібне відповідне взуття.",
                 "Умови скасування визначаються правилами бронювання.",
-                "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQz6pVLM7RcKuSbwKpWLTu_dB7Sb7BhR1n5R0LLwZtdFw&s=10",
                 16,
                 new DateOnly(2027, 1, 22),
                 new DateOnly(2027, 2, 19),
@@ -219,7 +217,7 @@ public static class DemoDataSeeder
                 "Проїзд до Одеси, харчування та особисті витрати.",
                 "Програма може змінюватися залежно від безпекової ситуації.",
                 "Повернення коштів за правилами бронювання.",
-                "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?w=1400",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSARxTIOtER4Yd8uF4utAEtLlWocgS42ZLtLzY7-pE5aw&s=10",
                 20,
                 new DateOnly(2027, 5, 14),
                 new DateOnly(2027, 6, 11),
@@ -245,7 +243,7 @@ public static class DemoDataSeeder
                 "Проживання, проїзд, харчування та додаткові квитки.",
                 "Місце збору повідомляється учасникам перед початком туру.",
                 "Скасування відповідно до правил сервісу.",
-                "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=1400",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVyy0fimVr288UNEECSwJTEFFjUZUyV6nrs5YueSygLA&s=10",
                 20,
                 new DateOnly(2027, 1, 16),
                 new DateOnly(2027, 2, 13),

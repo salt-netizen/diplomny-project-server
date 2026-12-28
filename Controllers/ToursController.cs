@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿
+using System.Security.Claims;
 
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
@@ -87,12 +88,18 @@ public class ToursController : ControllerBase
         CancellationToken cancellationToken)
     {
         if (cityId <= 0)
-            return BadRequest(new { message = "Некоректний ідентифікатор міста." });
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор міста."
+            });
 
         if (type.HasValue &&
             !Enum.IsDefined(typeof(TourType), type.Value))
         {
-            return BadRequest(new { message = "Некоректний тип туру." });
+            return BadRequest(new
+            {
+                message = "Некоректний тип туру."
+            });
         }
 
         var query = _db.Tours
@@ -123,6 +130,20 @@ public class ToursController : ControllerBase
                 x.CancellationPolicy,
                 x.Rating,
                 x.ReviewsCount,
+
+                // Повний список фотографій для клієнтської частини.
+                Photos = x.Photos
+                    .OrderBy(p => p.SortOrder)
+                    .Select(p => new
+                    {
+                        p.Url,
+                        p.IsMain,
+                        p.SortOrder
+                    })
+                    .ToList(),
+
+                // Основна фотографія для сумісності
+                // з частинами клієнта, які використовують MainPhoto.
                 MainPhoto = x.Photos
                     .Where(p => p.IsMain)
                     .Select(p => p.Url)
@@ -154,10 +175,16 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanViewPrivateTourAsync(tour, cancellationToken))
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         return Ok(tour);
     }
@@ -225,7 +252,10 @@ public class ToursController : ControllerBase
             cancellationToken);
 
         if (!cityExists)
-            return BadRequest(new { message = "Місто не знайдено." });
+            return BadRequest(new
+            {
+                message = "Місто не знайдено."
+            });
 
         var tour = new Tour
         {
@@ -276,7 +306,10 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
@@ -294,7 +327,10 @@ public class ToursController : ControllerBase
             cancellationToken);
 
         if (!cityExists)
-            return BadRequest(new { message = "Місто не знайдено." });
+            return BadRequest(new
+            {
+                message = "Місто не знайдено."
+            });
 
         tour.Name = request.Name.Trim();
         tour.Type = request.Type;
@@ -339,7 +375,10 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
@@ -379,7 +418,10 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
@@ -457,7 +499,10 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
@@ -536,7 +581,10 @@ public class ToursController : ControllerBase
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
         if (tour == null)
-            return NotFound(new { message = "Тур не знайдено." });
+            return NotFound(new
+            {
+                message = "Тур не знайдено."
+            });
 
         if (!await CanManageTourAsync(tour, cancellationToken))
             return Forbid();
