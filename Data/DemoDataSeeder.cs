@@ -61,12 +61,12 @@ public static class DemoDataSeeder
     {
         CitySeed[] cities =
         [
-            new("Київ", "https://images.unsplash.com/photo-1583422409516-2895a77efded?w=1200"),
-            new("Львів", "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1200"),
-            new("Одеса", "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?w=1200"),
-            new("Чернівці", "https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?w=1200"),
-            new("Дніпро", "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?w=1200"),
-            new("Поляниця", "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1200")
+        new("Київ", "https://commons.wikimedia.org/wiki/Special:FilePath/Kyiv-Saint_Sophia_Cathedral-east_view.jpg?width=1200"),
+        new("Львів", "https://commons.wikimedia.org/wiki/Special:FilePath/2017-05-25_Market_Square,_Lviv_10.jpg?width=1200"),
+        new("Одеса", "https://commons.wikimedia.org/wiki/Special:FilePath/Odesa_Potiomkin_stairway_DSC_3393_51-101-1026.JPG?width=1200"),
+        new("Чернівці", "https://commons.wikimedia.org/wiki/Special:FilePath/Chernivtsi_University_%283%29.jpg?width=1200"),
+        new("Дніпро", "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D1%96%D0%B9_%D0%BE%D1%81%D1%82%D1%80%D1%96%D0%B2_%D1%82%D0%B0_%D0%BC%D0%BE%D1%81%D1%82%D0%B8.jpg?width=1200"),
+        new("Поляниця", "https://commons.wikimedia.org/wiki/Special:FilePath/Ski_Resort_Bukovel,_Polyanytsya,_Ivano-Frankivs%27ka_oblast,_Ukraine_-_panoramio.jpg?width=1200")
         ];
 
         var existingNames = await db.Cities

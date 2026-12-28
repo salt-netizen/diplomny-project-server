@@ -1,0 +1,1480 @@
+2026-12-28 00:12:14.357 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:12:14.463 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:14:32.551 [INF] Executed DbCommand (100ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 00:14:32.896 [INF] Executed DbCommand (133ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 00:14:33.233 [INF] Executed DbCommand (113ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 00:14:33.314 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 00:14:33.601 [INF] Executed DbCommand (68ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 00:14:33.964 [INF] Executed DbCommand (76ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 00:14:34.093 [INF] Executed DbCommand (70ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:14:34.186 [INF] Executed DbCommand (64ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:14:34.274 [INF] Executed DbCommand (86ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:14:34.346 [INF] Executed DbCommand (71ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:14:34.715 [INF] Merydian API starting
+2026-12-28 00:14:34.908 [INF] Now listening on: http://localhost:5221
+2026-12-28 00:14:34.911 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 00:14:34.912 [INF] Hosting environment: Development
+2026-12-28 00:14:34.912 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 00:14:37.671 [WRN] Failed to determine the https port for redirect.
+2026-12-28 00:14:37.968 [INF] Executed DbCommand (64ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email AND NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."IsEmailVerified"
+LIMIT 1
+2026-12-28 00:14:38.041 [INF] Executed DbCommand (59ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT v."Id", v."Attempts", v."CodeHash", v."Contact", v."CreatedAt", v."ExpiresAt", v."Purpose", v."UsedAt"
+FROM "VerificationCodes" AS v
+WHERE v."Contact" = @email AND v."Purpose" = 1 AND v."UsedAt" IS NULL
+2026-12-28 00:14:38.656 [INF] Executed DbCommand (84ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?', @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "VerificationCodes" ("Attempts", "CodeHash", "Contact", "CreatedAt", "ExpiresAt", "Purpose", "UsedAt")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+RETURNING "Id";
+2026-12-28 00:14:38.756 [INF] Starting email delivery. Host: smtp.gmail.com, Port: 587, UsernameConfigured: true, FromAddressConfigured: true, AppPasswordConfigured: true
+2026-12-28 00:14:39.502 [INF] SMTP connection established.
+2026-12-28 00:14:39.659 [INF] SMTP authentication successful.
+2026-12-28 00:14:40.369 [INF] Email successfully sent.
+2026-12-28 00:14:40.477 [INF] HTTP POST /api/auth/forgot-password responded 200 in 2806.5677 ms
+2026-12-28 00:15:14.944 [INF] Executed DbCommand (70ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email AND NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."IsEmailVerified"
+LIMIT 1
+2026-12-28 00:15:15.034 [INF] Executed DbCommand (65ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT v."Id", v."Attempts", v."CodeHash", v."Contact", v."CreatedAt", v."ExpiresAt", v."Purpose", v."UsedAt"
+FROM "VerificationCodes" AS v
+WHERE v."Contact" = @email AND v."Purpose" = 1 AND v."UsedAt" IS NULL
+ORDER BY v."CreatedAt" DESC
+LIMIT 1
+2026-12-28 00:15:15.806 [INF] Executed DbCommand (92ms) [Parameters=[@user_Id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."CreatedAt", r."ExpiresAt", r."RevokedAt", r."Token", r."UserId"
+FROM "RefreshTokens" AS r
+WHERE r."UserId" = @user_Id
+2026-12-28 00:15:15.910 [INF] Executed DbCommand (75ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?', @p3='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "PasswordHash" = @p0
+WHERE "Id" = @p1;
+UPDATE "VerificationCodes" SET "UsedAt" = @p2
+WHERE "Id" = @p3;
+2026-12-28 00:15:15.985 [INF] HTTP POST /api/auth/reset-password responded 200 in 1218.4913 ms
+2026-12-28 00:15:49.405 [INF] Executed DbCommand (171ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 00:15:49.786 [INF] HTTP POST /api/auth/login responded 200 in 582.2946 ms
+2026-12-28 00:15:50.098 [INF] Executed DbCommand (81ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:15:50.370 [INF] HTTP GET /api/tour-bookings/my responded 200 in 505.0228 ms
+2026-12-28 00:15:50.472 [INF] Executed DbCommand (77ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:15:50.473 [INF] HTTP GET /api/tour-bookings/my responded 200 in 87.6614 ms
+2026-12-28 00:20:19.691 [INF] Executed DbCommand (63ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:19.708 [INF] HTTP GET /api/catalog/cities responded 200 in 787.0064 ms
+2026-12-28 00:20:19.773 [INF] Executed DbCommand (65ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:19.773 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:19.774 [INF] HTTP GET /api/catalog/cities responded 200 in 61.6194 ms
+2026-12-28 00:20:19.817 [INF] HTTP GET /api/tours responded 200 in 896.6291 ms
+2026-12-28 00:20:19.894 [INF] Executed DbCommand (61ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:19.895 [INF] HTTP GET /api/tours responded 200 in 65.4577 ms
+2026-12-28 00:20:39.707 [INF] Executed DbCommand (67ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:39.709 [INF] HTTP GET /api/tours responded 200 in 73.6387 ms
+2026-12-28 00:20:39.713 [INF] Executed DbCommand (73ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:39.714 [INF] HTTP GET /api/catalog/cities responded 200 in 79.2213 ms
+2026-12-28 00:20:39.798 [INF] Executed DbCommand (69ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:39.798 [INF] Executed DbCommand (69ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:39.799 [INF] HTTP GET /api/catalog/cities responded 200 in 71.6511 ms
+2026-12-28 00:20:39.799 [INF] HTTP GET /api/tours responded 200 in 73.4254 ms
+2026-12-28 00:20:46.825 [INF] Executed DbCommand (83ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:46.825 [INF] Executed DbCommand (83ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:46.826 [INF] HTTP GET /api/tours responded 200 in 84.9624 ms
+2026-12-28 00:20:46.826 [INF] HTTP GET /api/catalog/cities responded 200 in 84.9731 ms
+2026-12-28 00:20:46.892 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:46.893 [INF] HTTP GET /api/catalog/cities responded 200 in 60.8248 ms
+2026-12-28 00:20:46.900 [INF] Executed DbCommand (67ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:46.901 [INF] HTTP GET /api/tours responded 200 in 68.7592 ms
+2026-12-28 00:20:48.008 [INF] Executed DbCommand (115ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:20:48.009 [INF] HTTP GET /api/tour-bookings/my responded 200 in 121.3810 ms
+2026-12-28 00:20:48.088 [INF] Executed DbCommand (64ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:20:48.089 [INF] HTTP GET /api/tour-bookings/my responded 200 in 67.6207 ms
+2026-12-28 00:20:49.104 [INF] Executed DbCommand (76ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:49.104 [INF] HTTP GET /api/catalog/cities responded 200 in 80.9020 ms
+2026-12-28 00:20:49.113 [INF] Executed DbCommand (85ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:49.113 [INF] HTTP GET /api/tours responded 200 in 89.0886 ms
+2026-12-28 00:20:49.167 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:49.168 [INF] HTTP GET /api/catalog/cities responded 200 in 57.6849 ms
+2026-12-28 00:20:49.182 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:49.183 [INF] HTTP GET /api/tours responded 200 in 63.7558 ms
+2026-12-28 00:20:51.850 [INF] HTTP GET /api/auth/me responded 401 in 33.8650 ms
+2026-12-28 00:20:51.855 [INF] HTTP GET /api/auth/me responded 401 in 0.9607 ms
+2026-12-28 00:20:51.912 [INF] Executed DbCommand (101ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:51.912 [INF] HTTP GET /api/catalog/cities responded 200 in 104.0493 ms
+2026-12-28 00:20:51.916 [INF] Executed DbCommand (98ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:51.916 [INF] HTTP GET /api/tours responded 200 in 100.2752 ms
+2026-12-28 00:20:51.975 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:20:51.976 [INF] HTTP GET /api/catalog/cities responded 200 in 59.9933 ms
+2026-12-28 00:20:51.983 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:20:51.984 [INF] HTTP GET /api/tours responded 200 in 63.7174 ms
+2026-12-28 00:21:02.107 [INF] Executed DbCommand (95ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:21:02.108 [INF] Executed DbCommand (95ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:21:02.109 [INF] HTTP GET /api/catalog/cities responded 200 in 99.7000 ms
+2026-12-28 00:21:02.110 [INF] HTTP GET /api/tours responded 200 in 98.4711 ms
+2026-12-28 00:21:02.194 [INF] Executed DbCommand (67ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:21:02.195 [INF] HTTP GET /api/catalog/cities responded 200 in 69.9775 ms
+2026-12-28 00:21:02.216 [INF] Executed DbCommand (89ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:21:02.217 [INF] HTTP GET /api/tours responded 200 in 91.4997 ms
+2026-12-28 00:28:32.242 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:32.245 [INF] HTTP GET /api/catalog/cities responded 200 in 607.3351 ms
+2026-12-28 00:28:32.248 [INF] Executed DbCommand (65ms) [Parameters=[@cityId_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1 AND t."CityId" = @cityId_Value
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:32.249 [INF] HTTP GET /api/tours responded 200 in 611.3240 ms
+2026-12-28 00:28:32.337 [INF] Executed DbCommand (66ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:32.338 [INF] HTTP GET /api/catalog/cities responded 200 in 69.4292 ms
+2026-12-28 00:28:32.347 [INF] Executed DbCommand (73ms) [Parameters=[@cityId_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1 AND t."CityId" = @cityId_Value
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:32.357 [INF] HTTP GET /api/tours responded 200 in 87.5757 ms
+2026-12-28 00:28:35.272 [INF] Executed DbCommand (90ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:35.273 [INF] HTTP GET /api/catalog/cities responded 200 in 93.9579 ms
+2026-12-28 00:28:35.279 [INF] Executed DbCommand (91ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:35.280 [INF] HTTP GET /api/tours responded 200 in 94.5565 ms
+2026-12-28 00:28:35.352 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:35.353 [INF] HTTP GET /api/catalog/cities responded 200 in 63.2952 ms
+2026-12-28 00:28:35.370 [INF] Executed DbCommand (72ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:35.371 [INF] HTTP GET /api/tours responded 200 in 74.6974 ms
+2026-12-28 00:28:37.353 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-28 00:28:37.555 [INF] Executed DbCommand (164ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CancellationPolicy", s."CityId", s."CreatedAt", s."Description", s."DurationDays", s."Included", s."ManagerId", s."Name", s."NotIncluded", s."PricePerPerson", s."Rating", s."RejectionReason", s."ReviewsCount", s."Status", s."TravelConditions", s."Type", s."Id0", s."CountryId", s."ImageUrl", s."Name0", t0."Id", t0."AvailableSeats", t0."DepartureDate", t0."TotalSeats", t0."TourId", t1."Id", t1."DayNumber", t1."Description", t1."Title", t1."TourId", t2."Id", t2."Latitude", t2."Longitude", t2."Name", t2."SortOrder", t2."TourId", p."Id", p."IsMain", p."PropertyId", p."SortOrder", p."TourId", p."Url"
+FROM (
+    SELECT t."Id", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", c."Id" AS "Id0", c."CountryId", c."ImageUrl", c."Name" AS "Name0"
+    FROM "Tours" AS t
+    INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+    WHERE t."Id" = @id
+    LIMIT 1
+) AS s
+LEFT JOIN "TourDates" AS t0 ON s."Id" = t0."TourId"
+LEFT JOIN "TourDays" AS t1 ON s."Id" = t1."TourId"
+LEFT JOIN "TourRoutePoints" AS t2 ON s."Id" = t2."TourId"
+LEFT JOIN "Photos" AS p ON s."Id" = p."TourId"
+ORDER BY s."Id", s."Id0", t0."Id", t1."Id", t2."Id"
+2026-12-28 00:28:37.686 [INF] HTTP GET /api/tours/4 responded 200 in 365.1487 ms
+2026-12-28 00:28:37.785 [INF] Executed DbCommand (82ms) [Parameters=[@id='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT s."Id", s."CancellationPolicy", s."CityId", s."CreatedAt", s."Description", s."DurationDays", s."Included", s."ManagerId", s."Name", s."NotIncluded", s."PricePerPerson", s."Rating", s."RejectionReason", s."ReviewsCount", s."Status", s."TravelConditions", s."Type", s."Id0", s."CountryId", s."ImageUrl", s."Name0", t0."Id", t0."AvailableSeats", t0."DepartureDate", t0."TotalSeats", t0."TourId", t1."Id", t1."DayNumber", t1."Description", t1."Title", t1."TourId", t2."Id", t2."Latitude", t2."Longitude", t2."Name", t2."SortOrder", t2."TourId", p."Id", p."IsMain", p."PropertyId", p."SortOrder", p."TourId", p."Url"
+FROM (
+    SELECT t."Id", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", c."Id" AS "Id0", c."CountryId", c."ImageUrl", c."Name" AS "Name0"
+    FROM "Tours" AS t
+    INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+    WHERE t."Id" = @id
+    LIMIT 1
+) AS s
+LEFT JOIN "TourDates" AS t0 ON s."Id" = t0."TourId"
+LEFT JOIN "TourDays" AS t1 ON s."Id" = t1."TourId"
+LEFT JOIN "TourRoutePoints" AS t2 ON s."Id" = t2."TourId"
+LEFT JOIN "Photos" AS p ON s."Id" = p."TourId"
+ORDER BY s."Id", s."Id0", t0."Id", t1."Id", t2."Id"
+2026-12-28 00:28:37.787 [INF] HTTP GET /api/tours/4 responded 200 in 86.6823 ms
+2026-12-28 00:28:51.121 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:51.121 [INF] HTTP GET /api/catalog/cities responded 200 in 63.5177 ms
+2026-12-28 00:28:51.126 [INF] Executed DbCommand (64ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:51.127 [INF] HTTP GET /api/tours responded 200 in 67.4123 ms
+2026-12-28 00:28:51.191 [INF] Executed DbCommand (61ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 00:28:51.191 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT t."Id", t."Name", CASE t."Type"
+    WHEN 0 THEN 'Beach'
+    WHEN 1 THEN 'Excursion'
+    WHEN 2 THEN 'Mountain'
+    WHEN 3 THEN 'Family'
+    ELSE t."Type"::text
+END AS "Type", t."CityId", c."Name" AS "CityName", t."DurationDays", t."PricePerPerson", t."Description", t."Included", t."NotIncluded", t."TravelConditions", t."CancellationPolicy", t."Rating", t."ReviewsCount", COALESCE((
+    SELECT p."Url"
+    FROM "Photos" AS p
+    WHERE t."Id" = p."TourId" AND p."IsMain"
+    LIMIT 1), (
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE t."Id" = p0."TourId"
+    ORDER BY p0."SortOrder"
+    LIMIT 1)) AS "MainPhoto"
+FROM "Tours" AS t
+INNER JOIN "Cities" AS c ON t."CityId" = c."Id"
+WHERE t."Status" = 1
+ORDER BY t."CreatedAt" DESC
+2026-12-28 00:28:51.191 [INF] HTTP GET /api/catalog/cities responded 200 in 62.2845 ms
+2026-12-28 00:28:51.191 [INF] HTTP GET /api/tours responded 200 in 57.3036 ms
+2026-12-28 00:30:46.432 [INF] HTTP POST /api/auth/register responded 400 in 112.7283 ms
+2026-12-28 00:31:55.690 [INF] HTTP POST /api/auth/register responded 400 in 5.0900 ms
+2026-12-28 00:31:59.438 [INF] HTTP POST /api/auth/register responded 400 in 0.8358 ms
+2026-12-28 00:40:17.584 [INF] HTTP GET /api/auth/register responded 405 in 1.0425 ms
+2026-12-28 00:40:24.597 [INF] HTTP GET /api/auth/register responded 405 in 0.2185 ms
+2026-12-28 00:42:42.863 [INF] HTTP POST /api/auth/register responded 400 in 6.3616 ms
+2026-12-28 00:42:52.102 [INF] HTTP POST /api/auth/register responded 400 in 4.5265 ms
+2026-12-28 00:42:56.852 [INF] HTTP POST /api/auth/register responded 400 in 1.8117 ms
+2026-12-28 00:45:20.359 [INF] HTTP POST /api/auth/register responded 400 in 4.1746 ms
+2026-12-28 00:49:09.204 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:49:09.204 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:49:09.252 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:49:09.252 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:49:09.255 [ERR] HTTP GET /api/catalog/cities responded 500 in 2112.3365 ms
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.CatalogController.GetCities(Nullable`1 countryId, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\CatalogController.cs:line 62
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-28 00:49:09.257 [ERR] HTTP GET /api/tours responded 500 in 2112.6643 ms
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.ToursController.GetAll(Nullable`1 cityId, Nullable`1 type, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\ToursController.cs:line 108
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-28 00:49:09.280 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.CatalogController.GetCities(Nullable`1 countryId, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\CatalogController.cs:line 62
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-28 00:49:09.282 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.ToursController.GetAll(Nullable`1 cityId, Nullable`1 type, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\ToursController.cs:line 108
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-28 00:49:11.343 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:49:11.345 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:49:11.351 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:49:11.352 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:49:11.367 [ERR] HTTP GET /api/tours responded 500 in 2062.9661 ms
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.ToursController.GetAll(Nullable`1 cityId, Nullable`1 type, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\ToursController.cs:line 108
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-28 00:49:11.375 [ERR] HTTP GET /api/catalog/cities responded 500 in 2069.9925 ms
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.CatalogController.GetCities(Nullable`1 countryId, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\CatalogController.cs:line 62
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-28 00:49:11.400 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.ToursController.GetAll(Nullable`1 cityId, Nullable`1 type, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\ToursController.cs:line 108
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-28 00:49:11.426 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.CatalogController.GetCities(Nullable`1 countryId, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\CatalogController.cs:line 62
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-28 00:50:04.044 [INF] HTTP POST /api/auth/register responded 400 in 7.0067 ms
+2026-12-28 00:55:10.315 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 00:55:10.332 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 00:55:10.342 [ERR] HTTP POST /api/auth/register responded 500 in 2092.1998 ms
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\AuthController.cs:line 58
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+2026-12-28 00:55:10.367 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at DiplomnyProject.Server.Controllers.AuthController.Register(RegisterRequest request, CancellationToken cancellationToken) in C:\Projects\diplomny-project-server\Controllers\AuthController.cs:line 58
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Serilog.AspNetCore.RequestLoggingMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2026-12-28 00:56:45.908 [INF] Application is shutting down...
+2026-12-28 00:56:54.886 [INF] Executed DbCommand (156ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 00:56:55.308 [INF] Executed DbCommand (62ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 00:56:55.461 [INF] Executed DbCommand (73ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 00:56:55.540 [INF] Executed DbCommand (70ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 00:56:55.699 [INF] Executed DbCommand (52ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 00:56:55.961 [INF] Executed DbCommand (51ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 00:56:56.109 [INF] Executed DbCommand (54ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:56:56.173 [INF] Executed DbCommand (56ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:56:56.231 [INF] Executed DbCommand (57ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:56:56.292 [INF] Executed DbCommand (59ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 00:56:56.769 [INF] Merydian API starting
+2026-12-28 00:56:56.925 [INF] Now listening on: http://localhost:5221
+2026-12-28 00:56:56.927 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 00:56:56.927 [INF] Hosting environment: Development
+2026-12-28 00:56:56.927 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 00:57:18.557 [WRN] Failed to determine the https port for redirect.
+2026-12-28 00:57:18.854 [INF] Executed DbCommand (56ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-28 00:57:18.918 [INF] HTTP POST /api/auth/register responded 409 in 360.8032 ms
+2026-12-28 00:57:51.633 [INF] Executed DbCommand (55ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Users" AS u
+    WHERE u."Email" = @email)
+2026-12-28 00:57:52.195 [INF] Executed DbCommand (58ms) [Parameters=[@p0='?', @p1='?' (DbType = DateTime), @p2='?', @p3='?', @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = Boolean), @p8='?' (DbType = Boolean), @p9='?', @p10='?', @p11='?', @p12='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Users" ("AvatarUrl", "DeletedAt", "Email", "FirstName", "IsBlocked", "IsClient", "IsDeleted", "IsEmailVerified", "IsOwner", "LastName", "PasswordHash", "Phone", "Role")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12)
+RETURNING "Id";
+2026-12-28 00:57:52.291 [INF] Executed DbCommand (50ms) [Parameters=[@user_Email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT v."Id", v."Attempts", v."CodeHash", v."Contact", v."CreatedAt", v."ExpiresAt", v."Purpose", v."UsedAt"
+FROM "VerificationCodes" AS v
+WHERE v."Contact" = @user_Email AND v."Purpose" = 0 AND v."UsedAt" IS NULL
+2026-12-28 00:57:52.544 [INF] Executed DbCommand (63ms) [Parameters=[@p0='?' (DbType = Int32), @p1='?', @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = DateTime), @p5='?' (DbType = Int32), @p6='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "VerificationCodes" ("Attempts", "CodeHash", "Contact", "CreatedAt", "ExpiresAt", "Purpose", "UsedAt")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6)
+RETURNING "Id";
+2026-12-28 00:57:52.900 [INF] Starting email delivery. Host: smtp.gmail.com, Port: 587, UsernameConfigured: true, FromAddressConfigured: true, AppPasswordConfigured: true
+2026-12-28 00:57:53.588 [INF] SMTP connection established.
+2026-12-28 00:57:53.705 [INF] SMTP authentication successful.
+2026-12-28 00:57:54.436 [INF] Email successfully sent.
+2026-12-28 00:57:54.488 [INF] HTTP POST /api/auth/register responded 202 in 2948.6794 ms
+2026-12-28 00:58:43.390 [INF] Executed DbCommand (79ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email AND NOT (u."IsDeleted")
+LIMIT 1
+2026-12-28 00:58:43.455 [INF] Executed DbCommand (56ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT v."Id", v."Attempts", v."CodeHash", v."Contact", v."CreatedAt", v."ExpiresAt", v."Purpose", v."UsedAt"
+FROM "VerificationCodes" AS v
+WHERE v."Contact" = @email AND v."Purpose" = 0 AND v."UsedAt" IS NULL
+ORDER BY v."CreatedAt" DESC
+LIMIT 1
+2026-12-28 00:58:43.685 [INF] Executed DbCommand (60ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Boolean), @p3='?' (DbType = Int32), @p2='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Users" SET "IsEmailVerified" = @p0
+WHERE "Id" = @p1;
+UPDATE "VerificationCodes" SET "UsedAt" = @p2
+WHERE "Id" = @p3;
+2026-12-28 00:58:43.770 [INF] HTTP POST /api/auth/verify-email responded 200 in 563.2208 ms
+2026-12-28 00:59:31.592 [INF] Executed DbCommand (52ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 00:59:31.960 [INF] HTTP POST /api/auth/login responded 200 in 486.7293 ms
+2026-12-28 00:59:32.254 [INF] Executed DbCommand (57ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:59:32.333 [INF] HTTP GET /api/tour-bookings/my responded 200 in 291.5622 ms
+2026-12-28 00:59:32.833 [INF] Executed DbCommand (63ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 00:59:32.834 [INF] HTTP GET /api/tour-bookings/my responded 200 in 792.8608 ms
+2026-12-28 01:01:58.833 [INF] Application is shutting down...
