@@ -1,4 +1,5 @@
-﻿using DiplomnyProject.Server.Models;
+﻿
+using DiplomnyProject.Server.Models;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,17 @@ public static class DemoDataSeeder
     private sealed record AmenitySeed(string Name, string Icon);
     private sealed record DaySeed(string Title, string Description);
     private sealed record RouteSeed(string Name, double Latitude, double Longitude);
+
+    private sealed record PropertySeed(
+        string Name,
+        PropertyType Type,
+        string CityName,
+        string Address,
+        string Description,
+        decimal PricePerNight,
+        decimal Rating,
+        int ReviewsCount,
+        string MainPhoto);
 
     private sealed record TourSeed(
         string Name,
@@ -49,6 +61,10 @@ public static class DemoDataSeeder
 
         await db.SaveChangesAsync(cancellationToken);
 
+        await SeedPropertiesAsync(db, cancellationToken);
+
+        await db.SaveChangesAsync(cancellationToken);
+
         await SeedToursAsync(db, cancellationToken);
 
         await db.SaveChangesAsync(cancellationToken);
@@ -61,12 +77,12 @@ public static class DemoDataSeeder
     {
         CitySeed[] cities =
         [
-        new("Київ", "https://commons.wikimedia.org/wiki/Special:FilePath/Kyiv-Saint_Sophia_Cathedral-east_view.jpg?width=1200"),
-        new("Львів", "https://commons.wikimedia.org/wiki/Special:FilePath/2017-05-25_Market_Square,_Lviv_10.jpg?width=1200"),
-        new("Одеса", "https://commons.wikimedia.org/wiki/Special:FilePath/Odesa_Potiomkin_stairway_DSC_3393_51-101-1026.JPG?width=1200"),
-        new("Чернівці", "https://commons.wikimedia.org/wiki/Special:FilePath/Chernivtsi_University_%283%29.jpg?width=1200"),
-        new("Дніпро", "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D1%96%D0%B9_%D0%BE%D1%81%D1%82%D1%80%D1%96%D0%B2_%D1%82%D0%B0_%D0%BC%D0%BE%D1%81%D1%82%D0%B8.jpg?width=1200"),
-        new("Поляниця", "https://commons.wikimedia.org/wiki/Special:FilePath/Ski_Resort_Bukovel,_Polyanytsya,_Ivano-Frankivs%27ka_oblast,_Ukraine_-_panoramio.jpg?width=1200")
+            new("Київ", "https://commons.wikimedia.org/wiki/Special:FilePath/Kyiv-Saint_Sophia_Cathedral-east_view.jpg?width=1200"),
+            new("Львів", "https://commons.wikimedia.org/wiki/Special:FilePath/2017-05-25_Market_Square,_Lviv_10.jpg?width=1200"),
+            new("Одеса", "https://commons.wikimedia.org/wiki/Special:FilePath/Odesa_Potiomkin_stairway_DSC_3393_51-101-1026.JPG?width=1200"),
+            new("Чернівці", "https://commons.wikimedia.org/wiki/Special:FilePath/Chernivtsi_University_%283%29.jpg?width=1200"),
+            new("Дніпро", "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D1%96%D0%B9_%D0%BE%D1%81%D1%82%D1%80%D1%96%D0%B2_%D1%82%D0%B0_%D0%BC%D0%BE%D1%81%D1%82%D0%B8.jpg?width=1200"),
+            new("Поляниця", "https://commons.wikimedia.org/wiki/Special:FilePath/Ski_Resort_Bukovel,_Polyanytsya,_Ivano-Frankivs%27ka_oblast,_Ukraine_-_panoramio.jpg?width=1200")
         ];
 
         var existingNames = await db.Cities
@@ -125,6 +141,188 @@ public static class DemoDataSeeder
                 Icon = amenity.Icon
             });
         }
+    }
+
+    private static async Task SeedPropertiesAsync(
+        AppDbContext db,
+        CancellationToken cancellationToken)
+    {
+        // Знаходимо активного власника помешкань.
+        // Якщо такого користувача немає, використовуємо
+        // адміністратора або менеджера для демонстраційних даних.
+        var owner = await db.Users
+            .Where(x => !x.IsDeleted && !x.IsBlocked)
+            .Where(x => x.Role == UserRole.Owner)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        owner ??= await db.Users
+            .Where(x => !x.IsDeleted && !x.IsBlocked)
+            .Where(x =>
+                x.Role == UserRole.Admin ||
+                x.Role == UserRole.TouristCompanyManager)
+            .OrderBy(x =>
+                x.Role == UserRole.Admin ? 0 : 1)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (owner is null)
+        {
+            return;
+        }
+
+        var cityIds = await db.Cities
+            .Where(x => x.Country.Code == "UA")
+            .ToDictionaryAsync(
+                x => x.Name,
+                x => x.Id,
+                StringComparer.OrdinalIgnoreCase,
+                cancellationToken);
+
+        PropertySeed[] properties =
+        [
+            new(
+                "Готель Ринок",
+                PropertyType.Hotel,
+                "Львів",
+                "Львів, адреса уточнюється",
+                "Готель у центрі Львова.",
+                2100m,
+                4.9m,
+                321,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIN8ulmKUsogpF8GdyXNvslwmJOlt0sI9nbicZ7HLsaA&s=10"),
+
+            new(
+                "Шале Карпати",
+                PropertyType.House,
+                "Поляниця",
+                "Поляниця, адреса уточнюється",
+                "Затишне шале в Карпатах.",
+                4200m,
+                4.9m,
+                143,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKlRGaZMb02SF5m3fZU2iUKDWJ_p2BzWbFEnHecVGqkg&s=10"),
+
+            new(
+                "Готель Софія",
+                PropertyType.Hotel,
+                "Київ",
+                "Київ, адреса уточнюється",
+                "Готель у Києві.",
+                1800m,
+                4.8m,
+                214,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPKTLiRfP8AOEZjQFxZ-_S10JIeDy2yau62-CNXEmWjQ&s=10"),
+
+            new(
+                "Готель Приморський",
+                PropertyType.Hotel,
+                "Одеса",
+                "Одеса, адреса уточнюється",
+                "Готель в Одесі.",
+                2000m,
+                4.7m,
+                189,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5r7giRq0Hq7F0Q5yVaS1KPocTZ_mdUqSo2xG0W7hPcg&s=10"),
+
+            new(
+                "Апартаменти Поділ",
+                PropertyType.Apartment,
+                "Київ",
+                "Київ, адреса уточнюється",
+                "Апартаменти в районі Подолу.",
+                1500m,
+                4.6m,
+                98,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcpfXJufXf3RFDYe8qkEQRZE-_ux8ZkmyDZYrG3IUPFA&s=10"),
+
+            new(
+                "Готель Буковина",
+                PropertyType.Hotel,
+                "Чернівці",
+                "Чернівці, адреса уточнюється",
+                "Готель у Чернівцях.",
+                1300m,
+                4.6m,
+                74,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKkvLBbAcG8LV2SvXlahi8oJ_8b9achaClrZLL6TJOGw&s=10"),
+
+            new(
+                "Апартаменти Старе місто",
+                PropertyType.Apartment,
+                "Львів",
+                "Львів, адреса уточнюється",
+                "Апартаменти в історичній частині Львова.",
+                2700m,
+                4.5m,
+                67,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ8U-DoJR_krGrlyng92hkswyR7W2vWHxvYpGZ9d-jCw&s")
+        ];
+
+        foreach (var seed in properties)
+        {
+            if (!cityIds.TryGetValue(seed.CityName, out var cityId))
+                continue;
+
+            var property = await db.Properties
+                .Include(x => x.Rooms)
+                .Include(x => x.Photos)
+                .FirstOrDefaultAsync(
+                    x => x.Name == seed.Name && x.CityId == cityId,
+                    cancellationToken);
+
+            if (property is null)
+            {
+                property = new Property
+                {
+                    OwnerId = owner.Id,
+                    Name = seed.Name,
+                    Type = seed.Type,
+                    CityId = cityId,
+                    Address = seed.Address,
+                    Description = seed.Description,
+                    CheckInTime = new TimeOnly(14, 0),
+                    CheckOutTime = new TimeOnly(12, 0),
+                    FreeCancellation = true,
+                    CancellationPolicy = "Умови скасування уточнюються.",
+                    ChildrenAllowed = true,
+                    PetsAllowed = false,
+                    SmokingAllowed = false,
+                    ExtraRules = "Деталі проживання уточнюються.",
+                    Status = ModerationStatus.Published,
+                    Rating = seed.Rating,
+                    ReviewsCount = seed.ReviewsCount,
+                    CreatedAt = DateTime.UtcNow
+                };
+
+                db.Properties.Add(property);
+            }
+
+            if (property.Rooms.Count == 0)
+            {
+                property.Rooms.Add(new Room
+                {
+                    Name = seed.Type == PropertyType.House
+                        ? "Шале для двох"
+                        : seed.Type == PropertyType.Apartment
+                            ? "Апартаменти для двох"
+                            : "Стандартний номер",
+                    Capacity = 2,
+                    PricePerNight = seed.PricePerNight,
+                    Quantity = 1
+                });
+            }
+
+            if (!property.Photos.Any(x => x.IsMain))
+            {
+                property.Photos.Add(new Photo
+                {
+                    Url = seed.MainPhoto,
+                    IsMain = true,
+                    SortOrder = 0
+                });
+            }
+        }
+
+        await db.SaveChangesAsync(cancellationToken);
     }
 
     private static async Task SeedToursAsync(
