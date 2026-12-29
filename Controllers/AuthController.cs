@@ -1,6 +1,4 @@
-﻿
-using System.Security.Cryptography;
-using System.Text.Encodings.Web;
+﻿using System.Security.Cryptography;
 
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
@@ -20,6 +18,9 @@ namespace DiplomnyProject.Server.Controllers;
 [Route("api/auth")]
 public class AuthController : ControllerBase
 {
+    private const int VerificationCodeLifetimeMinutes = 10;
+    private const int MaxVerificationAttempts = 5;
+
     private readonly AppDbContext _db;
     private readonly TokenService _tokens;
     private readonly IEmailService _emailService;
@@ -77,11 +78,16 @@ public class AuthController : ControllerBase
         var user = new AppUser
         {
             Email = email,
+
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(
                 request.Password),
-            FirstName = request.FirstName.Trim(),
-            LastName = request.LastName.Trim(),
-            Phone = request.Phone?.Trim(),
+
+            // Ім'я та прізвище можна буде заповнити пізніше у профілі.
+            FirstName = string.Empty,
+            LastName = string.Empty,
+
+            // Телефон під час реєстрації не використовується.
+            Phone = null,
 
             // Системна роль не залежить від можливостей акаунта.
             Role = UserRole.Client,
@@ -160,7 +166,7 @@ public class AuthController : ControllerBase
 
         if (verification == null ||
             verification.ExpiresAt <= now ||
-            verification.Attempts >= 5)
+            verification.Attempts >= MaxVerificationAttempts)
         {
             return BadRequest(new
             {
@@ -174,7 +180,7 @@ public class AuthController : ControllerBase
         {
             verification.Attempts++;
 
-            if (verification.Attempts >= 5)
+            if (verification.Attempts >= MaxVerificationAttempts)
             {
                 verification.UsedAt = now;
             }
@@ -364,7 +370,8 @@ public class AuthController : ControllerBase
             CodeHash = BCrypt.Net.BCrypt.HashPassword(code),
             Purpose = VerificationPurpose.PasswordReset,
             Attempts = 0,
-            ExpiresAt = now.AddMinutes(15),
+            ExpiresAt = now.AddMinutes(
+                VerificationCodeLifetimeMinutes),
             CreatedAt = now
         };
 
@@ -378,7 +385,7 @@ public class AuthController : ControllerBase
                     <h2>Відновлення пароля Merydian</h2>
                     <p>Ваш код для зміни пароля:</p>
                     <div style="font-size:32px;font-weight:bold;letter-spacing:8px">{code}</div>
-                    <p>Код дійсний 15 хвилин.</p>
+                    <p>Код дійсний 10 хвилин.</p>
                     <p>Якщо ви не запитували зміну пароля, проігноруйте лист.</p>
                 </div>
                 """;
@@ -421,6 +428,8 @@ public class AuthController : ControllerBase
             });
         }
 
+        var now = DateTime.UtcNow;
+
         var verificationCode = await _db.VerificationCodes
             .Where(v =>
                 v.Contact == email &&
@@ -430,8 +439,8 @@ public class AuthController : ControllerBase
             .FirstOrDefaultAsync(cancellationToken);
 
         if (verificationCode == null ||
-            verificationCode.ExpiresAt <= DateTime.UtcNow ||
-            verificationCode.Attempts >= 5)
+            verificationCode.ExpiresAt <= now ||
+            verificationCode.Attempts >= MaxVerificationAttempts)
         {
             return BadRequest(new
             {
@@ -445,9 +454,9 @@ public class AuthController : ControllerBase
         {
             verificationCode.Attempts++;
 
-            if (verificationCode.Attempts >= 5)
+            if (verificationCode.Attempts >= MaxVerificationAttempts)
             {
-                verificationCode.UsedAt = DateTime.UtcNow;
+                verificationCode.UsedAt = now;
             }
 
             await _db.SaveChangesAsync(cancellationToken);
@@ -458,7 +467,7 @@ public class AuthController : ControllerBase
             });
         }
 
-        verificationCode.UsedAt = DateTime.UtcNow;
+        verificationCode.UsedAt = now;
 
         user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(
             request.NewPassword);
@@ -503,14 +512,13 @@ public class AuthController : ControllerBase
             CodeHash = BCrypt.Net.BCrypt.HashPassword(code),
             Purpose = VerificationPurpose.Registration,
             Attempts = 0,
-            ExpiresAt = now.AddMinutes(15),
+            ExpiresAt = now.AddMinutes(
+                VerificationCodeLifetimeMinutes),
             CreatedAt = now
         };
 
         _db.VerificationCodes.Add(verification);
         await _db.SaveChangesAsync(cancellationToken);
-
-        var safeName = HtmlEncoder.Default.Encode(user.FirstName);
 
         var html = $"""
             <!DOCTYPE html>
@@ -523,12 +531,12 @@ public class AuthController : ControllerBase
                 <div style="max-width:600px;margin:auto;background:white;padding:35px;border-radius:12px">
                     <h1 style="color:#254d43">Merydian</h1>
                     <h2>Підтвердження електронної пошти</h2>
-                    <p>Вітаємо, {safeName}!</p>
+                    <p>Дякуємо за реєстрацію в Merydian!</p>
                     <p>Ваш 6-значний код підтвердження:</p>
                     <div style="font-size:36px;font-weight:bold;letter-spacing:10px;color:#254d43;margin:25px 0">
                         {code}
                     </div>
-                    <p>Код дійсний протягом 15 хвилин.</p>
+                    <p>Код дійсний протягом 10 хвилин.</p>
                     <p>Якщо ви не реєструвалися в Merydian, проігноруйте цей лист.</p>
                 </div>
             </body>

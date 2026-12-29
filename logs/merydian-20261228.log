@@ -2368,3 +2368,1167 @@ INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
 ORDER BY c."Name"
 2026-12-28 19:56:40.734 [INF] HTTP GET /api/catalog/cities responded 200 in 65.3015 ms
 2026-12-28 20:00:43.118 [INF] Application is shutting down...
+2026-12-28 23:24:22.506 [ERR] An error occurred using the connection to database 'app_test' on server 'tcp://127.0.0.1:5433'.
+2026-12-28 23:24:22.582 [ERR] An exception occurred while iterating over the results of a query for context type 'DiplomnyProject.Server.Data.AppDbContext'.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.
+ ---> Npgsql.NpgsqlException (0x80004005): Failed to connect to 127.0.0.1:5433
+ ---> System.Net.Sockets.SocketException (10061): Подключение не установлено, т.к. конечный компьютер отверг запрос на подключение.
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.ConnectAsync(NpgsqlTimeout timeout, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.RawOpen(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.<Open>g__OpenCore|209_0(NpgsqlConnector conn, String username, SslMode sslMode, GssEncryptionMode gssEncMode, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.PoolingDataSource.<Get>g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)
+   at Npgsql.NpgsqlConnection.<Open>g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+2026-12-28 23:25:06.748 [INF] Executed DbCommand (64ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Code"
+FROM "Countries" AS c
+2026-12-28 23:25:06.992 [INF] Executed DbCommand (94ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Code", c."Name"
+FROM "Countries" AS c
+WHERE c."Code" = 'UA'
+LIMIT 1
+2026-12-28 23:25:07.132 [INF] Executed DbCommand (85ms) [Parameters=[@countryId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Name"
+FROM "Cities" AS c
+WHERE c."CountryId" = @countryId
+2026-12-28 23:25:07.217 [INF] Executed DbCommand (79ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Name"
+FROM "Amenities" AS a
+2026-12-28 23:25:07.344 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE NOT (u."IsDeleted") AND NOT (u."IsBlocked") AND u."Role" IN (2, 3)
+ORDER BY CASE
+    WHEN u."Role" = 2 THEN 0
+    ELSE 1
+END
+LIMIT 1
+2026-12-28 23:25:07.484 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."CountryId", c."ImageUrl", c."Name"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+WHERE c0."Code" = 'UA'
+2026-12-28 23:25:07.567 [INF] Executed DbCommand (51ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 23:25:07.624 [INF] Executed DbCommand (52ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 23:25:07.675 [INF] Executed DbCommand (50ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 23:25:07.730 [INF] Executed DbCommand (54ms) [Parameters=[@8__locals1_seed_Name='?', @cityId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT EXISTS (
+    SELECT 1
+    FROM "Tours" AS t
+    WHERE t."Name" = @8__locals1_seed_Name AND t."CityId" = @cityId)
+2026-12-28 23:25:07.895 [INF] Merydian API starting
+2026-12-28 23:25:08.012 [INF] Now listening on: http://localhost:5221
+2026-12-28 23:25:08.014 [INF] Application started. Press Ctrl+C to shut down.
+2026-12-28 23:25:08.014 [INF] Hosting environment: Development
+2026-12-28 23:25:08.014 [INF] Content root path: C:\Projects\diplomny-project-server
+2026-12-28 23:25:10.513 [WRN] Failed to determine the https port for redirect.
+2026-12-28 23:25:10.718 [INF] Executed DbCommand (71ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:25:10.789 [INF] HTTP GET /api/catalog/cities responded 200 in 276.7049 ms
+2026-12-28 23:25:10.802 [INF] Executed DbCommand (70ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:25:10.829 [INF] HTTP GET /api/properties responded 200 in 318.1442 ms
+2026-12-28 23:25:10.881 [INF] Executed DbCommand (67ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:25:10.881 [INF] HTTP GET /api/catalog/cities responded 200 in 85.8042 ms
+2026-12-28 23:25:11.575 [INF] Executed DbCommand (69ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:25:11.577 [INF] HTTP GET /api/properties responded 200 in 744.8620 ms
+2026-12-28 23:25:17.249 [INF] Executed DbCommand (50ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 23:25:17.486 [INF] HTTP POST /api/auth/login responded 401 in 396.1868 ms
+2026-12-28 23:25:38.404 [INF] Executed DbCommand (59ms) [Parameters=[@email='?'], CommandType='"Text"', CommandTimeout='30']
+SELECT u."Id", u."AvatarUrl", u."DeletedAt", u."Email", u."FirstName", u."IsBlocked", u."IsClient", u."IsDeleted", u."IsEmailVerified", u."IsOwner", u."LastName", u."PasswordHash", u."Phone", u."Role"
+FROM "Users" AS u
+WHERE u."Email" = @email
+LIMIT 1
+2026-12-28 23:25:38.576 [INF] HTTP POST /api/auth/login responded 200 in 233.7628 ms
+2026-12-28 23:25:38.742 [INF] Executed DbCommand (63ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:25:38.743 [INF] Executed DbCommand (75ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:25:38.751 [INF] HTTP GET /api/bookings/my responded 200 in 129.6464 ms
+2026-12-28 23:25:38.756 [INF] HTTP GET /api/reviews responded 200 in 134.4756 ms
+2026-12-28 23:25:38.811 [INF] Executed DbCommand (52ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:25:38.811 [INF] HTTP GET /api/bookings/my responded 200 in 55.5317 ms
+2026-12-28 23:25:38.815 [INF] Executed DbCommand (54ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:25:38.815 [INF] HTTP GET /api/reviews responded 200 in 55.1347 ms
+2026-12-28 23:25:39.302 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:25:39.358 [INF] HTTP GET /api/tour-bookings/my responded 200 in 735.6996 ms
+2026-12-28 23:25:39.417 [INF] Executed DbCommand (54ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:25:39.418 [INF] HTTP GET /api/tour-bookings/my responded 200 in 55.8318 ms
+2026-12-28 23:25:45.337 [WRN] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-28 23:25:45.429 [INF] Executed DbCommand (60ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:25:45.433 [INF] HTTP GET /api/favorites responded 200 in 122.7191 ms
+2026-12-28 23:25:45.504 [INF] Executed DbCommand (63ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:25:45.505 [INF] HTTP GET /api/favorites responded 200 in 66.3643 ms
+2026-12-28 23:25:46.594 [INF] Executed DbCommand (53ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:25:46.595 [INF] HTTP GET /api/notifications responded 200 in 67.4497 ms
+2026-12-28 23:25:46.669 [INF] Executed DbCommand (68ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:25:46.669 [INF] HTTP GET /api/notifications responded 200 in 69.9766 ms
+2026-12-28 23:25:47.056 [INF] Executed DbCommand (65ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:25:47.056 [INF] Executed DbCommand (65ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:25:47.057 [INF] HTTP GET /api/bookings/my responded 200 in 66.9702 ms
+2026-12-28 23:25:47.057 [INF] HTTP GET /api/reviews responded 200 in 67.0370 ms
+2026-12-28 23:25:47.059 [INF] Executed DbCommand (68ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:25:47.060 [INF] HTTP GET /api/tour-bookings/my responded 200 in 69.4767 ms
+2026-12-28 23:25:47.121 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:25:47.121 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:25:47.121 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:25:47.121 [INF] HTTP GET /api/reviews responded 200 in 59.9851 ms
+2026-12-28 23:25:47.121 [INF] HTTP GET /api/bookings/my responded 200 in 57.5022 ms
+2026-12-28 23:25:47.121 [INF] HTTP GET /api/tour-bookings/my responded 200 in 56.8830 ms
+2026-12-28 23:25:48.395 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:25:48.396 [INF] HTTP GET /api/catalog/cities responded 200 in 61.3367 ms
+2026-12-28 23:25:48.399 [INF] Executed DbCommand (62ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:25:48.401 [INF] HTTP GET /api/properties responded 200 in 66.1204 ms
+2026-12-28 23:25:48.457 [INF] Executed DbCommand (53ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:25:48.458 [INF] HTTP GET /api/catalog/cities responded 200 in 56.2659 ms
+2026-12-28 23:25:48.465 [INF] Executed DbCommand (55ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:25:48.466 [INF] HTTP GET /api/properties responded 200 in 58.8925 ms
+2026-12-28 23:26:09.487 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:09.487 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:09.487 [INF] HTTP GET /api/reviews responded 200 in 58.1600 ms
+2026-12-28 23:26:09.487 [INF] HTTP GET /api/bookings/my responded 200 in 59.3804 ms
+2026-12-28 23:26:09.488 [INF] Executed DbCommand (57ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:09.488 [INF] HTTP GET /api/tour-bookings/my responded 200 in 59.1005 ms
+2026-12-28 23:26:09.547 [INF] Executed DbCommand (52ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:09.547 [INF] HTTP GET /api/reviews responded 200 in 53.9465 ms
+2026-12-28 23:26:09.551 [INF] Executed DbCommand (54ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:09.551 [INF] HTTP GET /api/bookings/my responded 200 in 55.9277 ms
+2026-12-28 23:26:09.551 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:09.552 [INF] HTTP GET /api/tour-bookings/my responded 200 in 55.8253 ms
+2026-12-28 23:26:35.207 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:35.207 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:35.207 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:35.208 [INF] HTTP GET /api/reviews responded 200 in 57.3210 ms
+2026-12-28 23:26:35.208 [INF] HTTP GET /api/bookings/my responded 200 in 57.3212 ms
+2026-12-28 23:26:35.208 [INF] HTTP GET /api/tour-bookings/my responded 200 in 57.0524 ms
+2026-12-28 23:26:35.278 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:35.278 [INF] Executed DbCommand (60ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:35.279 [INF] HTTP GET /api/bookings/my responded 200 in 59.4176 ms
+2026-12-28 23:26:35.279 [INF] HTTP GET /api/reviews responded 200 in 63.9579 ms
+2026-12-28 23:26:35.324 [INF] Executed DbCommand (102ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:35.324 [INF] HTTP GET /api/tour-bookings/my responded 200 in 105.1407 ms
+2026-12-28 23:26:35.952 [INF] Executed DbCommand (51ms) [Parameters=[@CurrentUserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."BookingId", b."Number" AS "BookingNumber", p."Amount", CASE p."Status"
+    WHEN 0 THEN 'Pending'
+    WHEN 1 THEN 'Succeeded'
+    WHEN 2 THEN 'Failed'
+    WHEN 3 THEN 'Refunded'
+    ELSE p."Status"::text
+END AS "Status", p."ProviderTransactionId", p."CreatedAt", p."RefundedAt"
+FROM "Payments" AS p
+INNER JOIN "Bookings" AS b ON p."BookingId" = b."Id"
+WHERE b."ClientId" = @CurrentUserId
+ORDER BY p."CreatedAt" DESC
+2026-12-28 23:26:35.953 [INF] HTTP GET /api/payments/my responded 200 in 67.7739 ms
+2026-12-28 23:26:36.010 [INF] Executed DbCommand (51ms) [Parameters=[@CurrentUserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."BookingId", b."Number" AS "BookingNumber", p."Amount", CASE p."Status"
+    WHEN 0 THEN 'Pending'
+    WHEN 1 THEN 'Succeeded'
+    WHEN 2 THEN 'Failed'
+    WHEN 3 THEN 'Refunded'
+    ELSE p."Status"::text
+END AS "Status", p."ProviderTransactionId", p."CreatedAt", p."RefundedAt"
+FROM "Payments" AS p
+INNER JOIN "Bookings" AS b ON p."BookingId" = b."Id"
+WHERE b."ClientId" = @CurrentUserId
+ORDER BY p."CreatedAt" DESC
+2026-12-28 23:26:36.010 [INF] HTTP GET /api/payments/my responded 200 in 52.4387 ms
+2026-12-28 23:26:36.520 [INF] Executed DbCommand (51ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:36.521 [INF] HTTP GET /api/notifications responded 200 in 53.2699 ms
+2026-12-28 23:26:36.590 [INF] Executed DbCommand (63ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:36.591 [INF] HTTP GET /api/notifications responded 200 in 66.1255 ms
+2026-12-28 23:26:37.184 [INF] Executed DbCommand (51ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:37.184 [INF] Executed DbCommand (51ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:37.185 [INF] HTTP GET /api/tour-bookings/my responded 200 in 53.1609 ms
+2026-12-28 23:26:37.185 [INF] HTTP GET /api/reviews responded 200 in 54.5280 ms
+2026-12-28 23:26:37.188 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:37.190 [INF] HTTP GET /api/bookings/my responded 200 in 58.3078 ms
+2026-12-28 23:26:37.258 [INF] Executed DbCommand (52ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:37.258 [INF] HTTP GET /api/tour-bookings/my responded 200 in 54.0079 ms
+2026-12-28 23:26:37.259 [INF] Executed DbCommand (52ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:37.260 [INF] HTTP GET /api/reviews responded 200 in 54.3250 ms
+2026-12-28 23:26:37.281 [INF] Executed DbCommand (71ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:37.282 [INF] HTTP GET /api/bookings/my responded 200 in 75.0028 ms
+2026-12-28 23:26:44.642 [INF] HTTP GET /api/users/me responded 401 in 19.3100 ms
+2026-12-28 23:26:44.647 [INF] HTTP GET /api/users/me responded 401 in 0.6215 ms
+2026-12-28 23:26:46.886 [INF] HTTP GET /api/users/me responded 401 in 0.5613 ms
+2026-12-28 23:26:51.999 [INF] Executed DbCommand (53ms) [Parameters=[@CurrentUserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."BookingId", b."Number" AS "BookingNumber", p."Amount", CASE p."Status"
+    WHEN 0 THEN 'Pending'
+    WHEN 1 THEN 'Succeeded'
+    WHEN 2 THEN 'Failed'
+    WHEN 3 THEN 'Refunded'
+    ELSE p."Status"::text
+END AS "Status", p."ProviderTransactionId", p."CreatedAt", p."RefundedAt"
+FROM "Payments" AS p
+INNER JOIN "Bookings" AS b ON p."BookingId" = b."Id"
+WHERE b."ClientId" = @CurrentUserId
+ORDER BY p."CreatedAt" DESC
+2026-12-28 23:26:51.999 [INF] HTTP GET /api/payments/my responded 200 in 55.7022 ms
+2026-12-28 23:26:52.057 [INF] Executed DbCommand (53ms) [Parameters=[@CurrentUserId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."BookingId", b."Number" AS "BookingNumber", p."Amount", CASE p."Status"
+    WHEN 0 THEN 'Pending'
+    WHEN 1 THEN 'Succeeded'
+    WHEN 2 THEN 'Failed'
+    WHEN 3 THEN 'Refunded'
+    ELSE p."Status"::text
+END AS "Status", p."ProviderTransactionId", p."CreatedAt", p."RefundedAt"
+FROM "Payments" AS p
+INNER JOIN "Bookings" AS b ON p."BookingId" = b."Id"
+WHERE b."ClientId" = @CurrentUserId
+ORDER BY p."CreatedAt" DESC
+2026-12-28 23:26:52.058 [INF] HTTP GET /api/payments/my responded 200 in 54.6561 ms
+2026-12-28 23:26:53.053 [INF] Executed DbCommand (60ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:53.053 [INF] Executed DbCommand (60ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:53.053 [INF] Executed DbCommand (61ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:53.054 [INF] HTTP GET /api/bookings/my responded 200 in 62.5646 ms
+2026-12-28 23:26:53.054 [INF] HTTP GET /api/tour-bookings/my responded 200 in 62.4896 ms
+2026-12-28 23:26:53.054 [INF] HTTP GET /api/reviews responded 200 in 63.4323 ms
+2026-12-28 23:26:53.130 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:53.130 [INF] Executed DbCommand (57ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:53.130 [INF] HTTP GET /api/tour-bookings/my responded 200 in 60.9284 ms
+2026-12-28 23:26:53.130 [INF] HTTP GET /api/bookings/my responded 200 in 58.9045 ms
+2026-12-28 23:26:53.133 [INF] Executed DbCommand (58ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:53.134 [INF] HTTP GET /api/reviews responded 200 in 60.8609 ms
+2026-12-28 23:26:54.441 [INF] Executed DbCommand (54ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:54.442 [INF] HTTP GET /api/notifications responded 200 in 56.6765 ms
+2026-12-28 23:26:54.524 [INF] Executed DbCommand (71ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:54.524 [INF] HTTP GET /api/notifications responded 200 in 73.9149 ms
+2026-12-28 23:26:55.076 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:26:55.076 [INF] HTTP GET /api/favorites responded 200 in 56.8021 ms
+2026-12-28 23:26:55.138 [INF] Executed DbCommand (53ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:26:55.139 [INF] HTTP GET /api/favorites responded 200 in 55.7568 ms
+2026-12-28 23:26:55.816 [INF] Executed DbCommand (51ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:55.816 [INF] HTTP GET /api/tour-bookings/my responded 200 in 52.1332 ms
+2026-12-28 23:26:55.819 [INF] Executed DbCommand (53ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:55.819 [INF] HTTP GET /api/reviews responded 200 in 54.8073 ms
+2026-12-28 23:26:55.819 [INF] Executed DbCommand (54ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:55.820 [INF] HTTP GET /api/bookings/my responded 200 in 55.8665 ms
+2026-12-28 23:26:55.874 [INF] Executed DbCommand (52ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:55.874 [INF] HTTP GET /api/tour-bookings/my responded 200 in 54.3821 ms
+2026-12-28 23:26:55.880 [INF] Executed DbCommand (56ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:26:55.880 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:55.880 [INF] HTTP GET /api/reviews responded 200 in 57.5594 ms
+2026-12-28 23:26:55.880 [INF] HTTP GET /api/bookings/my responded 200 in 56.1488 ms
+2026-12-28 23:26:57.149 [INF] Executed DbCommand (56ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:57.150 [INF] HTTP GET /api/bookings/my responded 200 in 57.6111 ms
+2026-12-28 23:26:57.155 [INF] Executed DbCommand (61ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:57.156 [INF] HTTP GET /api/tour-bookings/my responded 200 in 62.6016 ms
+2026-12-28 23:26:57.156 [INF] Executed DbCommand (61ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:26:57.157 [INF] HTTP GET /api/favorites responded 200 in 62.4918 ms
+2026-12-28 23:26:57.212 [INF] Executed DbCommand (55ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:26:57.212 [INF] HTTP GET /api/bookings/my responded 200 in 57.1412 ms
+2026-12-28 23:26:57.226 [INF] Executed DbCommand (60ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT f."Id", f."CreatedAt", f."PropertyId", f."TourId", f."UserId", p."Id", p."Address", p."CancellationPolicy", p."CheckInTime", p."CheckOutTime", p."ChildrenAllowed", p."CityId", p."CreatedAt", p."Description", p."ExtraRules", p."FreeCancellation", p."Latitude", p."Longitude", p."Name", p."OwnerId", p."PetsAllowed", p."Rating", p."RejectionReason", p."ReviewsCount", p."SmokingAllowed", p."Status", p."Type", c."Id", t."Id", c0."Id", p0."Id", p0."IsMain", p0."PropertyId", p0."SortOrder", p0."TourId", p0."Url", c."CountryId", c."ImageUrl", c."Name", t."CancellationPolicy", t."CityId", t."CreatedAt", t."Description", t."DurationDays", t."Included", t."ManagerId", t."Name", t."NotIncluded", t."PricePerPerson", t."Rating", t."RejectionReason", t."ReviewsCount", t."Status", t."TravelConditions", t."Type", p1."Id", p1."IsMain", p1."PropertyId", p1."SortOrder", p1."TourId", p1."Url", c0."CountryId", c0."ImageUrl", c0."Name"
+FROM "Favorites" AS f
+LEFT JOIN "Properties" AS p ON f."PropertyId" = p."Id"
+LEFT JOIN "Cities" AS c ON p."CityId" = c."Id"
+LEFT JOIN "Tours" AS t ON f."TourId" = t."Id"
+LEFT JOIN "Cities" AS c0 ON t."CityId" = c0."Id"
+LEFT JOIN "Photos" AS p0 ON p."Id" = p0."PropertyId"
+LEFT JOIN "Photos" AS p1 ON t."Id" = p1."TourId"
+WHERE f."UserId" = @userId
+ORDER BY f."CreatedAt" DESC, f."Id", p."Id", c."Id", t."Id", c0."Id", p0."Id"
+2026-12-28 23:26:57.226 [INF] Executed DbCommand (62ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:26:57.226 [INF] HTTP GET /api/tour-bookings/my responded 200 in 63.9365 ms
+2026-12-28 23:26:57.226 [INF] HTTP GET /api/favorites responded 200 in 61.8614 ms
+2026-12-28 23:26:57.747 [INF] Executed DbCommand (74ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:57.748 [INF] HTTP GET /api/notifications responded 200 in 653.3940 ms
+2026-12-28 23:26:57.816 [INF] Executed DbCommand (51ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT n."Id", n."UserId", n."Text"
+FROM "Notifications" AS n
+WHERE n."UserId" = @userId
+ORDER BY n."Id" DESC
+2026-12-28 23:26:57.817 [INF] HTTP GET /api/notifications responded 200 in 56.1739 ms
+2026-12-28 23:27:03.614 [INF] Executed DbCommand (58ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:27:03.614 [INF] Executed DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:27:03.614 [INF] HTTP GET /api/catalog/cities responded 200 in 60.8686 ms
+2026-12-28 23:27:03.614 [INF] HTTP GET /api/properties responded 200 in 60.8431 ms
+2026-12-28 23:27:03.674 [INF] Executed DbCommand (55ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."Name", c."CountryId", c0."Name" AS "CountryName", c."ImageUrl"
+FROM "Cities" AS c
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+ORDER BY c."Name"
+2026-12-28 23:27:03.675 [INF] HTTP GET /api/catalog/cities responded 200 in 56.7696 ms
+2026-12-28 23:27:03.679 [INF] Executed DbCommand (58ms) [Parameters=[@guests_Value='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT p."Id", p."Name", CASE p."Type"
+    WHEN 0 THEN 'Hotel'
+    WHEN 1 THEN 'Apartment'
+    WHEN 2 THEN 'Hostel'
+    WHEN 3 THEN 'House'
+    ELSE p."Type"::text
+END, p."CityId", c."Name", c0."Name", p."Address", p."Description", p."Rating", p."ReviewsCount", p."FreeCancellation", p."ChildrenAllowed", p."PetsAllowed", p."SmokingAllowed", COALESCE((
+    SELECT p0."Url"
+    FROM "Photos" AS p0
+    WHERE p."Id" = p0."PropertyId" AND p0."IsMain"
+    LIMIT 1), (
+    SELECT p1."Url"
+    FROM "Photos" AS p1
+    WHERE p."Id" = p1."PropertyId"
+    ORDER BY p1."SortOrder"
+    LIMIT 1)), (
+    SELECT min(r0."PricePerNight")
+    FROM "Rooms" AS r0
+    WHERE p."Id" = r0."PropertyId"), c."Id", c0."Id", s."Id", s."Name", s."Icon", s."AmenitiesId", s."PropertiesId"
+FROM "Properties" AS p
+INNER JOIN "Cities" AS c ON p."CityId" = c."Id"
+INNER JOIN "Countries" AS c0 ON c."CountryId" = c0."Id"
+LEFT JOIN (
+    SELECT a."Id", a."Name", a."Icon", p2."AmenitiesId", p2."PropertiesId"
+    FROM "PropertyAmenities" AS p2
+    INNER JOIN "Amenities" AS a ON p2."AmenitiesId" = a."Id"
+) AS s ON p."Id" = s."PropertiesId"
+WHERE p."Status" = 1 AND EXISTS (
+    SELECT 1
+    FROM "Rooms" AS r
+    WHERE p."Id" = r."PropertyId" AND r."Capacity" >= @guests_Value)
+ORDER BY p."Rating" DESC, p."Name", p."Id", c."Id", c0."Id", s."Name", s."AmenitiesId", s."PropertiesId"
+2026-12-28 23:27:03.679 [INF] HTTP GET /api/properties responded 200 in 60.0984 ms
+2026-12-28 23:27:25.678 [INF] Executed DbCommand (63ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:27:25.679 [INF] HTTP GET /api/reviews responded 200 in 64.5628 ms
+2026-12-28 23:27:25.682 [INF] Executed DbCommand (66ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:27:25.682 [INF] Executed DbCommand (66ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:27:25.682 [INF] HTTP GET /api/bookings/my responded 200 in 67.9663 ms
+2026-12-28 23:27:25.682 [INF] HTTP GET /api/tour-bookings/my responded 200 in 67.9663 ms
+2026-12-28 23:27:25.739 [INF] Executed DbCommand (53ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT r."Id", r."BookingId", r."AuthorId", u."FirstName" AS "AuthorName", r."PropertyId", r."TourId", r."Rating", r."CleanlinessRating", r."LocationRating", r."StaffRating", r."ValueRating", r."Text", r."OwnerReply", r."OwnerReplyAt", r."CreatedAt"
+FROM "Reviews" AS r
+INNER JOIN "Users" AS u ON r."AuthorId" = u."Id"
+WHERE NOT (r."IsHidden")
+ORDER BY r."CreatedAt" DESC
+2026-12-28 23:27:25.739 [INF] Executed DbCommand (51ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."Number", CASE b."Type"
+    WHEN 0 THEN 'Property'
+    WHEN 1 THEN 'Tour'
+    ELSE b."Type"::text
+END AS "Type", b."PropertyId", p."Name" AS "PropertyName", b."RoomId", r."Name" AS "RoomName", b."TourDateId", b."DateFrom", b."DateTo", b."GuestsCount", b."TotalPrice", CASE b."Status"
+    WHEN 0 THEN 'Created'
+    WHEN 1 THEN 'Paid'
+    WHEN 2 THEN 'Confirmed'
+    WHEN 3 THEN 'Completed'
+    WHEN 4 THEN 'Cancelled'
+    WHEN 5 THEN 'Rejected'
+    ELSE b."Status"::text
+END AS "Status", b."CreatedAt"
+FROM "Bookings" AS b
+LEFT JOIN "Properties" AS p ON b."PropertyId" = p."Id"
+LEFT JOIN "Rooms" AS r ON b."RoomId" = r."Id"
+WHERE b."ClientId" = @userId
+ORDER BY b."CreatedAt" DESC
+2026-12-28 23:27:25.739 [INF] HTTP GET /api/reviews responded 200 in 56.0390 ms
+2026-12-28 23:27:25.739 [INF] HTTP GET /api/bookings/my responded 200 in 52.7810 ms
+2026-12-28 23:27:25.744 [INF] Executed DbCommand (54ms) [Parameters=[@userId='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT b."Id", b."CancelledBy", b."ClientId", b."CreatedAt", b."CreatedByManagerId", b."DateFrom", b."DateTo", b."ExpiresAt", b."GuestEmail", b."GuestFirstName", b."GuestLastName", b."GuestPhone", b."GuestsCount", b."Number", b."PropertyId", b."RejectionReason", b."RoomId", b."Status", b."TotalPrice", b."TourDateId", b."Type", b."Wishes", t."Id", t."AvailableSeats", t."DepartureDate", t."TotalSeats", t."TourId", t0."Id", t0."CancellationPolicy", t0."CityId", t0."CreatedAt", t0."Description", t0."DurationDays", t0."Included", t0."ManagerId", t0."Name", t0."NotIncluded", t0."PricePerPerson", t0."Rating", t0."RejectionReason", t0."ReviewsCount", t0."Status", t0."TravelConditions", t0."Type", t1."Id", t1."BirthDate", t1."BookingId", t1."FirstName", t1."LastName"
+FROM "Bookings" AS b
+LEFT JOIN "TourDates" AS t ON b."TourDateId" = t."Id"
+LEFT JOIN "Tours" AS t0 ON t."TourId" = t0."Id"
+LEFT JOIN "TourParticipants" AS t1 ON b."Id" = t1."BookingId"
+WHERE b."ClientId" = @userId AND b."Type" = 1
+ORDER BY b."CreatedAt" DESC, b."Id", t."Id", t0."Id"
+2026-12-28 23:27:25.744 [INF] HTTP GET /api/tour-bookings/my responded 200 in 55.7741 ms
+2026-12-28 23:28:52.991 [INF] Application is shutting down...
