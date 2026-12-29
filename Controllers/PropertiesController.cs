@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿
+using System.Security.Claims;
 
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
@@ -37,6 +38,24 @@ public class PropertiesController : ControllerBase
             cancellationToken);
     }
 
+    private static bool CanManageProperties(User user)
+    {
+        return user.Role == UserRole.Admin ||
+               user.Role == UserRole.Owner ||
+               user.IsOwner;
+    }
+
+    private static bool IsAdmin(User user)
+    {
+        return user.Role == UserRole.Admin;
+    }
+
+    private static bool CanAccessProperty(User user, Property property)
+    {
+        return IsAdmin(user) ||
+               (CanManageProperties(user) && property.OwnerId == user.Id);
+    }
+
     private static bool HasValidPropertyData(
         string name,
         string address,
@@ -53,10 +72,12 @@ public class PropertiesController : ControllerBase
                !string.IsNullOrWhiteSpace(description) &&
                cityId > 0 &&
                Enum.IsDefined(typeof(PropertyType), type) &&
-               (latitude == null || double.IsFinite(latitude.Value) &&
-                latitude.Value is >= -90 and <= 90) &&
-               (longitude == null || double.IsFinite(longitude.Value) &&
-                longitude.Value is >= -180 and <= 180);
+               (latitude == null ||
+                (double.IsFinite(latitude.Value) &&
+                 latitude.Value is >= -90 and <= 90)) &&
+               (longitude == null ||
+                (double.IsFinite(longitude.Value) &&
+                 longitude.Value is >= -180 and <= 180));
     }
 
     // GET: api/properties
@@ -71,11 +92,21 @@ public class PropertiesController : ControllerBase
         [FromQuery] string? search,
         CancellationToken cancellationToken)
     {
-        if (cityId <= 0)
-            return BadRequest(new { message = "Некоректний ідентифікатор міста." });
+        if (cityId.HasValue && cityId.Value <= 0)
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор міста."
+            });
+        }
 
         if (minPrice < 0 || maxPrice < 0)
-            return BadRequest(new { message = "Ціна не може бути від'ємною." });
+        {
+            return BadRequest(new
+            {
+                message = "Ціна не може бути від'ємною."
+            });
+        }
 
         if (minPrice.HasValue &&
             maxPrice.HasValue &&
@@ -87,17 +118,30 @@ public class PropertiesController : ControllerBase
             });
         }
 
-        if (guests <= 0)
-            return BadRequest(new { message = "Кількість гостей має бути більшою за нуль." });
+        if (guests.HasValue && guests.Value <= 0)
+        {
+            return BadRequest(new
+            {
+                message = "Кількість гостей має бути більшою за нуль."
+            });
+        }
 
         if (type.HasValue &&
             !Enum.IsDefined(typeof(PropertyType), type.Value))
         {
-            return BadRequest(new { message = "Некоректний тип житла." });
+            return BadRequest(new
+            {
+                message = "Некоректний тип житла."
+            });
         }
 
         if (amenityIds != null && amenityIds.Any(x => x <= 0))
-            return BadRequest(new { message = "Некоректний ідентифікатор зручності." });
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор зручності."
+            });
+        }
 
         var query = _db.Properties
             .AsNoTracking()
@@ -165,6 +209,7 @@ public class PropertiesController : ControllerBase
 
                 MainPhoto = p.Photos
                     .Where(photo => photo.IsMain)
+                    .OrderBy(photo => photo.SortOrder)
                     .Select(photo => photo.Url)
                     .FirstOrDefault()
                     ?? p.Photos
@@ -173,6 +218,10 @@ public class PropertiesController : ControllerBase
                         .FirstOrDefault(),
 
                 MinPrice = p.Rooms
+                    .Where(r =>
+                        (!guests.HasValue || r.Capacity >= guests.Value) &&
+                        (!minPrice.HasValue || r.PricePerNight >= minPrice.Value) &&
+                        (!maxPrice.HasValue || r.PricePerNight <= maxPrice.Value))
                     .Select(r => (decimal?)r.PricePerNight)
                     .Min(),
 
@@ -209,17 +258,23 @@ public class PropertiesController : ControllerBase
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
         if (property == null)
-            return NotFound(new { message = "Об'єкт житла не знайдено." });
+        {
+            return NotFound(new
+            {
+                message = "Об'єкт житла не знайдено."
+            });
+        }
 
         if (property.Status != ModerationStatus.Published)
         {
             var user = await GetCurrentUserAsync(cancellationToken);
 
-            if (user == null ||
-                (property.OwnerId != user.Id &&
-                 user.Role != UserRole.Admin))
+            if (user == null || !CanAccessProperty(user, property))
             {
-                return NotFound(new { message = "Об'єкт житла не знайдено." });
+                return NotFound(new
+                {
+                    message = "Об'єкт житла не знайдено."
+                });
             }
         }
 
@@ -254,24 +309,29 @@ public class PropertiesController : ControllerBase
                 property.Owner.FirstName
             },
 
-            Rooms = property.Rooms.Select(r => new
-            {
-                r.Id,
-                r.Name,
-                r.Capacity,
-                r.PricePerNight,
-                r.Quantity,
-                BlockedDates = r.BlockedDates.Select(b => new
+            Rooms = property.Rooms
+                .OrderBy(r => r.PricePerNight)
+                .Select(r => new
                 {
-                    b.Id,
-                    b.DateFrom,
-                    b.DateTo,
-                    b.Reason
-                })
-            }),
+                    r.Id,
+                    r.Name,
+                    r.Capacity,
+                    r.PricePerNight,
+                    r.Quantity,
+                    BlockedDates = r.BlockedDates
+                        .OrderBy(b => b.DateFrom)
+                        .Select(b => new
+                        {
+                            b.Id,
+                            b.DateFrom,
+                            b.DateTo,
+                            b.Reason
+                        })
+                }),
 
             Photos = property.Photos
-                .OrderBy(p => p.SortOrder)
+                .OrderByDescending(p => p.IsMain)
+                .ThenBy(p => p.SortOrder)
                 .Select(p => new
                 {
                     p.Id,
@@ -301,11 +361,8 @@ public class PropertiesController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var properties = await _db.Properties
             .AsNoTracking()
@@ -330,6 +387,7 @@ public class PropertiesController : ControllerBase
 
                 MainPhoto = p.Photos
                     .Where(photo => photo.IsMain)
+                    .OrderBy(photo => photo.SortOrder)
                     .Select(photo => photo.Url)
                     .FirstOrDefault()
                     ?? p.Photos
@@ -355,11 +413,8 @@ public class PropertiesController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         if (!HasValidPropertyData(
             request.Name,
@@ -381,14 +436,24 @@ public class PropertiesController : ControllerBase
             cancellationToken);
 
         if (!cityExists)
-            return BadRequest(new { message = "Вказане місто не знайдено." });
+        {
+            return BadRequest(new
+            {
+                message = "Вказане місто не знайдено."
+            });
+        }
 
         var amenityIds = request.AmenityIds?
             .Distinct()
             .ToList() ?? new List<int>();
 
         if (amenityIds.Any(x => x <= 0))
-            return BadRequest(new { message = "Некоректний ідентифікатор зручності." });
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор зручності."
+            });
+        }
 
         var amenities = await _db.Amenities
             .Where(a => amenityIds.Contains(a.Id))
@@ -454,14 +519,22 @@ public class PropertiesController : ControllerBase
         if (user == null)
             return Unauthorized();
 
+        if (!CanManageProperties(user))
+            return Forbid();
+
         var property = await _db.Properties
             .Include(p => p.Amenities)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
         if (property == null)
-            return NotFound(new { message = "Об'єкт житла не знайдено." });
+        {
+            return NotFound(new
+            {
+                message = "Об'єкт житла не знайдено."
+            });
+        }
 
-        if (property.OwnerId != user.Id && user.Role != UserRole.Admin)
+        if (!IsAdmin(user) && property.OwnerId != user.Id)
             return Forbid();
 
         if (!HasValidPropertyData(
@@ -484,14 +557,24 @@ public class PropertiesController : ControllerBase
             cancellationToken);
 
         if (!cityExists)
-            return BadRequest(new { message = "Вказане місто не знайдено." });
+        {
+            return BadRequest(new
+            {
+                message = "Вказане місто не знайдено."
+            });
+        }
 
         var amenityIds = request.AmenityIds?
             .Distinct()
             .ToList() ?? new List<int>();
 
         if (amenityIds.Any(x => x <= 0))
-            return BadRequest(new { message = "Некоректний ідентифікатор зручності." });
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор зручності."
+            });
+        }
 
         var amenities = await _db.Amenities
             .Where(a => amenityIds.Contains(a.Id))
@@ -551,13 +634,21 @@ public class PropertiesController : ControllerBase
         if (user == null)
             return Unauthorized();
 
+        if (!CanManageProperties(user))
+            return Forbid();
+
         var property = await _db.Properties
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
         if (property == null)
-            return NotFound(new { message = "Об'єкт житла не знайдено." });
+        {
+            return NotFound(new
+            {
+                message = "Об'єкт житла не знайдено."
+            });
+        }
 
-        if (property.OwnerId != user.Id && user.Role != UserRole.Admin)
+        if (!IsAdmin(user) && property.OwnerId != user.Id)
             return Forbid();
 
         var hasBookings = await _db.Bookings.AnyAsync(

@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿
+using System.Security.Claims;
 
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
@@ -28,6 +29,17 @@ public class ReviewsController : ControllerBase
             out var id)
                 ? id
                 : null;
+
+    private async Task<User?> GetCurrentUserAsync()
+    {
+        if (CurrentUserId is not int userId)
+            return null;
+
+        return await _db.Users.FirstOrDefaultAsync(x =>
+            x.Id == userId &&
+            !x.IsDeleted &&
+            !x.IsBlocked);
+    }
 
     private static bool IsValidRating(int rating) =>
         rating is >= 1 and <= 5;
@@ -129,8 +141,14 @@ public class ReviewsController : ControllerBase
             });
         }
 
-        if (propertyId <= 0 || tourId <= 0)
-            return BadRequest(new { message = "Некоректний ідентифікатор." });
+        if ((propertyId.HasValue && propertyId.Value <= 0) ||
+            (tourId.HasValue && tourId.Value <= 0))
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ідентифікатор."
+            });
+        }
 
         var query = _db.Reviews
             .AsNoTracking()
@@ -173,6 +191,9 @@ public class ReviewsController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> GetById(int id)
     {
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
+
         var review = await _db.Reviews
             .AsNoTracking()
             .Where(x => x.Id == id && !x.IsHidden)
@@ -203,12 +224,14 @@ public class ReviewsController : ControllerBase
     [HttpPost]
     [Authorize]
     public async Task<IActionResult> Create(
-        [FromBody] CreateReviewRequest request)
+        [FromBody] CreateReviewRequest? request)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync();
+
+        if (user == null)
             return Unauthorized();
 
-        if (!IsValidReview(request))
+        if (request == null || !IsValidReview(request))
         {
             return BadRequest(new
             {
@@ -216,11 +239,14 @@ public class ReviewsController : ControllerBase
             });
         }
 
+        if (request.BookingId <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор бронювання." });
+
         var booking = await _db.Bookings
             .Include(x => x.TourDate)
             .FirstOrDefaultAsync(x =>
                 x.Id == request.BookingId &&
-                x.ClientId == userId);
+                x.ClientId == user.Id);
 
         if (booking == null)
             return NotFound(new { message = "Ваше бронювання не знайдено." });
@@ -266,7 +292,7 @@ public class ReviewsController : ControllerBase
         var review = new Review
         {
             BookingId = booking.Id,
-            AuthorId = userId,
+            AuthorId = user.Id,
             PropertyId = propertyId,
             TourId = tourId,
             Rating = request.Rating,
@@ -305,12 +331,17 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Update(
         int id,
-        [FromBody] UpdateReviewRequest request)
+        [FromBody] UpdateReviewRequest? request)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync();
+
+        if (user == null)
             return Unauthorized();
 
-        if (!IsValidReview(request))
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
+
+        if (request == null || !IsValidReview(request))
         {
             return BadRequest(new
             {
@@ -324,7 +355,7 @@ public class ReviewsController : ControllerBase
         if (review == null)
             return NotFound();
 
-        if (review.AuthorId != userId)
+        if (review.AuthorId != user.Id)
             return Forbid();
 
         if (review.IsHidden)
@@ -363,8 +394,13 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Delete(int id)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync();
+
+        if (user == null)
             return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
 
         var review = await _db.Reviews
             .FirstOrDefaultAsync(x => x.Id == id);
@@ -372,7 +408,7 @@ public class ReviewsController : ControllerBase
         if (review == null)
             return NotFound();
 
-        if (review.AuthorId != userId)
+        if (review.AuthorId != user.Id)
             return Forbid();
 
         var propertyId = review.PropertyId;
@@ -392,12 +428,18 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Reply(
         int id,
-        [FromBody] OwnerReplyRequest request)
+        [FromBody] OwnerReplyRequest? request)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync();
+
+        if (user == null)
             return Unauthorized();
 
-        if (string.IsNullOrWhiteSpace(request.OwnerReply) ||
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
+
+        if (request == null ||
+            string.IsNullOrWhiteSpace(request.OwnerReply) ||
             request.OwnerReply.Trim().Length > 2000)
         {
             return BadRequest(new
@@ -415,18 +457,23 @@ public class ReviewsController : ControllerBase
             return NotFound();
 
         if (review.IsHidden)
-            return BadRequest(new { message = "Не можна відповідати на прихований відгук." });
+        {
+            return BadRequest(new
+            {
+                message = "Не можна відповідати на прихований відгук."
+            });
+        }
 
-        var user = await _db.Users
-            .FirstOrDefaultAsync(x => x.Id == userId && !x.IsDeleted && !x.IsBlocked);
-
-        if (user == null)
-            return Unauthorized();
+        var canManageProperty =
+            user.IsOwner || user.Role == UserRole.Owner;
 
         var canReply =
             user.Role == UserRole.Admin ||
-            (review.Property != null && review.Property.OwnerId == userId) ||
-            (review.Tour != null && review.Tour.ManagerId == userId);
+            (canManageProperty &&
+             review.Property != null &&
+             review.Property.OwnerId == user.Id) ||
+            (review.Tour != null &&
+             review.Tour.ManagerId == user.Id);
 
         if (!canReply)
             return Forbid();
@@ -449,14 +496,16 @@ public class ReviewsController : ControllerBase
     [Authorize]
     public async Task<IActionResult> Hide(int id)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync();
+
+        if (user == null)
             return Unauthorized();
 
-        var user = await _db.Users
-            .FirstOrDefaultAsync(x => x.Id == userId && !x.IsDeleted && !x.IsBlocked);
-
-        if (user?.Role != UserRole.Admin)
+        if (user.Role != UserRole.Admin)
             return Forbid();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор." });
 
         var review = await _db.Reviews
             .FirstOrDefaultAsync(x => x.Id == id);
@@ -465,7 +514,13 @@ public class ReviewsController : ControllerBase
             return NotFound();
 
         if (review.IsHidden)
-            return Ok(new { message = "Відгук уже приховано.", review.Id });
+        {
+            return Ok(new
+            {
+                message = "Відгук уже приховано.",
+                review.Id
+            });
+        }
 
         review.IsHidden = true;
 

@@ -22,27 +22,62 @@ public class RoomsController : ControllerBase
         _db = db;
     }
 
+    private static bool CanManageProperties(User user)
+    {
+        return user.Role == UserRole.Admin ||
+               user.Role == UserRole.Owner ||
+               user.IsOwner;
+    }
+
+    private static bool IsAdmin(User user)
+    {
+        return user.Role == UserRole.Admin;
+    }
+
     // GET: api/rooms/property/5
-    // Повертає кімнати опублікованого об'єкта житла.
     [HttpGet("property/{propertyId:int}")]
-    [AllowAnonymous]
+    [Authorize]
     public async Task<IActionResult> GetPropertyRooms(
         int propertyId,
         CancellationToken cancellationToken)
     {
-        var propertyExists = await _db.Properties
-            .AnyAsync(
-                p => p.Id == propertyId &&
-                     p.Status == ModerationStatus.Published,
+        if (propertyId <= 0)
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ID об'єкта житла."
+            });
+        }
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
+            return Unauthorized();
+
+        var property = await _db.Properties
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                p => p.Id == propertyId,
                 cancellationToken);
 
-        if (!propertyExists)
+        if (property == null)
         {
             return NotFound(new
             {
-                message = "Опублікований об'єкт житла не знайдено."
+                message = "Об'єкт житла не знайдено."
             });
         }
+
+        var canView =
+            property.Status == ModerationStatus.Published ||
+            (CanManageProperties(user) &&
+             (IsAdmin(user) || property.OwnerId == user.Id));
+
+        if (!canView)
+            return NotFound(new
+            {
+                message = "Об'єкт житла не знайдено."
+            });
 
         var rooms = await _db.Rooms
             .AsNoTracking()
@@ -63,23 +98,35 @@ public class RoomsController : ControllerBase
     }
 
     // GET: api/rooms/5
-    // Отримати одну кімнату.
     [HttpGet("{id:int}")]
-    [AllowAnonymous]
+    [Authorize]
     public async Task<IActionResult> GetRoom(
         int id,
         CancellationToken cancellationToken)
     {
+        if (id <= 0)
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ID кімнати."
+            });
+        }
+
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
+            return Unauthorized();
+
         var room = await _db.Rooms
             .AsNoTracking()
-            .Where(r =>
-                r.Id == id &&
-                r.Property.Status == ModerationStatus.Published)
+            .Where(r => r.Id == id)
             .Select(r => new
             {
                 r.Id,
                 r.PropertyId,
                 PropertyName = r.Property.Name,
+                PropertyStatus = r.Property.Status,
+                PropertyOwnerId = r.Property.OwnerId,
                 r.Name,
                 r.Capacity,
                 r.PricePerNight,
@@ -95,11 +142,32 @@ public class RoomsController : ControllerBase
             });
         }
 
-        return Ok(room);
+        var canView =
+            room.PropertyStatus == ModerationStatus.Published ||
+            (CanManageProperties(user) &&
+             (IsAdmin(user) || room.PropertyOwnerId == user.Id));
+
+        if (!canView)
+        {
+            return NotFound(new
+            {
+                message = "Кімнату не знайдено."
+            });
+        }
+
+        return Ok(new
+        {
+            room.Id,
+            room.PropertyId,
+            room.PropertyName,
+            room.Name,
+            room.Capacity,
+            room.PricePerNight,
+            room.Quantity
+        });
     }
 
     // POST: api/rooms
-    // Власник створює кімнату для свого об'єкта.
     [HttpPost]
     [Authorize]
     public async Task<IActionResult> CreateRoom(
@@ -159,11 +227,8 @@ public class RoomsController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var property = await _db.Properties
             .FirstOrDefaultAsync(
@@ -178,11 +243,8 @@ public class RoomsController : ControllerBase
             });
         }
 
-        if (property.OwnerId != user.Id &&
-            user.Role != UserRole.Admin)
-        {
+        if (!IsAdmin(user) && property.OwnerId != user.Id)
             return Forbid();
-        }
 
         var room = new Room
         {
@@ -212,7 +274,6 @@ public class RoomsController : ControllerBase
     }
 
     // PUT: api/rooms/5
-    // Власник редагує свою кімнату.
     [HttpPut("{id:int}")]
     [Authorize]
     public async Task<IActionResult> UpdateRoom(
@@ -265,11 +326,8 @@ public class RoomsController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var room = await _db.Rooms
             .Include(r => r.Property)
@@ -285,14 +343,9 @@ public class RoomsController : ControllerBase
             });
         }
 
-        if (room.Property.OwnerId != user.Id &&
-            user.Role != UserRole.Admin)
-        {
+        if (!IsAdmin(user) && room.Property.OwnerId != user.Id)
             return Forbid();
-        }
 
-        // Не дозволяємо зменшувати кількість нижче
-        // фактичної зайнятості на будь-яку дату.
         var activeBookings = await GetActiveBookingsAsync(
             id,
             cancellationToken);
@@ -311,8 +364,6 @@ public class RoomsController : ControllerBase
             });
         }
 
-        // Не можна зменшити місткість нижче кількості гостей
-        // у вже створених активних бронюваннях.
         if (activeBookings.Any(b => b.GuestsCount > request.Capacity))
         {
             return Conflict(new
@@ -343,7 +394,6 @@ public class RoomsController : ControllerBase
     }
 
     // DELETE: api/rooms/5
-    // Видалити кімнату, якщо немає активних бронювань.
     [HttpDelete("{id:int}")]
     [Authorize]
     public async Task<IActionResult> DeleteRoom(
@@ -355,11 +405,8 @@ public class RoomsController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var room = await _db.Rooms
             .Include(r => r.Property)
@@ -375,35 +422,21 @@ public class RoomsController : ControllerBase
             });
         }
 
-        if (room.Property.OwnerId != user.Id &&
-            user.Role != UserRole.Admin)
-        {
+        if (!IsAdmin(user) && room.Property.OwnerId != user.Id)
             return Forbid();
-        }
 
-        var now = DateTime.UtcNow;
-
-        var hasActiveBookings = await _db.Bookings
+        var hasBookings = await _db.Bookings
             .AnyAsync(
-                b =>
-                    b.RoomId == id &&
-                    (
-                        b.Status == BookingStatus.Paid ||
-                        b.Status == BookingStatus.Confirmed ||
-                        (
-                            b.Status == BookingStatus.Created &&
-                            (b.ExpiresAt == null || b.ExpiresAt > now)
-                        )
-                    ),
+                b => b.RoomId == id,
                 cancellationToken);
 
-        if (hasActiveBookings)
+        if (hasBookings)
         {
             return Conflict(new
             {
                 message =
-                    "Неможливо видалити кімнату, оскільки для неї " +
-                    "існують активні бронювання."
+                    "Неможливо видалити кімнату, оскільки з нею пов'язані бронювання. " +
+                    "Щоб припинити продаж, скористайтеся блокуванням дат."
             });
         }
 
@@ -419,8 +452,7 @@ public class RoomsController : ControllerBase
         return NoContent();
     }
 
-    // GET: api/rooms/5/availability?dateFrom=2026-12-10&dateTo=2026-12-15
-    // Перевірка доступності кімнати на конкретний період.
+    // GET: api/rooms/5/availability
     [HttpGet("{id:int}/availability")]
     [AllowAnonymous]
     public async Task<IActionResult> GetAvailability(
@@ -429,6 +461,14 @@ public class RoomsController : ControllerBase
         [FromQuery] DateOnly dateTo,
         CancellationToken cancellationToken)
     {
+        if (id <= 0)
+        {
+            return BadRequest(new
+            {
+                message = "Некоректний ID кімнати."
+            });
+        }
+
         if (dateFrom == default || dateTo == default)
         {
             return BadRequest(new
@@ -510,7 +550,6 @@ public class RoomsController : ControllerBase
     }
 
     // POST: api/rooms/5/blocked-dates
-    // Власник блокує кімнату на певний період.
     [HttpPost("{id:int}/blocked-dates")]
     [Authorize]
     public async Task<IActionResult> BlockDates(
@@ -531,8 +570,7 @@ public class RoomsController : ControllerBase
         {
             return BadRequest(new
             {
-                message =
-                    "Кінцева дата має бути пізніше початкової."
+                message = "Кінцева дата має бути пізніше початкової."
             });
         }
 
@@ -549,11 +587,8 @@ public class RoomsController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var room = await _db.Rooms
             .Include(r => r.Property)
@@ -569,11 +604,10 @@ public class RoomsController : ControllerBase
             });
         }
 
-        if (room.Property.OwnerId != user.Id &&
-            user.Role != UserRole.Admin)
-        {
+        if (!IsAdmin(user) && room.Property.OwnerId != user.Id)
             return Forbid();
-        }
+
+        var now = DateTime.UtcNow;
 
         var hasBookings = await _db.Bookings
             .AnyAsync(
@@ -584,8 +618,7 @@ public class RoomsController : ControllerBase
                         b.Status == BookingStatus.Confirmed ||
                         (
                             b.Status == BookingStatus.Created &&
-                            (b.ExpiresAt == null ||
-                             b.ExpiresAt > DateTime.UtcNow)
+                            (b.ExpiresAt == null || b.ExpiresAt > now)
                         )
                     ) &&
                     b.DateFrom < request.DateTo &&
@@ -644,7 +677,6 @@ public class RoomsController : ControllerBase
     }
 
     // DELETE: api/rooms/blocked-dates/5
-    // Зняти блокування з кімнати.
     [HttpDelete("blocked-dates/{blockedDateId:int}")]
     [Authorize]
     public async Task<IActionResult> UnblockDates(
@@ -656,11 +688,8 @@ public class RoomsController : ControllerBase
         if (user == null)
             return Unauthorized();
 
-        if (user.Role != UserRole.Owner &&
-            user.Role != UserRole.Admin)
-        {
+        if (!CanManageProperties(user))
             return Forbid();
-        }
 
         var blockedDate = await _db.BlockedDates
             .Include(b => b.Room)
@@ -677,8 +706,8 @@ public class RoomsController : ControllerBase
             });
         }
 
-        if (blockedDate.Room.Property.OwnerId != user.Id &&
-            user.Role != UserRole.Admin)
+        if (!IsAdmin(user) &&
+            blockedDate.Room.Property.OwnerId != user.Id)
         {
             return Forbid();
         }
@@ -690,7 +719,6 @@ public class RoomsController : ControllerBase
         return NoContent();
     }
 
-    // Отримати поточного користувача з БД.
     private async Task<User?> GetCurrentUserAsync(
         CancellationToken cancellationToken)
     {
@@ -710,7 +738,6 @@ public class RoomsController : ControllerBase
                 cancellationToken);
     }
 
-    // Активні бронювання кімнати.
     private async Task<List<Booking>> GetActiveBookingsAsync(
         int roomId,
         CancellationToken cancellationToken)
@@ -733,7 +760,6 @@ public class RoomsController : ControllerBase
             .ToListAsync(cancellationToken);
     }
 
-    // Максимальна одночасна зайнятість кімнат.
     private static int GetMaximumConcurrentBookings(
         List<Booking> bookings)
     {

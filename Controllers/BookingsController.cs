@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+﻿
+using System.Data;
+using System.Security.Claims;
 
 using DiplomnyProject.Server.Data;
 using DiplomnyProject.Server.DTOs;
@@ -7,6 +9,8 @@ using DiplomnyProject.Server.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
+using Npgsql;
 
 namespace DiplomnyProject.Server.Controllers;
 
@@ -34,25 +38,57 @@ public class BookingsController : ControllerBase
         }
     }
 
-    private bool IsManagerOrAdmin =>
-        User.IsInRole(nameof(UserRole.TouristCompanyManager)) ||
-        User.IsInRole(nameof(UserRole.Admin));
+    private async Task<User?> GetCurrentUserAsync(
+        CancellationToken cancellationToken)
+    {
+        if (CurrentUserId is not int userId)
+            return null;
+
+        return await _db.Users.FirstOrDefaultAsync(
+            u => u.Id == userId &&
+                 !u.IsDeleted &&
+                 !u.IsBlocked,
+            cancellationToken);
+    }
+
+    private static bool IsManagerOrAdmin(User user) =>
+        user.Role is UserRole.TouristCompanyManager or UserRole.Admin;
+
+    private static bool CanBookAccommodation(User user) =>
+        user.IsClient ||
+        (!user.IsOwner && user.Role == UserRole.Client);
+
+    private static bool CanManageProperty(
+        User user,
+        Property? property)
+    {
+        if (property == null || property.OwnerId != user.Id)
+            return false;
+
+        return user.IsOwner || user.Role == UserRole.Owner;
+    }
 
     // POST: api/bookings
     [HttpPost]
     public async Task<IActionResult> Create(
-        [FromBody] CreateBookingRequest request,
+        [FromBody] CreateBookingRequest? request,
         CancellationToken cancellationToken)
     {
-        var userId = CurrentUserId;
+        var user = await GetCurrentUserAsync(cancellationToken);
 
-        if (userId == null)
+        if (user == null)
             return Unauthorized();
 
-        var isClient = User.IsInRole(nameof(UserRole.Client));
+        if (request == null)
+            return BadRequest(new { message = "Не передано дані бронювання." });
 
-        if (!isClient && !IsManagerOrAdmin)
+        var isManagerOrAdmin = IsManagerOrAdmin(user);
+
+        if (!isManagerOrAdmin && !CanBookAccommodation(user))
             return Forbid();
+
+        if (request.RoomId <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор кімнати." });
 
         var today = DateOnly.FromDateTime(DateTime.UtcNow);
 
@@ -66,134 +102,204 @@ public class BookingsController : ControllerBase
         }
 
         if (request.GuestsCount <= 0)
-            return BadRequest(new { message = "Кількість гостей має бути більшою за нуль." });
+            return BadRequest(new
+            {
+                message = "Кількість гостей має бути більшою за нуль."
+            });
 
-        var room = await _db.Rooms
-            .Include(r => r.Property)
-            .FirstOrDefaultAsync(
-                r => r.Id == request.RoomId,
-                cancellationToken);
-
-        if (room == null)
-            return NotFound(new { message = "Кімнату не знайдено." });
-
-        if (room.Property.Status != ModerationStatus.Published)
+        if (string.IsNullOrWhiteSpace(request.GuestFirstName) ||
+            string.IsNullOrWhiteSpace(request.GuestLastName) ||
+            string.IsNullOrWhiteSpace(request.GuestEmail) ||
+            string.IsNullOrWhiteSpace(request.GuestPhone))
         {
             return BadRequest(new
             {
-                message = "Це житло ще не опубліковане."
+                message = "Заповніть ім'я, прізвище, email та телефон гостя."
             });
         }
 
-        if (request.GuestsCount > room.Capacity)
+        int clientId;
+
+        if (isManagerOrAdmin)
         {
-            return BadRequest(new
+            if (!request.ClientId.HasValue || request.ClientId.Value <= 0)
             {
-                message = "Кількість гостей перевищує місткість кімнати."
-            });
-        }
+                return BadRequest(new
+                {
+                    message = "Для створення бронювання від імені клієнта вкажіть ClientId."
+                });
+            }
 
-        var clientId = IsManagerOrAdmin && request.ClientId.HasValue
-            ? request.ClientId.Value
-            : userId.Value;
+            clientId = request.ClientId.Value;
+        }
+        else
+        {
+            clientId = user.Id;
+        }
 
         var clientExists = await _db.Users.AnyAsync(
             u => u.Id == clientId &&
-                 u.Role == UserRole.Client &&
                  !u.IsDeleted &&
-                 !u.IsBlocked,
+                 !u.IsBlocked &&
+                 (
+                     u.IsClient ||
+                     (!u.IsOwner && u.Role == UserRole.Client)
+                 ),
             cancellationToken);
 
         if (!clientExists)
         {
             return BadRequest(new
             {
-                message = "Клієнта не знайдено або його акаунт недоступний."
+                message = "Клієнта не знайдено або його акаунт не має права бронювати житло."
             });
         }
 
-        var isBlocked = await _db.BlockedDates.AnyAsync(
-            b => b.RoomId == room.Id &&
-                 b.DateFrom < request.DateTo &&
-                 b.DateTo > request.DateFrom,
-            cancellationToken);
+        // Serializable захищає перевірку доступності
+        // від одночасного створення бронювань понад Quantity.
+        try
+        {
+            await using var transaction =
+                await _db.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable,
+                    cancellationToken);
 
-        if (isBlocked)
+            var room = await _db.Rooms
+                .Include(r => r.Property)
+                .FirstOrDefaultAsync(
+                    r => r.Id == request.RoomId,
+                    cancellationToken);
+
+            if (room == null)
+                return NotFound(new { message = "Кімнату не знайдено." });
+
+            if (room.Property == null ||
+                room.Property.Status != ModerationStatus.Published)
+            {
+                return BadRequest(new
+                {
+                    message = "Це житло ще не опубліковане."
+                });
+            }
+
+            if (request.GuestsCount > room.Capacity)
+            {
+                return BadRequest(new
+                {
+                    message = "Кількість гостей перевищує місткість кімнати."
+                });
+            }
+
+            var isBlocked = await _db.BlockedDates.AnyAsync(
+                b => b.RoomId == room.Id &&
+                     b.DateFrom < request.DateTo &&
+                     b.DateTo > request.DateFrom,
+                cancellationToken);
+
+            if (isBlocked)
+            {
+                return Conflict(new
+                {
+                    message = "Обрані дати заблоковані."
+                });
+            }
+
+            var now = DateTime.UtcNow;
+
+            var activeBookings = await _db.Bookings.CountAsync(
+                b => b.RoomId == room.Id &&
+                     (
+                         b.Status == BookingStatus.Created ||
+                         b.Status == BookingStatus.Paid ||
+                         b.Status == BookingStatus.Confirmed
+                     ) &&
+                     (
+                         b.Status != BookingStatus.Created ||
+                         b.ExpiresAt == null ||
+                         b.ExpiresAt > now
+                     ) &&
+                     b.DateFrom < request.DateTo &&
+                     b.DateTo > request.DateFrom,
+                cancellationToken);
+
+            if (activeBookings >= room.Quantity)
+            {
+                return Conflict(new
+                {
+                    message = "На ці дати немає вільних кімнат."
+                });
+            }
+
+            var nights =
+                request.DateTo.DayNumber - request.DateFrom.DayNumber;
+
+            var totalPrice = room.PricePerNight * nights;
+
+            var booking = new Booking
+            {
+                Number = $"MRY-{Guid.NewGuid().ToString("N")[..12].ToUpperInvariant()}",
+                ClientId = clientId,
+                Type = BookingType.Property,
+                PropertyId = room.PropertyId,
+                RoomId = room.Id,
+                DateFrom = request.DateFrom,
+                DateTo = request.DateTo,
+                GuestsCount = request.GuestsCount,
+                TotalPrice = totalPrice,
+                Status = BookingStatus.Created,
+                GuestFirstName = request.GuestFirstName.Trim(),
+                GuestLastName = request.GuestLastName.Trim(),
+                GuestEmail = request.GuestEmail.Trim(),
+                GuestPhone = request.GuestPhone.Trim(),
+                Wishes = string.IsNullOrWhiteSpace(request.Wishes)
+                    ? null
+                    : request.Wishes.Trim(),
+                CreatedByManagerId = isManagerOrAdmin
+                    ? user.Id
+                    : null,
+                CreatedAt = now
+            };
+
+            _db.Bookings.Add(booking);
+
+            await _db.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = booking.Id },
+                new
+                {
+                    booking.Id,
+                    booking.Number,
+                    booking.RoomId,
+                    booking.PropertyId,
+                    booking.ClientId,
+                    booking.DateFrom,
+                    booking.DateTo,
+                    booking.GuestsCount,
+                    booking.TotalPrice,
+                    booking.Status,
+                    booking.CreatedAt
+                });
+        }
+        catch (PostgresException ex)
+            when (ex.SqlState is "40001" or "40P01")
         {
             return Conflict(new
             {
-                message = "Обрані дати заблоковані."
+                message = "Під час бронювання виник конфлікт доступності. Оновіть дані та спробуйте ще раз."
             });
         }
-
-        var now = DateTime.UtcNow;
-
-        var activeBookings = await _db.Bookings.CountAsync(
-            b => b.RoomId == room.Id &&
-                 (b.Status == BookingStatus.Created ||
-                  b.Status == BookingStatus.Paid ||
-                  b.Status == BookingStatus.Confirmed) &&
-                 (b.Status != BookingStatus.Created ||
-                  b.ExpiresAt == null ||
-                  b.ExpiresAt > now) &&
-                 b.DateFrom < request.DateTo &&
-                 b.DateTo > request.DateFrom,
-            cancellationToken);
-
-        if (activeBookings >= room.Quantity)
+        catch (DbUpdateException ex)
+            when (ex.InnerException is PostgresException pg &&
+                  pg.SqlState is "40001" or "40P01")
         {
             return Conflict(new
             {
-                message = "На ці дати немає вільних кімнат."
+                message = "Під час бронювання виник конфлікт доступності. Оновіть дані та спробуйте ще раз."
             });
         }
-
-        var nights = request.DateTo.DayNumber - request.DateFrom.DayNumber;
-        var totalPrice = room.PricePerNight * nights;
-
-        var booking = new Booking
-        {
-            Number = $"MRY-{Guid.NewGuid().ToString("N")[..12].ToUpperInvariant()}",
-            ClientId = clientId,
-            Type = BookingType.Property,
-            PropertyId = room.PropertyId,
-            RoomId = room.Id,
-            DateFrom = request.DateFrom,
-            DateTo = request.DateTo,
-            GuestsCount = request.GuestsCount,
-            TotalPrice = totalPrice,
-            Status = BookingStatus.Created,
-            GuestFirstName = request.GuestFirstName.Trim(),
-            GuestLastName = request.GuestLastName.Trim(),
-            GuestEmail = request.GuestEmail.Trim(),
-            GuestPhone = request.GuestPhone.Trim(),
-            Wishes = string.IsNullOrWhiteSpace(request.Wishes)
-                ? null
-                : request.Wishes.Trim(),
-            CreatedByManagerId = IsManagerOrAdmin ? userId.Value : null,
-            CreatedAt = now
-        };
-
-        _db.Bookings.Add(booking);
-        await _db.SaveChangesAsync(cancellationToken);
-
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = booking.Id },
-            new
-            {
-                booking.Id,
-                booking.Number,
-                booking.RoomId,
-                booking.PropertyId,
-                booking.ClientId,
-                booking.DateFrom,
-                booking.DateTo,
-                booking.GuestsCount,
-                booking.TotalPrice,
-                booking.Status,
-                booking.CreatedAt
-            });
     }
 
     // GET: api/bookings/my
@@ -201,12 +307,14 @@ public class BookingsController : ControllerBase
     public async Task<IActionResult> GetMyBookings(
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
 
         var bookings = await _db.Bookings
             .AsNoTracking()
-            .Where(b => b.ClientId == userId)
+            .Where(b => b.ClientId == user.Id)
             .OrderByDescending(b => b.CreatedAt)
             .Select(b => new
             {
@@ -236,8 +344,13 @@ public class BookingsController : ControllerBase
         int id,
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор бронювання." });
 
         var booking = await _db.Bookings
             .AsNoTracking()
@@ -252,14 +365,14 @@ public class BookingsController : ControllerBase
         if (booking == null)
             return NotFound(new { message = "Бронювання не знайдено." });
 
-        var isClient = booking.ClientId == userId;
-        var isPropertyOwner = booking.Property?.OwnerId == userId;
-        var isTourManager = booking.TourDate?.Tour.ManagerId == userId;
+        var isClient = booking.ClientId == user.Id;
+        var isPropertyOwner = CanManageProperty(user, booking.Property);
+        var isTourManager = booking.TourDate?.Tour.ManagerId == user.Id;
 
         if (!isClient &&
             !isPropertyOwner &&
             !isTourManager &&
-            !IsManagerOrAdmin)
+            !IsManagerOrAdmin(user))
         {
             return Forbid();
         }
@@ -297,8 +410,13 @@ public class BookingsController : ControllerBase
         int propertyId,
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
+
+        if (propertyId <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор житла." });
 
         var property = await _db.Properties
             .FirstOrDefaultAsync(
@@ -308,8 +426,11 @@ public class BookingsController : ControllerBase
         if (property == null)
             return NotFound(new { message = "Житло не знайдено." });
 
-        if (property.OwnerId != userId && !IsManagerOrAdmin)
+        if (!CanManageProperty(user, property) &&
+            !IsManagerOrAdmin(user))
+        {
             return Forbid();
+        }
 
         var bookings = await _db.Bookings
             .AsNoTracking()
@@ -342,8 +463,13 @@ public class BookingsController : ControllerBase
         int id,
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор бронювання." });
 
         var booking = await _db.Bookings
             .Include(b => b.Property)
@@ -356,14 +482,15 @@ public class BookingsController : ControllerBase
         if (booking == null)
             return NotFound(new { message = "Бронювання не знайдено." });
 
-        var isClient = booking.ClientId == userId;
-        var isPropertyOwner = booking.Property?.OwnerId == userId;
-        var isTourManager = booking.TourDate?.Tour.ManagerId == userId;
+        var isClient = booking.ClientId == user.Id;
+        var isPropertyOwner = CanManageProperty(user, booking.Property);
+        var isTourManager = booking.TourDate?.Tour.ManagerId == user.Id;
+        var isManagerOrAdmin = IsManagerOrAdmin(user);
 
         if (!isClient &&
             !isPropertyOwner &&
             !isTourManager &&
-            !IsManagerOrAdmin)
+            !isManagerOrAdmin)
         {
             return Forbid();
         }
@@ -379,11 +506,12 @@ public class BookingsController : ControllerBase
         }
 
         booking.Status = BookingStatus.Cancelled;
+
         booking.CancelledBy = isClient
             ? CancellationSource.Client
             : isPropertyOwner
                 ? CancellationSource.Owner
-                : User.IsInRole(nameof(UserRole.Admin))
+                : user.Role == UserRole.Admin
                     ? CancellationSource.Admin
                     : CancellationSource.Manager;
 
@@ -404,8 +532,13 @@ public class BookingsController : ControllerBase
         int id,
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
+
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор бронювання." });
 
         var booking = await _db.Bookings
             .Include(b => b.Property)
@@ -418,11 +551,15 @@ public class BookingsController : ControllerBase
         if (booking == null)
             return NotFound(new { message = "Бронювання не знайдено." });
 
-        var isPropertyOwner = booking.Property?.OwnerId == userId;
-        var isTourManager = booking.TourDate?.Tour.ManagerId == userId;
+        var isPropertyOwner = CanManageProperty(user, booking.Property);
+        var isTourManager = booking.TourDate?.Tour.ManagerId == user.Id;
 
-        if (!isPropertyOwner && !isTourManager && !IsManagerOrAdmin)
+        if (!isPropertyOwner &&
+            !isTourManager &&
+            !IsManagerOrAdmin(user))
+        {
             return Forbid();
+        }
 
         if (booking.Status is not (BookingStatus.Created or BookingStatus.Paid))
         {
@@ -433,6 +570,7 @@ public class BookingsController : ControllerBase
         }
 
         booking.Status = BookingStatus.Confirmed;
+
         await _db.SaveChangesAsync(cancellationToken);
 
         return Ok(new
@@ -447,13 +585,19 @@ public class BookingsController : ControllerBase
     [HttpPost("{id:int}/reject")]
     public async Task<IActionResult> Reject(
         int id,
-        [FromBody] RejectBookingRequest request,
+        [FromBody] RejectBookingRequest? request,
         CancellationToken cancellationToken)
     {
-        if (CurrentUserId is not int userId)
+        var user = await GetCurrentUserAsync(cancellationToken);
+
+        if (user == null)
             return Unauthorized();
 
-        if (string.IsNullOrWhiteSpace(request.Reason) ||
+        if (id <= 0)
+            return BadRequest(new { message = "Некоректний ідентифікатор бронювання." });
+
+        if (request == null ||
+            string.IsNullOrWhiteSpace(request.Reason) ||
             request.Reason.Trim().Length > 500)
         {
             return BadRequest(new
@@ -473,11 +617,15 @@ public class BookingsController : ControllerBase
         if (booking == null)
             return NotFound(new { message = "Бронювання не знайдено." });
 
-        var isPropertyOwner = booking.Property?.OwnerId == userId;
-        var isTourManager = booking.TourDate?.Tour.ManagerId == userId;
+        var isPropertyOwner = CanManageProperty(user, booking.Property);
+        var isTourManager = booking.TourDate?.Tour.ManagerId == user.Id;
 
-        if (!isPropertyOwner && !isTourManager && !IsManagerOrAdmin)
+        if (!isPropertyOwner &&
+            !isTourManager &&
+            !IsManagerOrAdmin(user))
+        {
             return Forbid();
+        }
 
         if (booking.Status is not (BookingStatus.Created or BookingStatus.Paid))
         {
